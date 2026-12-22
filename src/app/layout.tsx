@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { JsonLd } from '@/components/json-ld'
 import { RevealObserver } from '@/components/reveal-observer'
+import { ScrollProgressBar } from '@/components/scroll-progress'
 import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Lewati ke konten utama
         </a>
         <JsonLd data={organizationSchema} />
+        <ScrollProgressBar />
         <Navbar />
         <main id="konten-utama">{children}</main>
         <Footer />
