@@ -14,7 +14,7 @@ import { FaqAccordion } from '@/components/faq-accordion'
 import { HeroFloatingShowcase } from '@/components/hero-showcase'
 import { JsonLd } from '@/components/json-ld'
 import { SigiAtsStory } from '@/components/sigi-ats-story'
-import { HOME_FAQS, HRIS_PILLARS, MARKET_STATS, ROADMAP_ITEMS } from '@/data/content'
+import { HOME_FAQS, MARKET_STATS } from '@/data/content'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 
 const softwareSchema = {
@@ -95,6 +95,38 @@ const UNIFIED_PLANS = [
   },
 ] as const
 
+const SIGI_HR_ROW_1 = [
+  { name: 'Absensi Online', desc: 'Catat hadir masuk & pulang real-time' },
+  { name: 'Verifikasi Wajah', desc: 'Validasi biometrik anti titip absen' },
+  { name: 'Koreksi Absensi', desc: 'Pengajuan & jejak revisi kehadiran' },
+  { name: 'Tinjauan Absen', desc: 'Audit keterlambatan & anomali harian' },
+  { name: 'Shift & Jadwal Kerja', desc: 'Atur pola kerja fleksibel & multi-shift' },
+  { name: 'Kebijakan Cuti & Hari Libur', desc: 'Kalender libur nasional & jatah cuti' },
+  { name: 'Dinas Luar & WFH', desc: 'Pencatatan kehadiran kerja jarak jauh' },
+  { name: 'Pantau Tim', desc: 'Ringkasan status hadir tim untuk atasan' },
+] as const
+
+const SIGI_HR_ROW_2 = [
+  { name: 'Cuti Online', desc: 'Kuota & pengajuan cuti tanpa formulir kertas' },
+  { name: 'Lembur Online', desc: 'Pencatatan jam lembur & persetujuan' },
+  { name: 'Approval Berjenjang', desc: 'Alur persetujuan atasan langsung hingga HR' },
+  { name: 'Penggajian', desc: 'Kalkulasi komponen gaji karyawan rapi' },
+  { name: 'Slip Gaji Online', desc: 'Distribusi slip gaji aman tiap bulan' },
+  { name: 'Ringkasan Pajak & BPJS', desc: 'Rekap potongan PPh 21 & iuran BPJS' },
+  { name: 'Penilaian Kinerja', desc: 'Evaluasi KPI & capaian karyawan' },
+] as const
+
+const SIGI_HR_ROW_3 = [
+  { name: 'Database Karyawan', desc: 'Satu pusat data & riwayat kepegawaian' },
+  { name: 'Profil & Data Karyawan', desc: 'Kontak, kontrak & biodata terstruktur' },
+  { name: 'Hak Akses Berbasis Peran', desc: 'Pisahkan menu HR, manajer & karyawan' },
+  { name: 'Dokumen Digital', desc: 'Arsip surat & dokumen HR mudah dicari' },
+  { name: 'Pengumuman Perusahaan', desc: 'Sampaikan info internal ke seluruh tim' },
+  { name: 'Notifikasi', desc: 'Pengingat pengajuan & status approval' },
+  { name: 'Keamanan Akun', desc: 'Proteksi akses & sesi pengguna' },
+  { name: 'Bahasa & Tampilan', desc: 'Pengaturan kenyamanan kerja harian' },
+] as const
+
 const MOBILE_SUBSECTIONS = [
   {
     eyebrow: '01 · Absensi',
@@ -102,8 +134,11 @@ const MOBILE_SUBSECTIONS = [
     problem: 'Titip absen dan Fake GPS membuat jam kerja serta biaya lembur bocor setiap hari.',
     solution:
       'Verifikasi wajah (liveness), batas radius lokasi (anti-mock geofencing), dan antrean offline saat sinyal hilang di lapangan.',
+    caseStudy:
+      'Tim lapangan & multi-cabang tetap bisa absen saat sinyal hilang; data otomatis tersinkronisasi ke Sigi HR begitu online.',
     img: '/screenshots/mobile-face-recognition.webp',
     alt: 'Layar asli verifikasi wajah pada Sigi Mobile',
+    requests: null as readonly string[] | null,
     reverse: false,
     delay: '0s',
   },
@@ -113,10 +148,22 @@ const MOBILE_SUBSECTIONS = [
     problem: 'Pengajuan cuti, lembur, dinas luar, dan koreksi absen tercecer di chat WhatsApp dan formulir kertas.',
     solution:
       'Karyawan mengajukan sendiri dari satu beranda yang bersih, lengkap dengan riwayat status dan sisa kuota cuti real-time.',
+    caseStudy:
+      'Seluruh 8 kebutuhan pengajuan & layanan mandiri karyawan langsung tersedia dalam satu aplikasi tanpa bolak-balik chat HR.',
     img: '/screenshots/mobile-home.webp',
     alt: 'Layar asli beranda pengajuan pada Sigi Mobile',
+    requests: [
+      'Cuti Online',
+      'Lembur Online',
+      'Dinas Luar & WFH',
+      'Koreksi Absensi',
+      'Dokumen Digital',
+      'Approval Berjenjang',
+      'Slip Gaji Online',
+      'Ringkasan Pajak & BPJS',
+    ] as readonly string[],
     reverse: true,
-    delay: '0.6s',
+    delay: '0.5s',
   },
   {
     eyebrow: '03 · Approval',
@@ -124,10 +171,13 @@ const MOBILE_SUBSECTIONS = [
     problem: 'Atasan sering menunda persetujuan karena malas membuka dashboard desktop yang lambat dan rumit.',
     solution:
       'Seluruh antrean persetujuan tim masuk ke satu kotak masuk ringkas agar keputusan cepat dan tercatat rapi di Sigi HR.',
+    caseStudy:
+      'Manajer dapat menyetujui cuti, lembur, dan koreksi absen sambil mobile sehingga rekap penggajian akhir bulan tidak tersendat.',
     img: '/screenshots/mobile-approvals.webp',
     alt: 'Layar asli kotak persetujuan pada Sigi Mobile',
+    requests: null as readonly string[] | null,
     reverse: false,
-    delay: '1.1s',
+    delay: '1s',
   },
 ] as const
 
@@ -324,25 +374,25 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Horizontal 3-card flow: Problem -> Bridging -> Case Study */}
+          {/* Horizontal 3-card flow: Problem (Orange) -> Solusi (Blue) -> Case Study (Green) */}
           <div className="mt-10 grid gap-5 md:grid-cols-3" data-reveal>
-            <div className="rounded-3xl border border-line bg-paper p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-wait">01 · Problem</p>
+            <div className="rounded-3xl border border-accent-orange/30 bg-tint-peach p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">01 · Problem</p>
               <h3 className="mt-2 text-lg font-bold text-ink">Data HR tercecer di banyak file</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 Database karyawan, jadwal shift, cuti, lembur, dan slip gaji tersebar di spreadsheet — sementara ERP
                 besar terlalu rumit dipakai harian.
               </p>
             </div>
-            <div className="rounded-3xl border border-line bg-paper p-6">
-              <p className="eyebrow">02 · Bridging ke Solusi</p>
+            <div className="rounded-3xl border border-brand/30 bg-tint-sky p-6">
+              <p className="eyebrow">02 · Solusi</p>
               <h3 className="mt-2 text-lg font-bold text-ink">Terpusat &amp; berbasis peran</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 Sigi HR merapikan seluruh alur HR harian dalam satu dashboard bersih yang menyesuaikan menu dengan
                 peran HR, manajer, dan karyawan.
               </p>
             </div>
-            <div className="rounded-3xl border border-line bg-paper p-6">
+            <div className="rounded-3xl border border-ok/35 bg-tint-cyan p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-ok">03 · Ilustrasi Case Study</p>
               <h3 className="mt-2 text-lg font-bold text-ink">Kandidat lolos → karyawan aktif</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
@@ -352,17 +402,65 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3-Column Feature Grid (matching baseline "Satu aplikasi untuk keseharian karyawan") */}
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
-            {HRIS_PILLARS.map((item) => (
-              <div key={item.title} className="rounded-3xl border border-line bg-paper p-6">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tint-lavender text-accent-purple">
-                  <CheckCircle2 className="h-4 w-4" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
+          {/* 3-Row Alternating Horizontal Auto-Scroll Marquee of ALL 23 Sigi HR Features */}
+          <div className="mt-10 space-y-4" data-reveal>
+            <p className="text-center text-xs font-medium text-ink-soft">
+              23 fitur operasional Sigi HR · Arahkan kursor untuk menjeda
+            </p>
+
+            {/* Row 1 -> Left */}
+            <div className="marquee-wrap">
+              <div className="marquee-track-left">
+                {[...SIGI_HR_ROW_1, ...SIGI_HR_ROW_1].map((item, idx) => (
+                  <div
+                    key={`${item.name}-r1-${idx}`}
+                    className="w-64 shrink-0 rounded-2xl border border-line bg-paper p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-deep" />
+                      <h3 className="text-sm font-bold text-ink">{item.name}</h3>
+                    </div>
+                    <p className="mt-1 text-xs text-ink-soft">{item.desc}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Row 2 -> Right */}
+            <div className="marquee-wrap">
+              <div className="marquee-track-right">
+                {[...SIGI_HR_ROW_2, ...SIGI_HR_ROW_2].map((item, idx) => (
+                  <div
+                    key={`${item.name}-r2-${idx}`}
+                    className="w-64 shrink-0 rounded-2xl border border-line bg-paper p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-purple" />
+                      <h3 className="text-sm font-bold text-ink">{item.name}</h3>
+                    </div>
+                    <p className="mt-1 text-xs text-ink-soft">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Row 3 -> Left */}
+            <div className="marquee-wrap">
+              <div className="marquee-track-left" style={{ animationDuration: '44s' }}>
+                {[...SIGI_HR_ROW_3, ...SIGI_HR_ROW_3].map((item, idx) => (
+                  <div
+                    key={`${item.name}-r3-${idx}`}
+                    className="w-64 shrink-0 rounded-2xl border border-line bg-paper p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-ok" />
+                      <h3 className="text-sm font-bold text-ink">{item.name}</h3>
+                    </div>
+                    <p className="mt-1 text-xs text-ink-soft">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="mt-10">
@@ -403,16 +501,41 @@ export default function HomePage() {
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">{block.eyebrow}</p>
                   <h3 className="t-big text-ink">{block.title}</h3>
-                  <div className="space-y-3 rounded-2xl border border-line bg-paper p-5 text-sm">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-wait">Problem</p>
+
+                  {/* Separate pastel cards matching Products 01 & 02 */}
+                  <div className="space-y-3 text-sm">
+                    <div className="rounded-2xl border border-accent-orange/30 bg-tint-peach p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">01 · Problem</p>
                       <p className="mt-1 text-ink-soft">{block.problem}</p>
                     </div>
-                    <div className="border-t border-line pt-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-ok">Solusi Sigi Mobile</p>
+                    <div className="rounded-2xl border border-brand/30 bg-tint-sky p-4">
+                      <p className="eyebrow">02 · Solusi</p>
                       <p className="mt-1 text-ink">{block.solution}</p>
                     </div>
+                    <div className="rounded-2xl border border-ok/35 bg-paper p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ok">03 · Ilustrasi Case Study</p>
+                      <p className="mt-1 text-ink-soft">{block.caseStudy}</p>
+                    </div>
                   </div>
+
+                  {block.requests && (
+                    <div className="pt-2">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">
+                        Semua Pengajuan &amp; Layanan Mandiri di Sigi Mobile
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {block.requests.map((req) => (
+                          <span
+                            key={req}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold text-ink"
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5 text-ok" />
+                            {req}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div
@@ -423,8 +546,8 @@ export default function HomePage() {
                   }
                 >
                   <div
-                    className="anim-float w-[220px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[250px]"
-                    style={{ animationDuration: '5.8s', animationDelay: block.delay }}
+                    className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[255px]"
+                    style={{ animationDuration: '4.8s', animationDelay: block.delay }}
                   >
                     <img
                       src={block.img}
@@ -446,35 +569,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. ROADMAP TRANSPARAN */}
-      <section className="bg-paper py-14 md:py-16">
-        <div className="container-page" data-reveal>
-          <div className="rounded-3xl border border-line bg-tint-peach/50 p-6 md:p-8">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="eyebrow">Transparansi Roadmap</p>
-                <h2 className="mt-1 text-2xl font-bold text-ink">Pengembangan berikutnya di ekosistem SigiHR</h2>
-              </div>
-              <span className="text-xs font-medium text-ink-soft">
-                Fitur di bawah ditandai sebagai Roadmap / Segera Hadir
-              </span>
-            </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ROADMAP_ITEMS.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-line/70 bg-paper p-4">
-                  <span className="inline-block rounded-full bg-tint-peach px-2.5 py-0.5 text-[11px] font-semibold text-ink">
-                    {item.badge}
-                  </span>
-                  <h3 className="mt-2 text-sm font-bold text-ink">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. PRICING 1 BARIS SEJAJAR (FINAL — 3 Kartu Terpadu ala Baseline Rekan Kerja) */}
+      {/* 7. PRICING 1 BARIS SEJAJAR (FINAL — 3 Kartu Terpadu ala Baseline Rekan Kerja) */}
       <section className="bg-tint-sky py-16 md:py-20">
         <div className="container-page" data-reveal>
           <div className="mx-auto max-w-2xl text-center">

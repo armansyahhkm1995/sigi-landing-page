@@ -8,16 +8,18 @@ const STEPS = [
   {
     id: 'problem',
     label: '01 · Problem',
-    accent: 'text-wait',
-    ringActive: 'border-brand bg-paper shadow-[0_18px_48px_-28px_rgba(22,104,184,0.4)]',
+    accent: 'text-accent-orange',
+    bgPastel: 'bg-tint-peach border-accent-orange/30',
+    ringActive: 'border-accent-orange bg-tint-peach shadow-[0_18px_48px_-28px_rgba(242,115,59,0.45)]',
     title: 'Tsunami CV & bias format saat lowongan dibuka',
     body: 'HR harus membaca ratusan bundel CV satu per satu. Kandidat berkualitas sering terlewat karena layout kreatif, sementara keyword stuffing justru lolos.',
   },
   {
     id: 'bridge',
-    label: '02 · Bridging ke Solusi',
+    label: '02 · Solusi',
     accent: 'text-accent-deep',
-    ringActive: 'border-brand bg-paper shadow-[0_18px_48px_-28px_rgba(22,104,184,0.4)]',
+    bgPastel: 'bg-tint-sky border-brand/30',
+    ringActive: 'border-brand bg-tint-sky shadow-[0_18px_48px_-28px_rgba(22,104,184,0.45)]',
     title: 'Upload batch CV, skoring otomatis & cek jejak digital',
     body: 'Cukup unggah banyak CV sekaligus di Sigi ATS. Sistem langsung mengurutkan kandidat berdasarkan 9 metrik deterministik dan menandai status persetujuan Background Check.',
   },
@@ -25,7 +27,8 @@ const STEPS = [
     id: 'case',
     label: '03 · Ilustrasi Case Study',
     accent: 'text-ok',
-    ringActive: 'border-ok bg-paper shadow-[0_18px_48px_-28px_rgba(26,168,157,0.35)]',
+    bgPastel: 'bg-tint-cyan border-ok/35',
+    ringActive: 'border-ok bg-tint-cyan shadow-[0_18px_48px_-28px_rgba(26,168,157,0.4)]',
     title: '1 kandidat ditinjau lengkap: skor, alasan & hasil BGC',
     body: 'Pada simulasi 150 CV Customer Service (±7,5 jam bila manual), HR cukup membuka kandidat teratas untuk melihat rincian skor, gap skill, serta hasil verifikasi jejak digital yang wajib ditinjau manusia.',
   },
@@ -220,7 +223,7 @@ export function SigiAtsStory() {
                   'block w-full rounded-3xl border p-6 text-left transition-all duration-300',
                   isActive
                     ? step.ringActive
-                    : 'border-line/80 bg-paper/65 opacity-70 hover:opacity-100',
+                    : cn(step.bgPastel, 'opacity-75 hover:opacity-100'),
                 )}
               >
                 <p className={cn('text-xs font-bold uppercase tracking-wider', step.accent)}>{step.label}</p>
@@ -244,7 +247,7 @@ export function SigiAtsStory() {
       <div className="space-y-8 lg:hidden">
         {STEPS.map((step) => (
           <div key={step.id} className="space-y-4">
-            <div className="rounded-3xl border border-line bg-paper p-5">
+            <div className={cn('rounded-3xl border p-5', step.bgPastel)}>
               <p className={cn('text-xs font-bold uppercase tracking-wider', step.accent)}>{step.label}</p>
               <h3 className="mt-1.5 text-lg font-bold text-ink">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>

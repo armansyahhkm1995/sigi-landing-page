@@ -270,10 +270,28 @@
   @keyframes float-soft {
     0%,
     100% {
-      transform: translateY(0);
+      transform: translateY(0px);
     }
     50% {
-      transform: translateY(-7px);
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
     }
   }
 
@@ -282,7 +300,35 @@
   }
 
   .anim-float {
-    animation: float-soft 5.5s ease-in-out infinite;
+    will-change: transform;
+    animation: float-soft 4.8s ease-in-out infinite;
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    will-change: transform;
+  }
+
+  .marquee-track-left {
+    animation: marquee-left 36s linear infinite;
+  }
+
+  .marquee-track-right {
+    animation: marquee-right 40s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track-left,
+  .marquee-wrap:hover .marquee-track-right {
+    animation-play-state: paused;
   }
 }
 
