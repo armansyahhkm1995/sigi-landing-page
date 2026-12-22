@@ -1,0 +1,83 @@
+import type { Metadata, Viewport } from 'next'
+import { Geist } from 'next/font/google'
+import { Navbar } from '@/components/navbar'
+import { Footer } from '@/components/footer'
+import { JsonLd } from '@/components/json-ld'
+import { siteConfig } from '@/lib/site-config'
+import './globals.css'
+
+const geist = Geist({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-geist',
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: [
+    'SigiHR',
+    'AI Resume Screening Indonesia',
+    'ATS Indonesia',
+    'Background Check UU PDP',
+    'Analisis Sentimen Kandidat',
+    'HRIS Indonesia',
+    'Aplikasi Absensi Wajah',
+    'Anti Fake GPS',
+    'Software HR Startup',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: siteConfig.url,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0b1220',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.name,
+  url: siteConfig.url,
+  email: siteConfig.email,
+  telephone: `+${siteConfig.whatsappDigits}`,
+  areaServed: 'ID',
+  description: siteConfig.description,
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="id" className={geist.variable}>
+      <body className="min-h-screen bg-canvas text-ink antialiased">
+        <a
+          href="#konten-utama"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Lewati ke konten utama
+        </a>
+        <JsonLd data={organizationSchema} />
+        <Navbar />
+        <main id="konten-utama">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
