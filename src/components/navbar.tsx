@@ -17,7 +17,6 @@ const PRODUCT_LINKS = [
 const MAIN_LINKS = [
   { href: '/harga', label: 'Harga' },
   { href: '/tools', label: 'Tools' },
-  { href: '/#faq', label: 'FAQ' },
 ]
 
 export function Navbar() {

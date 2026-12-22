@@ -16,17 +16,17 @@ const demoSchema = z.object({
 })
 
 const INTEREST_OPTIONS = [
-  { value: 'pilot-ats', label: 'Pilot Gratis 10–20 CV (Resume Screening + BGC)' },
-  { value: 'ats-starter', label: 'Rekrutmen AI — Starter (100 CV/bln)' },
-  { value: 'ats-growth', label: 'Rekrutmen AI — Growth (500 CV/bln)' },
-  { value: 'hris-mobile', label: 'Core HRIS + Aplikasi Mobile' },
-  { value: 'suite-enterprise', label: 'SigiHR Suite (All-in-One / Enterprise)' },
+  { value: 'suite-enterprise', label: 'Sigi Suite — All Bundle (ATS + HR + Mobile)' },
+  { value: 'ats-starter', label: 'Sigi ATS (Resume Screening & Background Check)' },
+  { value: 'hris-mobile', label: 'Sigi HR + Sigi Mobile (Core HRIS & Aplikasi)' },
+  { value: 'sigi-hr', label: 'Sigi HR (Core HRIS)' },
+  { value: 'sigi-mobile', label: 'Sigi Mobile (Absensi Wajah & Approval)' },
 ]
 
-export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: string }) {
+export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInterest?: string }) {
   const validInitial = INTEREST_OPTIONS.some((o) => o.value === initialInterest)
     ? initialInterest
-    : 'pilot-ats'
+    : 'suite-enterprise'
 
   const [interest, setInterest] = useState(validInitial)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -225,7 +225,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
           id="notes"
           name="notes"
           rows={3}
-          placeholder="Contoh: Sedang membuka lowongan Customer Service dengan 200+ pelamar..."
+          placeholder="Contoh: Ingin merapikan rekrutmen, absensi karyawan lapangan, dan slip gaji dalam satu sistem..."
           className="field mt-1.5"
         />
       </div>

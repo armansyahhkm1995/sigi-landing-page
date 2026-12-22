@@ -66,24 +66,27 @@ export function PricingEstimator() {
         </div>
       </div>
 
-      {/* Volume discount tier pills */}
+      {/* Volume discount tier buttons (clickable to jump slider & price!) */}
       <div className="mt-5 flex flex-wrap gap-2 text-xs">
         {[
-          { label: '10–100: Normal', active: employees <= 100 },
-          { label: '101–250: Diskon 10%', active: employees > 100 && employees <= 250 },
-          { label: '251–500: Diskon 15%', active: employees > 250 && employees <= 500 },
-          { label: '501+: Diskon 20%', active: employees > 500 },
+          { label: '10–100: Normal', target: 50, active: employees <= 100 },
+          { label: '101–250: Diskon 10%', target: 150, active: employees > 100 && employees <= 250 },
+          { label: '251–500: Diskon 15%', target: 350, active: employees > 250 && employees <= 500 },
+          { label: '501+: Diskon 20%', target: 600, active: employees > 500 },
         ].map((tier) => (
-          <span
+          <button
             key={tier.label}
+            type="button"
+            onClick={() => setEmployees(tier.target)}
+            aria-pressed={tier.active}
             className={
               tier.active
-                ? 'rounded-full border border-brand bg-tint-sky px-3 py-1 font-bold text-accent-deep'
-                : 'rounded-full border border-line bg-paper px-3 py-1 font-medium text-ink-soft'
+                ? 'rounded-full border border-brand bg-tint-sky px-3 py-1.5 font-bold text-accent-deep transition'
+                : 'rounded-full border border-line bg-paper px-3 py-1.5 font-medium text-ink-soft transition hover:border-brand/50 hover:text-ink'
             }
           >
             {tier.label}
-          </span>
+          </button>
         ))}
       </div>
 
