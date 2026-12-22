@@ -1,127 +1,366 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, FileCheck2, ShieldAlert, ShieldCheck, UserCheck } from 'lucide-react'
-import { SCREENING_METRICS } from '@/data/content'
-import { siteConfig } from '@/lib/site-config'
+import { ArrowRight, CheckCircle2, FileSearch, ShieldCheck, SlidersHorizontal, Sparkles, Users } from 'lucide-react'
+import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Rekrutmen AI — Resume Screening & Background Check UU PDP',
+  title: 'Sigi ATS — Resume Screening & Background Check UU PDP',
   description:
-    'Saring CV lebih cepat dengan skoring deterministik 9 metrik tanpa halusinasi dan cek jejak digital kandidat berbasis persetujuan UU PDP.',
+    'Kenali bagaimana Sigi ATS membantu tim HR menyaring ratusan CV secara objektif, mendeteksi tanda bahaya kandidat, dan menjalankan Background Check sesuai UU PDP.',
   alternates: { canonical: '/rekrutmen' },
 }
 
+const ATS_BREAKDOWNS = [
+  {
+    number: '01',
+    icon: FileSearch,
+    problemTitle: 'Tsunami CV & jebakan format kreatif',
+    problem:
+      'HR lelah menyortir ratusan bundel CV satu per satu. Kandidat berpotensi sering terbuang hanya karena layout kreatif dua kolom, sementara CV penuh kata kunci palsu justru lolos.',
+    benefitTitle: 'Kurasi objektif dalam hitungan menit',
+    benefit:
+      'Tim HR langsung mendapatkan urutan kandidat terbaik berdasarkan substansi kompetensi nyata — bukan sekadar tampilan atau trik kata kunci.',
+    featureTitle: 'Pembaca CV Cerdas & Penilaian Kualifikasi Inti',
+    features: [
+      'Menilai kesesuaian keahlian, pengalaman kerja, pendidikan, dan sertifikasi sesuai kriteria lowongan',
+      'Mendukung dokumen PDF & Word dari berbagai gaya layout standar maupun kreatif',
+      'Menjaga konsistensi standar penilaian untuk setiap pelamar pada posisi yang sama',
+    ],
+  },
+  {
+    number: '02',
+    icon: SlidersHorizontal,
+    problemTitle: 'Risiko salah rekrut & biaya turnover tinggi',
+    problem:
+      'Banyak kandidat terlihat cocok di atas kertas, tetapi memiliki riwayat sering berpindah kerja dalam waktu singkat, menulis deskripsi pasif tanpa hasil nyata, atau kurang teliti.',
+    benefitTitle: 'Tanda bahaya terlihat sebelum tahap wawancara',
+    benefit:
+      'HR dapat menghemat waktu wawancara dengan langsung mengetahui kandidat mana yang perlu didalami karakter, kestabilan kerja, atau ketelitiannya.',
+    featureTitle: 'Filter Kualitas & Red Flags Otomatis',
+    features: [
+      'Mendeteksi indikasi perpindahan kerja terlalu sering (job hopping)',
+      'Menandai CV yang tidak memuat dampak atau pencapaian kerja terukur',
+      'Memantau kerapian bahasa/salah ketik serta keringkasan isi dokumen',
+      'Kendali sederhana berupa tombol aktif/nonaktif sesuai kebutuhan posisi',
+    ],
+  },
+  {
+    number: '03',
+    icon: Users,
+    problemTitle: 'Satu standar tidak cocok untuk semua level posisi',
+    problem:
+      'Menilai lulusan baru dengan ekspektasi manajer senior itu tidak adil. Di sisi lain, profesi teregulasi menuntut syarat lisensi wajib yang tidak boleh terlewat.',
+    benefitTitle: 'Penilaian adil sesuai jenjang & aman secara regulasi',
+    benefit:
+      'HR tidak perlu mengatur aturan dari nol setiap kali membuka lowongan — cukup pilih profil posisi dan kandidat tidak memenuhi syarat wajib langsung tersaring.',
+    featureTitle: 'Preset Level Kandidat & Aturan Gugur Wajib',
+    features: [
+      'Preset siap pakai untuk Entry-Level, Junior/Mid, Senior/Manager, hingga C-Level/Peneliti',
+      'Prioritas penilaian otomatis menyesuaikan kebutuhan tiap jenjang',
+      'Aturan gugur otomatis (knock-out) untuk profesi berlisensi seperti akuntansi, teknik, medis, hukum, dan K3',
+    ],
+  },
+  {
+    number: '04',
+    icon: Sparkles,
+    problemTitle: 'Sulit menjelaskan alasan lolos atau gugur ke Hiring Manager',
+    problem:
+      'Keputusan seleksi awal sering terasa subjektif dan memicu perdebatan bolak-balik antara tim HR dan user divisi saat menentukan siapa yang layak diwawancarai.',
+    benefitTitle: 'Keputusan cepat, transparan & mudah disepakati',
+    benefit:
+      'Hiring Manager langsung memahami alasan di balik urutan prioritas kandidat tanpa harus membaca ulang puluhan CV dari awal.',
+    featureTitle: 'Papan Peringkat & Klasifikasi Tier Kandidat',
+    features: [
+      'Mengelompokkan pelamar secara jelas ke dalam kategori: Sangat Direkomendasikan, Layak Wawancara, Cadangan, dan Belum Sesuai',
+      'Menampilkan ringkasan kelebihan, kekurangan, serta poin yang perlu dikonfirmasi saat interview',
+      'Mempermudah kolaborasi HR dan user divisi dalam memilih shortlist',
+    ],
+  },
+  {
+    number: '05',
+    icon: ShieldCheck,
+    problemTitle: 'Kekhawatiran privasi data & risiko reputasi kandidat',
+    problem:
+      'Pemeriksaan latar belakang sembarangan berisiko melanggar regulasi perlindungan data pribadi (UU PDP) dan salah menilai kandidat akibat informasi tanpa konteks.',
+    benefitTitle: 'Ketenangan hukum & penilaian yang adil bagi kandidat',
+    benefit:
+      'Perusahaan terlindungi secara kepatuhan dan kandidat diperlakukan secara etis — keputusan tetap sepenuhnya berada di tangan tim HR.',
+    featureTitle: 'Background Check Berbasis Consent & Verifikasi Manusia',
+    features: [
+      'Pengecekan jejak digital hanya berjalan setelah kandidat menyetujui tautan consent resmi (UU PDP No. 27 Tahun 2022)',
+      'Temuan diberi konteks dan status tinjauan agar tidak terjadi penolakan otomatis yang keliru',
+      'Riwayat persetujuan dan keputusan HR tercatat rapi untuk kebutuhan audit',
+    ],
+  },
+  {
+    number: '06',
+    icon: CheckCircle2,
+    problemTitle: 'Antrean macet akibat file rusak, scan, atau bahasa asing',
+    problem:
+      'Saat ratusan pelamar mengirim CV bersamaan, selalu ada file berpassword, hasil foto/scan buram, atau dokumen berbahasa di luar cakupan yang membuat proses terhenti.',
+    benefitTitle: 'Proses tetap lancar tanpa membebani tim HR',
+    benefit:
+      'HR tidak perlu mengulang unggahan dari awal — file yang tidak terbaca dipisahkan otomatis agar langsung bisa ditinjau manual.',
+    featureTitle: 'Antrean Pemrosesan Massal & Penyaring File Otomatis',
+    features: [
+      'Mendukung pemrosesan banyak CV sekaligus di latar belakang dengan status progres yang jelas',
+      'File rusak, terkunci password, atau hasil gambar scan otomatis dipindahkan ke daftar tinjauan manual',
+      'Deteksi bahasa otomatis memastikan penilaian hanya dijalankan pada dokumen yang didukung (Indonesia & Inggris)',
+    ],
+  },
+] as const
+
 export default function RekrutmenPage() {
+  const waUrl = buildWhatsAppUrl(
+    'Halo tim SigiHR, saya ingin menjadwalkan demo detail untuk Sigi ATS (Resume Screening & Background Check).',
+  )
+
   return (
-    <div className="py-14 lg:py-20">
-      <div className="container-page">
-        <div className="max-w-3xl">
-          <span className="inline-block rounded-full bg-tint-sky px-3 py-1 text-xs font-semibold text-brand">
-            Pintu Masuk 1 • Rekrutmen AI
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Resume Screening &amp; Background Check yang Transparan dan Etis
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Bantu tim HR menyaring ratusan CV dengan alasan skor yang jelas, lalu jalankan pemeriksaan jejak digital
-            hanya pada finalis yang sudah memberikan persetujuan sesuai <strong>UU PDP No. 27 Tahun 2022</strong>.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/demo?interest=pilot-ats"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-accent-deep"
-            >
-              Ajukan Pilot Gratis {siteConfig.pilotQuotaLabel}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/tools/kalkulator-hemat-waktu-screening"
-              className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-6 text-sm font-semibold text-ink hover:bg-tint-sky/60"
-            >
-              Hitung Penghematan Waktu
-            </Link>
+    <>
+      {/* HERO — Matches Home layout with smooth floating Sigi ATS FE visuals */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-14 pt-12 md:pb-20 md:pt-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-8 h-[480px] w-[480px] rounded-full bg-accent-blue/10 blur-3xl"
+        />
+
+        <div className="container-page relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.2fr]">
+          <div>
+            <p className="eyebrow">Produk 01 · Sigi ATS</p>
+            <h1 className="t-display mt-4 text-ink">
+              <span className="block">Saring CV Objektif,</span>
+              <span className="block text-brand">Verifikasi Lebih Aman.</span>
+            </h1>
+            <p className="t-body mt-5 max-w-xl text-ink-soft">
+              Dari daftar kandidat yang sudah di-screen, ringkasan hasil penilaian, hingga hasil Background Check
+              berbasis persetujuan UU PDP — semua dirancang agar tim HR mengambil keputusan lebih cepat dan percaya diri.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href="/demo?interest=ats-starter" className="btn">
+                Minta demo Sigi ATS
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href="#breakdown-ats" className="btn-outline">
+                Pelajari selengkapnya
+              </a>
+            </div>
+          </div>
+
+          {/* 3 Floating Sigi ATS Frontend Visuals: Daftar Kandidat, Hasil Screen, Hasil Background Check */}
+          <div className="anim-hero-rise relative mx-auto w-full max-w-[660px] pb-6 pt-2 sm:pb-10">
+            {/* Horizontal aligned benefit pills */}
+            <div className="relative z-40 mb-5 flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap">
+              {[
+                { dot: 'bg-brand', text: 'Daftar kandidat terurut' },
+                { dot: 'bg-accent-purple', text: 'Alasan skor transparan' },
+                { dot: 'bg-ok', text: 'BGC wajib consent UU PDP' },
+              ].map((b, idx) => (
+                <div
+                  key={b.text}
+                  className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
+                  style={{ animationDuration: `${4.6 + idx * 0.5}s`, animationDelay: `${idx * 0.3}s` }}
+                >
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${b.dot}`} />
+                  {b.text}
+                </div>
+              ))}
+            </div>
+
+            <div className="relative">
+              {/* Main Visual 1: Daftar Kandidat / Dashboard Sigi ATS */}
+              <div
+                className="anim-float relative z-10 w-[86%] overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_28px_70px_-34px_rgba(22,104,184,0.38)]"
+                style={{ animationDuration: '5.6s' }}
+              >
+                <div className="flex items-center justify-between border-b border-line bg-tint-sky/70 px-3.5 py-2">
+                  <span className="text-[10px] font-bold text-accent-deep">Daftar Kandidat &amp; Screening</span>
+                  <span className="h-2 w-2 rounded-full bg-ok" />
+                </div>
+                <img
+                  src="/screenshots/sigi-ats-dashboard.png"
+                  alt="Tampilan asli daftar kandidat dan dashboard screening Sigi ATS"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+
+              {/* Overlapping Visual 2: Hasil Background Check */}
+              <div
+                className="anim-float relative z-20 -mt-14 ml-auto mr-0 w-[62%] overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_24px_55px_-24px_rgba(26,168,157,0.38)] sm:-mt-20"
+                style={{ animationDuration: '6.3s', animationDelay: '0.8s' }}
+              >
+                <div className="flex items-center justify-between border-b border-line bg-tint-cyan/80 px-3 py-1.5">
+                  <span className="text-[10px] font-bold text-ok">Hasil Background Check</span>
+                  <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-semibold text-ok">UU PDP</span>
+                </div>
+                <img
+                  src="/screenshots/sigi-bgc-overview.png"
+                  alt="Tampilan asli hasil Background Check dan status persetujuan pada Sigi ATS"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+
+              {/* Overlapping Visual 3: Ringkasan Hasil Screening CV */}
+              <div
+                className="anim-float absolute -left-2 bottom-4 z-30 hidden w-[215px] rounded-2xl border border-line bg-paper p-3.5 shadow-[0_22px_50px_-24px_rgba(17,17,20,0.35)] sm:block"
+                style={{ animationDuration: '5s', animationDelay: '0.4s' }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-accent-deep">Hasil Screening</span>
+                  <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] font-bold text-ok">Layak</span>
+                </div>
+                <div className="mt-2 space-y-1.5 text-[11px]">
+                  <div className="flex justify-between rounded-lg bg-tint-sky/70 px-2.5 py-1">
+                    <span className="text-ink-soft">Keahlian</span>
+                    <span className="font-bold text-ink">Sesuai</span>
+                  </div>
+                  <div className="flex justify-between rounded-lg bg-tint-sky/70 px-2.5 py-1">
+                    <span className="text-ink-soft">Pengalaman</span>
+                    <span className="font-bold text-ink">Memenuhi</span>
+                  </div>
+                  <div className="flex justify-between rounded-lg bg-tint-cyan/60 px-2.5 py-1">
+                    <span className="text-ink-soft">Red Flags</span>
+                    <span className="font-bold text-ok">Bersih</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Resume Screening 9 metrics */}
-        <section className="mt-16">
-          <div className="flex items-center gap-2 text-brand">
-            <FileCheck2 className="h-5 w-5" />
-            <h2 className="text-2xl font-bold text-ink">1. Resume Screening Deterministik (9 Metrik)</h2>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm text-ink-soft">
-            Setiap CV dinilai menggunakan rubrik bobot yang konsisten sehingga hasil dapat dijelaskan kembali kepada
-            Hiring Manager maupun audit internal.
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SCREENING_METRICS.map((m) => (
-              <div key={m.name} className="rounded-2xl border border-line bg-white p-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-ink">{m.name}</h3>
-                  <span className="rounded-full bg-tint-sky px-2.5 py-0.5 text-xs font-bold text-brand">
-                    {m.weight}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-ink-soft">{m.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Background Check UU PDP */}
-        <section className="mt-16 rounded-3xl border border-line bg-white p-8 lg:p-10">
-          <div className="flex items-center gap-2 text-ok">
-            <ShieldCheck className="h-6 w-6" />
-            <h2 className="text-2xl font-bold text-ink">2. Background Check &amp; Analisis Sentimen (UU PDP)</h2>
-          </div>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft">
-            Berbeda dari alat scraping liar, SigiHR menempatkan <strong>persetujuan kandidat</strong> dan{' '}
-            <strong>verifikasi manusia</strong> sebagai syarat utama.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl bg-tint-sky/60 p-5">
-              <UserCheck className="h-5 w-5 text-ink" />
-              <h3 className="mt-3 text-base font-bold text-ink">Wajib Consent Kandidat</h3>
-              <p className="mt-1.5 text-sm text-ink-soft">
-                Kandidat menerima tautan persetujuan digital sebelum pengecekan jejak digital dimulai, lengkap dengan
-                catatan audit.
-              </p>
-            </div>
-            <div className="rounded-2xl bg-tint-sky/60 p-5">
-              <ShieldAlert className="h-5 w-5 text-brand" />
-              <h3 className="mt-3 text-base font-bold text-ink">Human-in-the-Loop</h3>
-              <p className="mt-1.5 text-sm text-ink-soft">
-                Indikasi kata kunci dan sentimen tidak pernah menolak kandidat secara otomatis — HR wajib meninjau
-                konteksnya.
-              </p>
-            </div>
-            <div className="rounded-2xl bg-tint-sky/60 p-5">
-              <CheckCircle2 className="h-5 w-5 text-ok" />
-              <h3 className="mt-3 text-base font-bold text-ink">Hanya Untuk Finalis</h3>
-              <p className="mt-1.5 text-sm text-ink-soft">
-                Biaya tetap terkendali karena Background Check umumnya hanya dijalankan pada 5–10% kandidat finalis.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <section className="mt-14 rounded-3xl bg-ink p-8 text-white lg:flex lg:items-center lg:justify-between lg:p-10">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold">Siap Menguji dengan 10–20 CV Asli?</h2>
-            <p className="mt-2 text-sm text-paper/75">
-              Mulai tanpa migrasi HRIS lama, dilengkapi Mutual NDA &amp; DPA dan opsi hapus permanen bila tidak lanjut.
+      {/* BREAKDOWN DETAIL: PROBLEM (Orange) -> BENEFIT (Blue) -> FITUR SIGI ATS (Green) */}
+      <section id="breakdown-ats" className="bg-paper py-16 md:py-24">
+        <div className="container-page">
+          <div className="mx-auto max-w-3xl text-center" data-reveal>
+            <p className="eyebrow">Bedah Kemampuan Sigi ATS</p>
+            <h2 className="t-head mt-2 text-ink">
+              Setiap masalah HR diterjemahkan menjadi benefit &amp; fitur nyata
+            </h2>
+            <p className="t-body mt-3 text-ink-soft">
+              Dirancang untuk orang HR non-IT: tidak ada rumus rumit yang perlu dipelajari, fokus pada kejelasan hasil
+              dan kemudahan mengambil keputusan.
             </p>
           </div>
-          <Link
-            href="/demo?interest=pilot-ats"
-            className="mt-6 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-accent-deep lg:mt-0"
-          >
-            Jadwalkan Pilot Gratis <ArrowRight className="h-4 w-4" />
-          </Link>
-        </section>
-      </div>
-    </div>
+
+          <div className="mt-12 space-y-8">
+            {ATS_BREAKDOWNS.map((item) => {
+              const Icon = item.icon
+              return (
+                <article
+                  key={item.number}
+                  data-reveal
+                  className="rounded-3xl border border-line bg-tint-sky/25 p-5 md:p-7"
+                >
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-paper text-brand shadow-sm">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">
+                      Kasus {item.number}
+                    </span>
+                  </div>
+
+                  <div className="grid gap-4 lg:grid-cols-3">
+                    {/* Problem — Pastel Orange */}
+                    <div className="rounded-2xl border border-accent-orange/30 bg-tint-peach p-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">Problem</p>
+                      <h3 className="mt-2 text-base font-bold text-ink">{item.problemTitle}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.problem}</p>
+                    </div>
+
+                    {/* Benefit — Pastel Blue */}
+                    <div className="rounded-2xl border border-brand/30 bg-tint-sky p-5">
+                      <p className="eyebrow">Benefit / Masalah yang Hilang</p>
+                      <h3 className="mt-2 text-base font-bold text-ink">{item.benefitTitle}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink">{item.benefit}</p>
+                    </div>
+
+                    {/* Features — Pastel Green */}
+                    <div className="rounded-2xl border border-ok/35 bg-tint-cyan p-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ok">Fitur Sigi ATS</p>
+                      <h3 className="mt-2 text-base font-bold text-ink">{item.featureTitle}</h3>
+                      <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
+                        {item.features.map((f) => (
+                          <li key={f} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTOH GAMBARAN KEPUTUSAN (Tanpa Rumus) */}
+      <section className="bg-tint-sky py-16 md:py-20">
+        <div className="container-page" data-reveal>
+          <div className="max-w-2xl">
+            <p className="eyebrow">Gambaran di Lapangan</p>
+            <h2 className="t-head mt-2 text-ink">Bagaimana Sigi ATS membantu pertimbangan HR</h2>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-3xl border border-line bg-paper p-7">
+              <span className="inline-block rounded-full bg-tint-peach px-3 py-1 text-xs font-bold text-accent-orange">
+                Perlu Pendalaman
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-ink">Keahlian cocok, tetapi sering pindah kerja</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Meski keahlian teknis kandidat sesuai kebutuhan, sistem memberi tanda perhatian pada riwayat kerja
+                yang sangat singkat dan minim capaian terukur — sehingga HR dapat langsung menggali alasannya sebelum
+                memutuskan lanjut.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-line bg-paper p-7">
+              <span className="inline-block rounded-full bg-tint-cyan px-3 py-1 text-xs font-bold text-ok">
+                Layak Wawancara
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-ink">Pengalaman kuat, hanya kurang satu sertifikasi</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Jika sertifikasi bukan syarat wajib regulasi, kandidat tetap muncul di daftar prioritas wawancara
+                dengan catatan transparan bagian mana yang belum terpenuhi untuk dikonfirmasi bersama Hiring Manager.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA PENUTUP */}
+      <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
+        />
+        <div className="container-page relative text-center" data-reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand">Sigi ATS</p>
+          <h2 className="t-big mx-auto mt-3 max-w-2xl">
+            Siap melihat hasil Sigi ATS pada lowongan nyata Anda?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base text-paper/75">
+            Jadwalkan demo singkat 20 menit bersama tim kami atau hubungi langsung lewat WhatsApp.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/demo?interest=ats-starter" className="btn-on-dark">
+              Minta demo Sigi ATS
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-7 text-sm font-semibold text-paper transition hover:bg-white/10"
+            >
+              Chat WhatsApp ({siteConfig.whatsappDisplay})
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
