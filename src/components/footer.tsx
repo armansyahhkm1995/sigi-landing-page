@@ -57,7 +57,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/demo?interest=pilot-ats" className="hover:text-paper">
+                <Link href="/demo?interest=suite-enterprise" className="hover:text-paper">
                   Minta demo
                 </Link>
               </li>

@@ -101,7 +101,7 @@ export function Navbar() {
             </Link>
           ))}
 
-          <Link href="/demo?interest=pilot-ats" className="btn min-h-10 px-5 text-xs">
+          <Link href="/demo?interest=suite-enterprise" className="btn min-h-10 px-5 text-xs">
             Minta demo
           </Link>
         </nav>
@@ -174,11 +174,11 @@ export function Navbar() {
 
           <div className="border-t border-line bg-tint-sky/60 p-4">
             <Link
-              href="/demo?interest=pilot-ats"
+              href="/demo?interest=suite-enterprise"
               onClick={() => setMobileOpen(false)}
               className="btn w-full"
             >
-              Minta demo &amp; Pilot Gratis
+              Coba Ekosistem SigiHR
             </Link>
           </div>
         </div>

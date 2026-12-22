@@ -131,10 +131,10 @@ export function CalculatorWidget({ slug }: { slug: string }) {
 
           <div className="mt-6 border-t border-white/10 pt-5">
             <Link
-              href="/demo?interest=pilot-ats"
+              href="/demo?interest=suite-enterprise"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:text-paper"
             >
-              Otomatiskan HR &amp; Rekrutmen dengan SigiHR <ArrowRight className="h-4 w-4" />
+              Coba Seluruh Ekosistem SigiHR <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
