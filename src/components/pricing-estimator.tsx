@@ -2,71 +2,122 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { formatRupiah } from '@/lib/utils'
 
 const PLAN_RATES = [
-  { id: 'basic', name: 'Basic', rate: 11900 },
-  { id: 'essential', name: 'Essential', rate: 19900 },
-  { id: 'suite', name: 'Suite (HRIS + Rekrutmen AI)', rate: 25000 },
+  { id: 'hr-mobile', name: 'Sigi HR + Sigi Mobile', rate: 19900 },
+  { id: 'suite', name: 'Sigi Suite (All Bundle)', rate: 25000 },
 ] as const
 
+function getVolumeDiscount(employees: number): { rate: number; label: string } {
+  if (employees > 500) return { rate: 0.2, label: 'Diskon Volume 20% (500+ karyawan)' }
+  if (employees > 250) return { rate: 0.15, label: 'Diskon Volume 15% (251–500 karyawan)' }
+  if (employees > 100) return { rate: 0.1, label: 'Diskon Volume 10% (101–250 karyawan)' }
+  return { rate: 0, label: 'Harga standar (10–100 karyawan)' }
+}
+
 export function PricingEstimator() {
-  const [employees, setEmployees] = useState(50)
+  const [employees, setEmployees] = useState(120)
   const [billing, setBilling] = useState<'monthly' | 'annual'>('annual')
-  const [planId, setPlanId] = useState<(typeof PLAN_RATES)[number]['id']>('essential')
+  const [planId, setPlanId] = useState<(typeof PLAN_RATES)[number]['id']>('suite')
 
   const plan = PLAN_RATES.find((p) => p.id === planId) ?? PLAN_RATES[1]
   const billableEmployees = Math.max(10, employees)
-  const discount = billing === 'annual' ? 0.85 : 1
-  const monthlyEstimate = Math.round(billableEmployees * plan.rate * discount)
+  const baseMonthly = billableEmployees * plan.rate
+  const volume = getVolumeDiscount(billableEmployees)
+  const afterVolume = baseMonthly * (1 - volume.rate)
+  const annualFactor = billing === 'annual' ? 0.85 : 1
+  const finalMonthly = Math.round(afterVolume * annualFactor)
+  const totalSaved = Math.round(baseMonthly - finalMonthly)
 
   return (
-    <div className="rounded-3xl border border-line bg-paper p-6 md:p-8">
+    <div className="rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-34px_rgba(22,104,184,0.28)] md:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-xl font-bold text-ink">Estimasi Biaya Core HRIS + Mobile</h3>
-          <p className="mt-1 text-sm text-ink-soft">Minimum billing 10 karyawan · Opsi tahunan hemat 15%.</p>
+          <h3 className="text-xl font-bold text-ink">Simulasi Harga Sigi HR + Mobile &amp; Sigi Suite</h3>
+          <p className="mt-1 text-sm text-ink-soft">
+            Makin banyak karyawan, makin besar potongan volume otomatis (hingga 20%).
+          </p>
         </div>
         <div className="inline-flex rounded-full border border-line bg-tint-sky p-1 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setBilling('monthly')}
-            className={billing === 'monthly' ? 'rounded-full bg-paper px-3.5 py-2 text-ink shadow-sm' : 'px-3.5 py-2 text-ink-soft'}
+            className={
+              billing === 'monthly'
+                ? 'rounded-full bg-paper px-3.5 py-2 text-ink shadow-sm'
+                : 'px-3.5 py-2 text-ink-soft'
+            }
           >
             Bulanan
           </button>
           <button
             type="button"
             onClick={() => setBilling('annual')}
-            className={billing === 'annual' ? 'rounded-full bg-ink px-3.5 py-2 text-paper shadow-sm' : 'px-3.5 py-2 text-ink-soft'}
+            className={
+              billing === 'annual'
+                ? 'rounded-full bg-ink px-3.5 py-2 text-paper shadow-sm'
+                : 'px-3.5 py-2 text-ink-soft'
+            }
           >
             Tahunan (-15%)
           </button>
         </div>
       </div>
 
+      {/* Volume discount tier pills */}
+      <div className="mt-5 flex flex-wrap gap-2 text-xs">
+        {[
+          { label: '10–100: Normal', active: employees <= 100 },
+          { label: '101–250: Diskon 10%', active: employees > 100 && employees <= 250 },
+          { label: '251–500: Diskon 15%', active: employees > 250 && employees <= 500 },
+          { label: '501+: Diskon 20%', active: employees > 500 },
+        ].map((tier) => (
+          <span
+            key={tier.label}
+            className={
+              tier.active
+                ? 'rounded-full border border-brand bg-tint-sky px-3 py-1 font-bold text-accent-deep'
+                : 'rounded-full border border-line bg-paper px-3 py-1 font-medium text-ink-soft'
+            }
+          >
+            {tier.label}
+          </span>
+        ))}
+      </div>
+
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <div className="space-y-4">
+        <div className="space-y-5">
           <div>
             <label htmlFor="emp-range" className="flex items-center justify-between text-sm font-semibold text-ink">
               <span>Jumlah Karyawan</span>
-              <span className="text-accent-deep">{employees} karyawan</span>
+              <span className="rounded-full bg-tint-sky px-3 py-0.5 text-accent-deep">
+                {employees} karyawan
+              </span>
             </label>
             <input
               id="emp-range"
               type="range"
               min={10}
-              max={500}
-              step={5}
+              max={750}
+              step={10}
               value={employees}
               onChange={(e) => setEmployees(Number(e.target.value))}
-              className="mt-2 w-full accent-[#2490ef]"
+              className="mt-3 w-full accent-[#2490ef]"
             />
+            <div className="mt-1 flex justify-between text-[11px] text-ink-soft">
+              <span>10</span>
+              <span>100</span>
+              <span>250</span>
+              <span>500</span>
+              <span>750</span>
+            </div>
           </div>
 
           <div>
             <label htmlFor="plan-select" className="block text-sm font-semibold text-ink">
-              Pilih Paket HRIS
+              Pilih Paket
             </label>
             <select
               id="plan-select"
@@ -84,13 +135,32 @@ export function PricingEstimator() {
         </div>
 
         <div className="flex flex-col justify-center rounded-3xl bg-ink p-6 text-paper">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-paper/60">Estimasi per Bulan</p>
-          <div className="mt-1 text-3xl font-extrabold">{formatRupiah(monthlyEstimate)}</div>
-          <p className="mt-1 text-xs text-paper/75">
-            {billing === 'annual' ? 'Termasuk hemat 15% pembayaran tahunan.' : 'Ditagih bulanan tanpa ikatan panjang.'}
-          </p>
-          <Link href="/demo?interest=hris-mobile" className="btn-on-dark mt-5 w-full">
+          <div className="flex items-center justify-between gap-2 text-xs text-paper/65">
+            <span className="uppercase tracking-[0.1em]">Estimasi per Bulan</span>
+            {volume.rate > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-bold text-paper">
+                <Sparkles className="h-3 w-3" />
+                Hemat {Math.round(volume.rate * 100)}%
+              </span>
+            )}
+          </div>
+
+          <div className="mt-2 text-3xl font-extrabold">{formatRupiah(finalMonthly)}</div>
+
+          <div className="mt-2 space-y-1 text-xs text-paper/75">
+            <p>
+              Harga dasar: <span className={totalSaved > 0 ? 'line-through' : ''}>{formatRupiah(baseMonthly)}</span>
+            </p>
+            <p>{volume.label}</p>
+            {billing === 'annual' && <p>+ Tambahan hemat 15% pembayaran tahunan.</p>}
+            {totalSaved > 0 && (
+              <p className="font-semibold text-accent-teal">Total hemat {formatRupiah(totalSaved)} / bulan</p>
+            )}
+          </div>
+
+          <Link href="/demo?interest=suite-enterprise" className="btn-on-dark mt-5 w-full">
             Minta Penawaran Resmi
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
