@@ -36,7 +36,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#hris-core" className="hover:text-paper">
+                <Link href="/hris" className="hover:text-paper">
                   Core HRIS
                 </Link>
               </li>

@@ -240,3 +240,49 @@
     color: var(--color-accent-deep);
   }
 }
+
+/* ---------- gerak & animasi muncul (selaras baseline hris-landing-nine.vercel.app) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 650ms var(--ease-out),
+      transform 850ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes float-soft {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  .anim-hero-rise {
+    animation: hero-rise 700ms var(--ease-out) both;
+  }
+
+  .anim-float {
+    animation: float-soft 5.5s ease-in-out infinite;
+  }
+}
+

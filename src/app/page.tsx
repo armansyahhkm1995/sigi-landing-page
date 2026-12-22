@@ -11,16 +11,14 @@ import {
   Users,
 } from 'lucide-react'
 import { FaqAccordion } from '@/components/faq-accordion'
+import { HeroProductSwitcher } from '@/components/hero-showcase'
 import { JsonLd } from '@/components/json-ld'
 import {
   ATS_PRICING_PLANS,
   HOME_FAQS,
-  HRIS_PILLARS,
   HRIS_PRICING_PLANS,
   MARKET_STATS,
-  PERSONA_PAINS,
   ROADMAP_ITEMS,
-  SCREENING_METRICS,
 } from '@/data/content'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 import { formatRupiah } from '@/lib/utils'
@@ -54,7 +52,7 @@ const faqSchema = {
 
 export default function HomePage() {
   const waUrl = buildWhatsAppUrl(
-    'Halo tim SigiHR, saya tertarik mencoba Pilot Gratis 10–20 CV dan jadwalkan demo singkat.',
+    'Halo tim SigiHR, saya ingin menjadwalkan demo dan mengenal lebih lanjut ekosistem SigiHR (Rekrutmen AI, Core HRIS, dan Aplikasi Mobile).',
   )
 
   return (
@@ -62,26 +60,26 @@ export default function HomePage() {
       <JsonLd data={softwareSchema} />
       <JsonLd data={faqSchema} />
 
-      {/* 1. HERO — exact baseline sky gradient, two-tone bold Geist display headline, pill CTAs & 4 trust cards */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-12 pt-14 md:pb-16 md:pt-20">
+      {/* 1. HERO — 1 Payung Ekosistem, 3 Pilar Setara + Real Screenshot Tab Switcher */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-12 pt-12 md:pb-16 md:pt-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 top-8 h-[480px] w-[480px] rounded-full bg-accent-blue/10 blur-3xl"
         />
 
-        <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1.02fr_1fr]">
+        <div className="container-page relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.15fr]">
           <div>
-            <p className="eyebrow">Early Access · Pilot Gratis {siteConfig.pilotQuotaLabel}</p>
+            <p className="eyebrow">1 Ekosistem · 3 Produk Terintegrasi</p>
 
             <h1 className="t-display mt-4 text-ink">
-              <span className="block">Saring CV Lebih Cepat,</span>
-              <span className="block text-brand">Tanpa Ganti Sistem Lama.</span>
+              <span className="block">Satu Platform HR,</span>
+              <span className="block text-brand">dari Seleksi hingga Harian.</span>
             </h1>
 
-            <p className="t-body mt-6 max-w-xl text-ink-soft">
-              {siteConfig.name} menyatukan <strong>Resume Screening deterministik</strong>,{' '}
-              <strong>Background Check berbasis persetujuan UU PDP</strong>, <strong>Core HRIS</strong>, dan{' '}
-              <strong>Aplikasi Mobile</strong> dalam satu ekosistem yang ringan dipakai tim HR maupun karyawan.
+            <p className="t-body mt-5 max-w-xl text-ink-soft">
+              {siteConfig.name} menyatukan <strong>Rekrutmen AI (CV &amp; Background Check UU PDP)</strong>,{' '}
+              <strong>Core HRIS</strong>, dan <strong>Aplikasi Mobile</strong> dalam satu ekosistem. Mulai dari modul
+              yang paling Anda butuhkan hari ini — tanpa migrasi paksa.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -89,48 +87,13 @@ export default function HomePage() {
                 Minta demo &amp; Pilot Gratis
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="#strategi-masuk" className="btn-outline">
-                Pelajari selengkapnya
+              <a href="#tiga-produk" className="btn-outline">
+                Lihat 3 produk
               </a>
             </div>
           </div>
 
-          {/* Clean illustrative product showcase (baseline soft card aesthetic, zero fake PII) */}
-          <div className="relative">
-            <div className="rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.28)] md:p-7">
-              <div className="flex items-center justify-between border-b border-line pb-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
-                    Ilustrasi Alur Screening
-                  </p>
-                  <p className="mt-1 text-base font-bold text-ink">Senior Product Designer</p>
-                </div>
-                <span className="rounded-full bg-tint-cyan px-3 py-1 text-xs font-bold text-ok">
-                  Skor 82 / 100
-                </span>
-              </div>
-
-              <div className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between rounded-2xl bg-tint-sky px-4 py-3">
-                  <span className="font-medium text-ink">1. Relevansi Skill &amp; Pengalaman</span>
-                  <span className="font-semibold text-accent-deep">Tinggi</span>
-                </div>
-                <div className="flex items-center justify-between rounded-2xl bg-tint-peach px-4 py-3">
-                  <span className="font-medium text-ink">2. Persetujuan BGC (UU PDP)</span>
-                  <span className="font-semibold text-wait">Menunggu Consent</span>
-                </div>
-                <div className="flex items-center justify-between rounded-2xl bg-tint-lavender px-4 py-3">
-                  <span className="font-medium text-ink">3. Tinjauan HR (Human-in-the-Loop)</span>
-                  <span className="font-semibold text-ink">Siap Ditinjau</span>
-                </div>
-              </div>
-
-              <p className="mt-5 rounded-2xl bg-tint-sky/60 p-3.5 text-xs leading-relaxed text-ink-soft">
-                <strong className="text-ink">Transparan &amp; Etis:</strong> Skor dihitung berdasarkan rubrik bobot
-                terukur tanpa halusinasi. Background Check hanya berjalan setelah kandidat menyetujui tautan consent.
-              </p>
-            </div>
-          </div>
+          <HeroProductSwitcher />
         </div>
 
         {/* 4 Trust Pillar Cards — matches baseline hero bottom row */}
@@ -138,7 +101,7 @@ export default function HomePage() {
           {[
             { icon: ShieldCheck, title: 'Selaras UU PDP', desc: 'Persetujuan kandidat wajib sebelum cek jejak digital.', bg: 'bg-tint-cyan/70' },
             { icon: CheckCircle2, title: 'Skor Deterministik', desc: '9 metrik berbobot jelas, bukan kotak hitam AI.', bg: 'bg-tint-sky' },
-            { icon: Layers, title: 'Tanpa Migrasi Paksa', desc: 'Mulai dari Rekrutmen AI atau Absensi Mobile dulu.', bg: 'bg-tint-lavender' },
+            { icon: Layers, title: 'Adopsi Modular', desc: 'Mulai dari 1 modul saja tanpa ganti sistem lama.', bg: 'bg-tint-lavender' },
             { icon: Lock, title: 'NDA & Hard Delete', desc: 'Data CV uji pilot dihapus permanen bila tidak lanjut.', bg: 'bg-tint-peach' },
           ].map((item) => {
             const Icon = item.icon
@@ -153,18 +116,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. VALIDASI PASAR — lavender pastel band */}
-      <section className="bg-tint-lavender/70 py-16 md:py-20">
-        <div className="container-page">
+      {/* 2. VALIDASI PASAR — white band */}
+      <section className="bg-paper py-14 md:py-16">
+        <div className="container-page" data-reveal>
           <div className="max-w-2xl">
-            <p className="eyebrow">Validasi Pasar</p>
+            <p className="eyebrow">Mengapa Ekosistem Ini Dibutuhkan</p>
             <h2 className="t-head mt-2 text-ink">
-              Biaya salah rekrut dan sistem HR rumit terjadi setiap hari
+              Masalah rekrutmen, data HR, dan absensi saling terhubung
             </h2>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MARKET_STATS.map((stat) => (
-              <div key={stat.value + stat.label} className="rounded-2xl border border-line bg-paper p-5">
+              <div key={stat.value + stat.label} className="rounded-2xl border border-line bg-tint-sky/40 p-5">
                 <div className="text-3xl font-extrabold tracking-tight text-accent-deep">{stat.value}</div>
                 <div className="mt-1 text-sm font-semibold text-ink">{stat.label}</div>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{stat.detail}</p>
@@ -175,216 +138,300 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. PROBLEM -> BRIDGE -> SOLUTION — clean white band */}
-      <section className="bg-paper py-16 md:py-20">
+      {/* 3. RINGKASAN 3 PILAR SETARA — Equal 1:1:1 Overview */}
+      <section id="tiga-produk" className="border-t border-line/70 bg-paper py-16 md:py-20">
         <div className="container-page">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Masalah &amp; Solusi</p>
-            <h2 className="t-head mt-2 text-ink">
-              Dirancang untuk tim HR, operasional lapangan, dan legal
-            </h2>
+          <div className="mx-auto max-w-2xl text-center" data-reveal>
+            <p className="eyebrow">3 Produk dalam 1 Platform</p>
+            <h2 className="t-head mt-2 text-ink">Pilih pintu masuk sesuai prioritas Anda</h2>
             <p className="t-body mt-3 text-ink-soft">
-              Mulai dari masalah yang paling menyita waktu dan biaya di perusahaan Anda tanpa merombak sistem lama.
+              Setiap produk dapat dipakai mandiri maupun saling terhubung penuh dari pelamar hingga karyawan aktif.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {PERSONA_PAINS.map((item, idx) => {
-              const tint = idx === 0 ? 'bg-tint-sky' : idx === 1 ? 'bg-tint-cyan/70' : 'bg-tint-peach'
-              return (
-                <div key={item.role} className={`flex flex-col rounded-3xl border border-line/80 ${tint} p-6`}>
-                  <span className="w-fit rounded-full bg-paper px-3 py-1 text-xs font-semibold text-accent-deep">
-                    {item.tag}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-ink">{item.role}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.problem}</p>
-                  <div className="mt-5 border-t border-line pt-4">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ok">Solusi SigiHR</p>
-                    <p className="mt-2 text-sm leading-relaxed text-ink">{item.solution}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. DUA PINTU MASUK (PINCER MOVEMENT) — sky pastel band */}
-      <section id="strategi-masuk" className="bg-tint-sky py-16 md:py-20">
-        <div className="container-page">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Zero Rip-and-Replace</p>
-            <h2 className="t-head mt-2 text-ink">
-              Dua pintu masuk tanpa mengganggu sistem lama Anda
-            </h2>
-            <p className="t-body mt-3 text-ink-soft">
-              Gunakan modul yang Anda butuhkan hari ini. Saat tim siap, semuanya terhubung mulus ke Core HRIS.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-            <div className="flex flex-col rounded-3xl border border-line bg-paper p-7">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-tint-sky text-brand">
+          <div className="mt-10 grid gap-6 lg:grid-cols-3" data-reveal>
+            <a
+              href="#produk-rekrutmen"
+              className="group flex flex-col rounded-3xl border border-line bg-tint-sky p-7 transition hover:border-brand/50"
+            >
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-brand">
                 <FileSearch className="h-5 w-5" />
               </div>
-              <p className="eyebrow mt-4">Pintu 1 · Rekrutmen</p>
+              <p className="eyebrow mt-5">Produk 01 · Untuk Recruiter &amp; HR</p>
               <h3 className="mt-1 text-xl font-bold text-ink">Rekrutmen AI (ATS + BGC)</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Untuk HR Director &amp; Recruiter. Bereskan penumpukan CV dan cek jejak digital berbasis persetujuan UU
-                PDP tanpa migrasi payroll.
+                Screening CV deterministik 9 metrik &amp; Background Check berbasis persetujuan UU PDP.
               </p>
-              <Link
-                href="/rekrutmen"
-                className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-accent-deep hover:underline"
-              >
-                Pelajari Rekrutmen AI <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-accent-deep group-hover:underline">
+                Lihat alur &amp; studi kasus <ArrowRight className="h-4 w-4" />
+              </span>
+            </a>
 
-            <div className="flex flex-col justify-center rounded-3xl bg-ink p-7 text-center text-paper">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-brand">
-                <Users className="h-6 w-6" />
+            <a
+              href="#produk-hris"
+              className="group flex flex-col rounded-3xl border border-line bg-tint-lavender p-7 transition hover:border-accent-purple/50"
+            >
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-accent-purple">
+                <Users className="h-5 w-5" />
               </div>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.1em] text-paper/60">Ekosistem Terpusat</p>
-              <h3 className="mt-1 text-xl font-bold">Core HRIS SigiHR</h3>
-              <p className="mt-2 text-sm leading-relaxed text-paper/75">
-                Kandidat lolos langsung siap masuk ke database karyawan, jadwal shift, absensi, cuti, dan slip gaji.
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.1em] text-accent-purple">
+                Produk 02 · Untuk HR Manager
               </p>
-            </div>
+              <h3 className="mt-1 text-xl font-bold text-ink">Core HRIS</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Pusat data karyawan, shift, cuti, lembur, slip gaji, ringkasan PPh 21 &amp; BPJS tanpa rumit ERP.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-ink group-hover:underline">
+                Lihat alur &amp; studi kasus <ArrowRight className="h-4 w-4" />
+              </span>
+            </a>
 
-            <div className="flex flex-col rounded-3xl border border-line bg-paper p-7">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-tint-cyan text-ok">
+            <a
+              href="#produk-mobile"
+              className="group flex flex-col rounded-3xl border border-line bg-tint-cyan p-7 transition hover:border-ok/60"
+            >
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-ok">
                 <Smartphone className="h-5 w-5" />
               </div>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.1em] text-ok">Pintu 2 · Operasional</p>
-              <h3 className="mt-1 text-xl font-bold text-ink">Absensi &amp; Aplikasi Mobile</h3>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.1em] text-ok">
+                Produk 03 · Untuk COO &amp; Karyawan
+              </p>
+              <h3 className="mt-1 text-xl font-bold text-ink">Aplikasi Mobile</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Untuk COO &amp; Manajer Lapangan. Verifikasi wajah, geofencing lokasi, mode offline, dan approval ringan
-                dari ponsel.
+                Absensi wajah, anti-Fake GPS, antrean offline tanpa sinyal, pengajuan &amp; approval di ponsel.
               </p>
-              <Link
-                href="/mobile-app"
-                className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-ok hover:underline"
-              >
-                Pelajari Aplikasi Mobile <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-ok group-hover:underline">
+                Lihat alur &amp; studi kasus <ArrowRight className="h-4 w-4" />
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 5. 9 METRIK RESUME SCREENING — white band */}
-      <section className="bg-paper py-16 md:py-20">
-        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">Produk Peluncuran Utama</p>
-            <h2 className="t-head mt-2 text-ink">
-              9 metrik transparan, bukan kotak hitam
+      {/* 4. BAND PRODUK 1 — REKRUTMEN AI (Sky Band): Problem -> Bridge -> Solution -> Case Study + Real Screenshot */}
+      <section id="produk-rekrutmen" className="bg-tint-sky py-16 md:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-6" data-reveal>
+            <p className="eyebrow">Produk 01 · Rekrutmen AI (ATS + Background Check)</p>
+            <h2 className="t-head text-ink">
+              Saring ratusan CV objektif &amp; cek jejak digital sesuai UU PDP
             </h2>
-            <p className="t-body mt-4 text-ink-soft">
-              Setiap kandidat dinilai berdasarkan rubrik berbobot yang bisa disesuaikan per posisi. HR dapat menjelaskan
-              alasan skor kepada Hiring Manager secara objektif — dan Background Check tetap wajib melewati persetujuan
-              kandidat.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+
+            <div className="space-y-3 rounded-2xl border border-line bg-paper p-5 text-sm">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-wait">Problem</p>
+                <p className="mt-1 text-ink-soft">
+                  HR habis berjam-jam menyortir ratusan CV, sementara ATS lawas sering membuang kandidat bagus karena
+                  layout kreatif atau tertipu <em>keyword stuffing</em>.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent-deep">Jembatan ke Solusi</p>
+                <p className="mt-1 text-ink">
+                  SigiHR menilai CV memakai <strong>9 metrik berbobot deterministik</strong> tanpa halusinasi, lalu
+                  menjalankan Background Check hanya pada finalis yang sudah menyetujui tautan consent UU PDP.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-ok">Ilustrasi Skenario (Case Study)</p>
+                <p className="mt-1 text-ink-soft">
+                  <strong>Mass hiring 150 CV Customer Service:</strong> baca manual ±3 menit/CV menyita{' '}
+                  <strong className="text-ink">7,5 jam kerja</strong>. Dengan SigiHR, HR langsung meninjau kandidat
+                  teratas lengkap dengan alasan skor &amp; celah skill.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
               <Link href="/rekrutmen" className="btn">
-                Lihat Detail Rekrutmen AI <ArrowRight className="h-4 w-4" />
+                Detail Rekrutmen AI <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/tools/kalkulator-hemat-waktu-screening" className="btn-outline">
-                Hitung Waktu Hemat
+              <Link href="/demo?interest=pilot-ats" className="btn-outline">
+                Pilot Gratis 10–20 CV
               </Link>
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-            {SCREENING_METRICS.map((m) => (
-              <div key={m.name} className="rounded-2xl border border-line bg-tint-sky/45 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-ink">{m.name}</span>
-                  <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-accent-deep">
-                    {m.weight}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{m.note}</p>
+          <div className="lg:col-span-6" data-reveal>
+            <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(22,104,184,0.3)]">
+              <div className="flex items-center gap-1.5 border-b border-line bg-paper px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="ml-2 text-[11px] font-medium text-ink-soft">
+                  sigihr.tech/desk/sigi-ats/rekrutmen
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CORE HRIS — cyan/peach pastel blend */}
-      <section id="hris-core" className="bg-tint-peach/70 py-16 md:py-20">
-        <div className="container-page">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Core HRIS &amp; Mobile</p>
-            <h2 className="t-head mt-2 text-ink">
-              Semua operasional HR harian, tanpa rumit ERP
-            </h2>
-            <p className="t-body mt-3 text-ink-soft">
-              SigiHR fokus pada kebutuhan HR yang benar-benar dipakai setiap hari — tanpa membebani tim HR awam dengan
-              modul akuntansi atau finance yang tidak relevan.
+              <img
+                src="/screenshots/sigi-ats-dashboard.png"
+                alt="Tangkapan layar asli dashboard SIGI ATS Rekrutmen"
+                loading="lazy"
+                className="w-full object-cover object-top"
+              />
+            </div>
+            <p className="mt-3 text-center text-xs text-ink-soft">
+              Tampilan asli dashboard Rekrutmen &amp; Resume Screening SigiHR
             </p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {HRIS_PILLARS.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-line bg-paper p-6">
-                <h3 className="text-base font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
+        </div>
+      </section>
+
+      {/* 5. BAND PRODUK 2 — CORE HRIS (Lavender Band): Problem -> Bridge -> Solution -> Case Study + Real Screenshot */}
+      <section id="produk-hris" className="bg-tint-lavender py-16 md:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+          <div className="order-2 lg:order-1 lg:col-span-6" data-reveal>
+            <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(123,123,240,0.3)]">
+              <div className="flex items-center gap-1.5 border-b border-line bg-paper px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="ml-2 text-[11px] font-medium text-ink-soft">
+                  sigihr.tech/desk (Core HRIS &amp; Verifikasi)
+                </span>
               </div>
-            ))}
+              <img
+                src="/screenshots/sigi-bgc-overview.png"
+                alt="Tangkapan layar asli halaman detail dan verifikasi kandidat SigiHR"
+                loading="lazy"
+                className="w-full object-cover object-top"
+              />
+            </div>
+            <p className="mt-3 text-center text-xs text-ink-soft">
+              Tampilan asli halaman detail verifikasi &amp; audit UU PDP SigiHR
+            </p>
+          </div>
+
+          <div className="order-1 space-y-5 lg:order-2 lg:col-span-6" data-reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-accent-purple">
+              Produk 02 · Core HRIS
+            </p>
+            <h2 className="t-head text-ink">
+              Pusat operasional HR harian, tanpa rumit modul ERP finance
+            </h2>
+
+            <div className="space-y-3 rounded-2xl border border-line bg-paper p-5 text-sm">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-wait">Problem</p>
+                <p className="mt-1 text-ink-soft">
+                  Data karyawan, shift, cuti, lembur, dan slip gaji tercecer di banyak file spreadsheet — sedangkan
+                  software ERP besar terlalu padat dan membingungkan tim HR non-IT.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent-deep">Jembatan ke Solusi</p>
+                <p className="mt-1 text-ink">
+                  Core HRIS SigiHR menyatukan database karyawan, jadwal shift, approval berjenjang, slip gaji, serta
+                  ringkasan PPh 21 &amp; BPJS dalam antarmuka fokus HR yang bersih.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-ok">Ilustrasi Skenario (Case Study)</p>
+                <p className="mt-1 text-ink-soft">
+                  <strong>Transisi mulus tanpa input ulang:</strong> kandidat yang lolos dari Rekrutmen AI langsung
+                  terhubung menjadi profil karyawan aktif, jadwal kerja, dan penggajian bulanan.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link href="/hris" className="btn">
+                Detail Core HRIS <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/harga#hris-pricing" className="btn-outline">
+                Lihat Harga per Karyawan
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. SKENARIO SIMULASI & ROADMAP — white band */}
-      <section className="bg-paper py-16 md:py-20">
-        <div className="container-page">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="eyebrow">Ilustrasi Skenario Nyata</p>
-              <h2 className="t-head mt-2 text-ink">Gambaran dampak di lapangan</h2>
+      {/* 6. BAND PRODUK 3 — APLIKASI MOBILE (Cyan Band): Problem -> Bridge -> Solution -> Case Study + Real Phone Screenshots */}
+      <section id="produk-mobile" className="bg-tint-cyan py-16 md:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-6" data-reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">
+              Produk 03 · Aplikasi Mobile Karyawan
+            </p>
+            <h2 className="t-head text-ink">
+              Absen wajah di mana pun, approval atasan langsung dari ponsel
+            </h2>
+
+            <div className="space-y-3 rounded-2xl border border-line bg-paper p-5 text-sm">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-wait">Problem</p>
+                <p className="mt-1 text-ink-soft">
+                  Kebocoran biaya lembur akibat titip absen atau aplikasi <em>Fake GPS</em>, sementara manajer menunda
+                  persetujuan cuti karena malas membuka aplikasi desktop yang kaku.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent-deep">Jembatan ke Solusi</p>
+                <p className="mt-1 text-ink">
+                  Aplikasi Mobile SigiHR menggabungkan <strong>verifikasi wajah</strong>,{' '}
+                  <strong>anti-mock geofencing</strong>, antrean absen <strong>offline tanpa sinyal</strong>, dan kotak
+                  persetujuan harian yang ringan untuk karyawan maupun atasan.
+                </p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-ok">Ilustrasi Skenario (Case Study)</p>
+                <p className="mt-1 text-ink-soft">
+                  <strong>Tim lapangan &amp; multi-cabang:</strong> absen tetap tercatat walau sinyal hilang di lokasi
+                  proyek, otomatis tersinkronisasi ke Core HRIS saat perangkat kembali online.
+                </p>
+              </div>
             </div>
-            <span className="w-fit rounded-full border border-line bg-tint-sky px-3 py-1 text-xs font-medium text-ink-soft">
-              Simulasi internal (tanpa testimoni klien fiktif)
-            </span>
+
+            <div className="flex flex-wrap gap-3">
+              <Link href="/mobile-app" className="btn">
+                Detail Aplikasi Mobile <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/demo?interest=hris-mobile" className="btn-outline">
+                Jadwalkan Demo Mobile
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-line bg-tint-sky/60 p-7">
-              <p className="eyebrow">Skenario A · Mass Hiring</p>
-              <h3 className="mt-2 text-xl font-bold text-ink">150 CV Masuk untuk Posisi Customer Service</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                <strong>Cara manual:</strong> Rata-rata 3 menit per CV berarti tim HR menghabiskan sekitar{' '}
-                <strong className="text-ink">7,5 jam kerja penuh</strong> hanya untuk penyortiran awal.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink">
-                <strong>Dengan SigiHR:</strong> Seluruh CV dipetakan ke rubrik bobot seragam agar HR langsung meninjau
-                kandidat teratas beserta alasan skornya dan menjalankan Background Check hanya pada finalis terpilih.
-              </p>
+          <div className="flex items-center justify-center gap-4 lg:col-span-6" data-reveal>
+            <div className="w-[165px] overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-ink p-1 shadow-[0_24px_55px_-25px_rgba(17,17,20,0.4)] sm:w-[210px]">
+              <img
+                src="/screenshots/mobile-face-recognition.webp"
+                alt="Tangkapan layar asli verifikasi wajah aplikasi mobile SigiHR"
+                loading="lazy"
+                className="aspect-[480/948] w-full rounded-[1.35rem] object-cover object-top"
+              />
             </div>
-            <div className="rounded-3xl border border-line bg-tint-cyan/60 p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">Skenario B · Tanpa Migrasi Paksa</p>
-              <h3 className="mt-2 text-xl font-bold text-ink">Dari Pilot 10–20 CV ke HRIS Terintegrasi</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                <strong>Hari 1:</strong> Tim HR menguji 1 lowongan nyata dengan 10–20 CV di bawah Mutual NDA &amp; DPA.
-                Tidak ada perubahan pada payroll atau sistem absensi lama.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink">
-                <strong>Saat tim siap:</strong> Kandidat terpilih langsung terhubung ke Core HRIS &amp; Aplikasi Mobile
-                SigiHR untuk absensi wajah, cuti, lembur, hingga slip gaji.
-              </p>
+            <div className="mt-10 w-[165px] overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-ink p-1 shadow-[0_24px_55px_-25px_rgba(17,17,20,0.4)] sm:w-[210px]">
+              <img
+                src="/screenshots/mobile-approvals.webp"
+                alt="Tangkapan layar asli kotak persetujuan aplikasi mobile SigiHR"
+                loading="lazy"
+                className="aspect-[480/948] w-full rounded-[1.35rem] object-cover object-top"
+              />
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 rounded-3xl border border-line bg-tint-lavender/45 p-6">
-            <p className="eyebrow">Transparansi Roadmap Produk</p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 7. TRANSPARANSI ROADMAP */}
+      <section className="bg-paper py-14 md:py-16">
+        <div className="container-page" data-reveal>
+          <div className="rounded-3xl border border-line bg-tint-peach/50 p-6 md:p-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow">Transparansi Roadmap</p>
+                <h2 className="mt-1 text-2xl font-bold text-ink">Pengembangan berikutnya di ekosistem SigiHR</h2>
+              </div>
+              <span className="text-xs font-medium text-ink-soft">
+                Fitur di bawah ditandai jujur sebagai Roadmap / Segera Hadir
+              </span>
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {ROADMAP_ITEMS.map((item) => (
                 <div key={item.title} className="rounded-2xl border border-line/70 bg-paper p-4">
-                  <span className="inline-block rounded-full bg-tint-lavender px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+                  <span className="inline-block rounded-full bg-tint-peach px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                     {item.badge}
                   </span>
-                  <h4 className="mt-2 text-sm font-bold text-ink">{item.title}</h4>
+                  <h3 className="mt-2 text-sm font-bold text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">{item.desc}</p>
                 </div>
               ))}
@@ -395,7 +442,7 @@ export default function HomePage() {
 
       {/* 8. HARGA MODULAR — sky pastel band */}
       <section className="bg-tint-sky py-16 md:py-20">
-        <div className="container-page">
+        <div className="container-page" data-reveal>
           <div className="mx-auto max-w-3xl text-center">
             <p className="eyebrow">Harga</p>
             <h2 className="t-head mt-2 text-ink">Paket sesuai kebutuhan</h2>
@@ -476,9 +523,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. FAQ — white band */}
+      {/* 9. FAQ */}
       <section id="faq" className="bg-paper py-16 md:py-20">
-        <div className="container-page max-w-4xl">
+        <div className="container-page max-w-4xl" data-reveal>
           <div className="text-center">
             <p className="eyebrow">FAQ</p>
             <h2 className="t-head mt-2 text-ink">Pertanyaan umum</h2>
@@ -489,20 +536,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. PENUTUP GELAP — matches baseline night (#060608) CTA section */}
+      {/* 10. PENUTUP GELAP (#060608) */}
       <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
         />
-        <div className="container-page relative text-center">
+        <div className="container-page relative text-center" data-reveal>
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand">Program Founding Partner</p>
           <h2 className="t-big mx-auto mt-3 max-w-2xl">
-            Siap uji SigiHR dengan {siteConfig.pilotQuotaLabel} asli Anda?
+            Siap lihat langsung cara kerja 3 produk SigiHR?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-paper/75">
-            Gratis untuk 1 lowongan pertama, dilindungi Mutual NDA &amp; DPA, dan data dihapus permanen jika Anda tidak
-            melanjutkan.
+            Mulai dari Pilot Gratis {siteConfig.pilotQuotaLabel}, demo Core HRIS, atau uji Aplikasi Mobile — tanpa
+            kewajiban migrasi di hari pertama.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/demo?interest=pilot-ats" className="btn-on-dark">
