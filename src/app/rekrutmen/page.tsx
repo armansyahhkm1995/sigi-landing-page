@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, FileSearch, ShieldCheck, SlidersHorizontal, Sparkles, Users } from 'lucide-react'
+import { AtsCaseVisual, type AtsCaseId } from '@/components/ats-case-visual'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -10,9 +11,20 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rekrutmen' },
 }
 
-const ATS_BREAKDOWNS = [
+const ATS_BREAKDOWNS: readonly {
+  number: string
+  caseId: AtsCaseId
+  icon: typeof FileSearch
+  problemTitle: string
+  problem: string
+  benefitTitle: string
+  benefit: string
+  featureTitle: string
+  features: readonly string[]
+}[] = [
   {
     number: '01',
+    caseId: 'tsunami',
     icon: FileSearch,
     problemTitle: 'Tsunami CV & jebakan format kreatif',
     problem:
@@ -29,6 +41,7 @@ const ATS_BREAKDOWNS = [
   },
   {
     number: '02',
+    caseId: 'redflags',
     icon: SlidersHorizontal,
     problemTitle: 'Risiko salah rekrut & biaya turnover tinggi',
     problem:
@@ -46,6 +59,7 @@ const ATS_BREAKDOWNS = [
   },
   {
     number: '03',
+    caseId: 'preset',
     icon: Users,
     problemTitle: 'Satu standar tidak cocok untuk semua level posisi',
     problem:
@@ -62,6 +76,7 @@ const ATS_BREAKDOWNS = [
   },
   {
     number: '04',
+    caseId: 'tier',
     icon: Sparkles,
     problemTitle: 'Sulit menjelaskan alasan lolos atau gugur ke Hiring Manager',
     problem:
@@ -78,6 +93,7 @@ const ATS_BREAKDOWNS = [
   },
   {
     number: '05',
+    caseId: 'bgc',
     icon: ShieldCheck,
     problemTitle: 'Kekhawatiran privasi data & risiko reputasi kandidat',
     problem:
@@ -94,6 +110,7 @@ const ATS_BREAKDOWNS = [
   },
   {
     number: '06',
+    caseId: 'queue',
     icon: CheckCircle2,
     problemTitle: 'Antrean macet akibat file rusak, scan, atau bahasa asing',
     problem:
@@ -242,91 +259,63 @@ export default function RekrutmenPage() {
             </p>
           </div>
 
-          <div className="mt-12 space-y-8">
-            {ATS_BREAKDOWNS.map((item) => {
+          <div className="mt-14 space-y-20">
+            {ATS_BREAKDOWNS.map((item, idx) => {
               const Icon = item.icon
+              const reverse = idx % 2 === 1
               return (
                 <article
                   key={item.number}
                   data-reveal
-                  className="rounded-3xl border border-line bg-tint-sky/25 p-5 md:p-7"
+                  className="grid items-center gap-10 lg:grid-cols-12"
                 >
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-paper text-brand shadow-sm">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">
-                      Kasus {item.number}
-                    </span>
+                  <div className={reverse ? 'space-y-4 lg:order-2 lg:col-span-6' : 'space-y-4 lg:col-span-6'}>
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-tint-sky text-brand">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">
+                        Kasus {item.number}
+                      </span>
+                    </div>
+
+                    <div className="space-y-3 text-sm">
+                      {/* Problem — Pastel Orange */}
+                      <div className="rounded-2xl border border-accent-orange/30 bg-tint-peach p-5">
+                        <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">Problem</p>
+                        <h3 className="mt-1.5 text-base font-bold text-ink">{item.problemTitle}</h3>
+                        <p className="mt-1.5 leading-relaxed text-ink-soft">{item.problem}</p>
+                      </div>
+
+                      {/* Benefit — Pastel Blue */}
+                      <div className="rounded-2xl border border-brand/30 bg-tint-sky p-5">
+                        <p className="eyebrow">Benefit / Masalah yang Hilang</p>
+                        <h3 className="mt-1.5 text-base font-bold text-ink">{item.benefitTitle}</h3>
+                        <p className="mt-1.5 leading-relaxed text-ink">{item.benefit}</p>
+                      </div>
+
+                      {/* Features — Pastel Green */}
+                      <div className="rounded-2xl border border-ok/35 bg-tint-cyan p-5">
+                        <p className="text-xs font-bold uppercase tracking-wider text-ok">Fitur Sigi ATS</p>
+                        <h3 className="mt-1.5 text-base font-bold text-ink">{item.featureTitle}</h3>
+                        <ul className="mt-2 space-y-1.5 text-ink-soft">
+                          {item.features.map((f) => (
+                            <li key={f} className="flex items-start gap-2">
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="grid gap-4 lg:grid-cols-3">
-                    {/* Problem — Pastel Orange */}
-                    <div className="rounded-2xl border border-accent-orange/30 bg-tint-peach p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">Problem</p>
-                      <h3 className="mt-2 text-base font-bold text-ink">{item.problemTitle}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.problem}</p>
-                    </div>
-
-                    {/* Benefit — Pastel Blue */}
-                    <div className="rounded-2xl border border-brand/30 bg-tint-sky p-5">
-                      <p className="eyebrow">Benefit / Masalah yang Hilang</p>
-                      <h3 className="mt-2 text-base font-bold text-ink">{item.benefitTitle}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink">{item.benefit}</p>
-                    </div>
-
-                    {/* Features — Pastel Green */}
-                    <div className="rounded-2xl border border-ok/35 bg-tint-cyan p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-ok">Fitur Sigi ATS</p>
-                      <h3 className="mt-2 text-base font-bold text-ink">{item.featureTitle}</h3>
-                      <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
-                        {item.features.map((f) => (
-                          <li key={f} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <div className={reverse ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'}>
+                    <AtsCaseVisual caseId={item.caseId} />
                   </div>
                 </article>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTOH GAMBARAN KEPUTUSAN (Tanpa Rumus) */}
-      <section className="bg-tint-sky py-16 md:py-20">
-        <div className="container-page" data-reveal>
-          <div className="max-w-2xl">
-            <p className="eyebrow">Gambaran di Lapangan</p>
-            <h2 className="t-head mt-2 text-ink">Bagaimana Sigi ATS membantu pertimbangan HR</h2>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-line bg-paper p-7">
-              <span className="inline-block rounded-full bg-tint-peach px-3 py-1 text-xs font-bold text-accent-orange">
-                Perlu Pendalaman
-              </span>
-              <h3 className="mt-3 text-xl font-bold text-ink">Keahlian cocok, tetapi sering pindah kerja</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Meski keahlian teknis kandidat sesuai kebutuhan, sistem memberi tanda perhatian pada riwayat kerja
-                yang sangat singkat dan minim capaian terukur — sehingga HR dapat langsung menggali alasannya sebelum
-                memutuskan lanjut.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-line bg-paper p-7">
-              <span className="inline-block rounded-full bg-tint-cyan px-3 py-1 text-xs font-bold text-ok">
-                Layak Wawancara
-              </span>
-              <h3 className="mt-3 text-xl font-bold text-ink">Pengalaman kuat, hanya kurang satu sertifikasi</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Jika sertifikasi bukan syarat wajib regulasi, kandidat tetap muncul di daftar prioritas wawancara
-                dengan catatan transparan bagian mana yang belum terpenuhi untuk dikonfirmasi bersama Hiring Manager.
-              </p>
-            </div>
           </div>
         </div>
       </section>
