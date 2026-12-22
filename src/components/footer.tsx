@@ -27,17 +27,17 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/rekrutmen" className="hover:text-paper">
-                  Rekrutmen AI (ATS + BGC)
-                </Link>
-              </li>
-              <li>
-                <Link href="/mobile-app" className="hover:text-paper">
-                  Aplikasi Mobile
+                  Sigi ATS
                 </Link>
               </li>
               <li>
                 <Link href="/hris" className="hover:text-paper">
-                  Core HRIS
+                  Sigi HR
+                </Link>
+              </li>
+              <li>
+                <Link href="/mobile-app" className="hover:text-paper">
+                  Sigi Mobile
                 </Link>
               </li>
               <li>

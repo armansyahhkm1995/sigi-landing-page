@@ -9,9 +9,9 @@ import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 const PRODUCT_LINKS = [
-  { href: '/rekrutmen', title: 'Rekrutmen AI (ATS + BGC)', desc: 'Resume Screening & Background Check UU PDP' },
-  { href: '/hris', title: 'Core HRIS', desc: 'Database, cuti, lembur, shift & slip gaji' },
-  { href: '/mobile-app', title: 'Aplikasi Mobile', desc: 'Absensi wajah, Anti-Fake GPS & approval' },
+  { href: '/rekrutmen', title: 'Sigi ATS', desc: 'Resume Screening & Background Check UU PDP' },
+  { href: '/hris', title: 'Sigi HR', desc: 'Database, cuti, lembur, shift & slip gaji' },
+  { href: '/mobile-app', title: 'Sigi Mobile', desc: 'Absensi wajah, Anti-Fake GPS & approval' },
 ]
 
 const MAIN_LINKS = [
