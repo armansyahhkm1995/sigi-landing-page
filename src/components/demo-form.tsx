@@ -2,18 +2,8 @@
 
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2, MessageCircle } from 'lucide-react'
-import { z } from 'zod'
+import { contactSchema, type ContactField } from '@/lib/contact-schema'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
-
-const demoSchema = z.object({
-  fullName: z.string().trim().min(2, 'Isi nama lengkap minimal 2 huruf.'),
-  company: z.string().trim().min(2, 'Isi nama perusahaan Anda.'),
-  email: z.string().trim().email('Masukkan alamat email kerja yang valid.'),
-  whatsapp: z.string().trim().min(8, 'Masukkan nomor WhatsApp yang valid.'),
-  employeeCount: z.string().optional(),
-  interest: z.string().min(1, 'Pilih kebutuhan utama Anda.'),
-  notes: z.string().max(1000).optional(),
-})
 
 const INTEREST_OPTIONS = [
   { value: 'suite-enterprise', label: 'Sigi Suite — All Bundle (ATS + HR + Mobile)' },
@@ -23,72 +13,137 @@ const INTEREST_OPTIONS = [
   { value: 'sigi-mobile', label: 'Sigi Mobile (Absensi Wajah & Approval)' },
 ]
 
+const FIELD_ERROR: Partial<Record<ContactField, string>> = {
+  fullName: 'Isi nama lengkap minimal 2 huruf.',
+  organization: 'Isi nama perusahaan Anda.',
+  email: 'Masukkan alamat email kerja yang valid.',
+  phone: 'Masukkan nomor WhatsApp 8–15 angka (boleh diawali +).',
+  message: 'Pesan terlalu panjang (maksimal 2000 karakter).',
+}
+
+const cleanPhone = (value: string) => {
+  const trimmed = value.trimStart()
+  return ((trimmed.startsWith('+') ? '+' : '') + trimmed.replace(/\D/g, '')).slice(0, 16)
+}
+
 export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInterest?: string }) {
   const validInitial = INTEREST_OPTIONS.some((o) => o.value === initialInterest)
     ? initialInterest
     : 'suite-enterprise'
 
+  const [startedAt] = useState(() => Date.now())
   const [interest, setInterest] = useState(validInitial)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [submittedWaUrl, setSubmittedWaUrl] = useState<string | null>(null)
+  const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({})
+  const [submitting, setSubmitting] = useState(false)
+  const [serverError, setServerError] = useState<string | null>(null)
+  const [result, setResult] = useState<{ mode: 'cms' | 'whatsapp' | 'accepted'; waUrl: string } | null>(null)
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (submitting) return
+    setServerError(null)
+
     const formData = new FormData(e.currentTarget)
     const raw = {
       fullName: String(formData.get('fullName') ?? ''),
-      company: String(formData.get('company') ?? ''),
+      organization: String(formData.get('organization') ?? ''),
       email: String(formData.get('email') ?? ''),
-      whatsapp: String(formData.get('whatsapp') ?? ''),
+      phone: String(formData.get('phone') ?? ''),
       employeeCount: String(formData.get('employeeCount') ?? ''),
+      industry: String(formData.get('industry') ?? ''),
       interest: String(formData.get('interest') ?? ''),
-      notes: String(formData.get('notes') ?? ''),
+      message: String(formData.get('message') ?? ''),
     }
+    const website = String(formData.get('website') ?? '')
 
-    const parsed = demoSchema.safeParse(raw)
+    const parsed = contactSchema.safeParse(raw)
     if (!parsed.success) {
-      const nextErrors: Record<string, string> = {}
+      const nextErrors: Partial<Record<ContactField, string>> = {}
       for (const issue of parsed.error.issues) {
-        const key = String(issue.path[0] ?? '')
-        if (key && !nextErrors[key]) nextErrors[key] = issue.message
+        const key = issue.path[0] as ContactField | undefined
+        if (key && !nextErrors[key]) {
+          nextErrors[key] = FIELD_ERROR[key] ?? 'Periksa kembali isian ini.'
+        }
       }
       setErrors(nextErrors)
       return
     }
 
     setErrors({})
+    setSubmitting(true)
+
     const selectedLabel =
       INTEREST_OPTIONS.find((o) => o.value === parsed.data.interest)?.label ?? parsed.data.interest
-    const msg = [
-      `Halo tim SigiHR, saya ingin menjadwalkan demo.`,
-      `• Nama: ${parsed.data.fullName}`,
-      `• Perusahaan: ${parsed.data.company}`,
-      `• Email: ${parsed.data.email}`,
-      `• WhatsApp: ${parsed.data.whatsapp}`,
-      parsed.data.employeeCount ? `• Jumlah Karyawan: ${parsed.data.employeeCount}` : null,
-      `• Kebutuhan: ${selectedLabel}`,
-      parsed.data.notes ? `• Catatan: ${parsed.data.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n')
+    const waUrl = buildWhatsAppUrl(
+      [
+        `Halo tim SigiHR, saya ingin menjadwalkan demo.`,
+        `• Nama: ${parsed.data.fullName}`,
+        `• Perusahaan: ${parsed.data.organization}`,
+        `• Email: ${parsed.data.email}`,
+        `• WhatsApp: ${parsed.data.phone}`,
+        parsed.data.employeeCount ? `• Jumlah Karyawan: ${parsed.data.employeeCount}` : null,
+        `• Kebutuhan: ${selectedLabel}`,
+        parsed.data.message ? `• Catatan: ${parsed.data.message}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    )
 
-    setSubmittedWaUrl(buildWhatsAppUrl(msg))
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...parsed.data, website, startedAt }),
+      })
+
+      if (res.status === 400) {
+        const body = (await res.json().catch(() => ({}))) as { fields?: ContactField[] }
+        const nextErrors: Partial<Record<ContactField, string>> = {}
+        for (const field of body.fields ?? []) {
+          nextErrors[field] = FIELD_ERROR[field] ?? 'Periksa kembali isian ini.'
+        }
+        setErrors(nextErrors)
+        setSubmitting(false)
+        return
+      }
+
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string }
+        setServerError(body.error ?? 'Pesan belum terkirim. Silakan coba lagi atau hubungi WhatsApp.')
+        setSubmitting(false)
+        return
+      }
+
+      const data = (await res.json().catch(() => ({}))) as { mode?: 'cms' | 'whatsapp' | 'accepted' }
+      setResult({ mode: data.mode ?? 'whatsapp', waUrl })
+    } catch {
+      setServerError('Koneksi terganggu. Anda tetap dapat melanjutkan langsung lewat WhatsApp di bawah.')
+      setResult({ mode: 'whatsapp', waUrl })
+    } finally {
+      setSubmitting(false)
+    }
   }
 
-  if (submittedWaUrl) {
+  if (result) {
     return (
-      <div role="status" className="rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.28)] md:p-8">
+      <div
+        role="status"
+        className="rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.28)] md:p-8"
+      >
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-tint-cyan text-ok">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-ink">Permintaan Siap Dikirim!</h2>
+        <h2 className="mt-4 text-2xl font-bold text-ink">
+          {result.mode === 'cms' ? 'Permintaan Demo Terkirim!' : 'Permintaan Siap Dikirim!'}
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          Klik tombol di bawah untuk langsung meneruskan detail demo Anda ke WhatsApp tim SigiHR agar segera
-          dijadwalkan ({siteConfig.responseSla.toLowerCase()}).
+          {result.mode === 'cms'
+            ? `Data Anda sudah masuk ke tim SigiHR (${siteConfig.responseSla.toLowerCase()}). Ingin respons lebih cepat? Lanjutkan lewat WhatsApp.`
+            : `Klik tombol di bawah untuk langsung meneruskan detail demo Anda ke WhatsApp tim SigiHR (${siteConfig.responseSla.toLowerCase()}).`}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href={submittedWaUrl}
+            href={result.waUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn bg-ok text-paper hover:bg-accent-deep"
@@ -96,11 +151,7 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
             <MessageCircle className="h-4 w-4" />
             Lanjutkan ke WhatsApp
           </a>
-          <button
-            type="button"
-            onClick={() => setSubmittedWaUrl(null)}
-            className="btn-outline"
-          >
+          <button type="button" onClick={() => setResult(null)} className="btn-outline">
             Ubah Data
           </button>
         </div>
@@ -114,6 +165,14 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
       noValidate
       className="space-y-4 rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.24)] md:p-8"
     >
+      {/* Honeypot anti-spam field matching hris_landing */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Jangan diisi
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="block text-sm font-semibold text-ink">
@@ -132,19 +191,19 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
         </div>
 
         <div>
-          <label htmlFor="company" className="block text-sm font-semibold text-ink">
+          <label htmlFor="organization" className="block text-sm font-semibold text-ink">
             Nama Perusahaan <span className="text-brand">*</span>
           </label>
           <input
-            id="company"
-            name="company"
+            id="organization"
+            name="organization"
             type="text"
             autoComplete="organization"
             placeholder="Contoh: PT Maju Bersama"
             required
             className="field mt-1.5"
           />
-          {errors.company && <p className="mt-1 text-xs font-medium text-red-600">{errors.company}</p>}
+          {errors.organization && <p className="mt-1 text-xs font-medium text-red-600">{errors.organization}</p>}
         </div>
       </div>
 
@@ -166,19 +225,24 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
         </div>
 
         <div>
-          <label htmlFor="whatsapp" className="block text-sm font-semibold text-ink">
+          <label htmlFor="phone" className="block text-sm font-semibold text-ink">
             Nomor WhatsApp <span className="text-brand">*</span>
           </label>
           <input
-            id="whatsapp"
-            name="whatsapp"
+            id="phone"
+            name="phone"
             type="tel"
             autoComplete="tel"
             placeholder="+62812xxxxxxx"
             required
+            onInput={(e) => {
+              const input = e.currentTarget
+              const cleaned = cleanPhone(input.value)
+              if (cleaned !== input.value) input.value = cleaned
+            }}
             className="field mt-1.5"
           />
-          {errors.whatsapp && <p className="mt-1 text-xs font-medium text-red-600">{errors.whatsapp}</p>}
+          {errors.phone && <p className="mt-1 text-xs font-medium text-red-600">{errors.phone}</p>}
         </div>
       </div>
 
@@ -200,7 +264,6 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
               </option>
             ))}
           </select>
-          {errors.interest && <p className="mt-1 text-xs font-medium text-red-600">{errors.interest}</p>}
         </div>
 
         <div>
@@ -218,20 +281,27 @@ export function DemoForm({ initialInterest = 'suite-enterprise' }: { initialInte
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-sm font-semibold text-ink">
+        <label htmlFor="message" className="block text-sm font-semibold text-ink">
           Tantangan HR yang Ingin Anda Selesaikan (Opsional)
         </label>
         <textarea
-          id="notes"
-          name="notes"
+          id="message"
+          name="message"
           rows={3}
           placeholder="Contoh: Ingin merapikan rekrutmen, absensi karyawan lapangan, dan slip gaji dalam satu sistem..."
           className="field mt-1.5"
         />
+        {errors.message && <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>}
       </div>
 
-      <button type="submit" className="btn w-full">
-        Kirim &amp; Jadwalkan Demo
+      {serverError && (
+        <p role="alert" className="rounded-xl bg-tint-peach px-4 py-2.5 text-xs font-semibold text-accent-orange">
+          {serverError}
+        </p>
+      )}
+
+      <button type="submit" disabled={submitting} className="btn w-full disabled:opacity-60">
+        {submitting ? 'Mengirim…' : 'Kirim & Jadwalkan Demo'}
       </button>
 
       <p className="text-center text-xs text-ink-soft">
