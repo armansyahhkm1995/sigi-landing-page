@@ -4,7 +4,6 @@ import { dailyWageCalculator } from './calculators/calculate-daily-wage'
 import { overtimeCalculator } from './calculators/calculate-overtime'
 import { pkwtCompensationCalculator } from './calculators/calculate-pkwt-compensation'
 import { proratedLeaveCalculator } from './calculators/calculate-prorated-leave'
-import { screeningTimeCalculator } from './calculators/calculate-screening-time'
 import { severanceCalculator } from './calculators/calculate-severance'
 import { thrCalculator } from './calculators/calculate-thr'
 import { turnoverCalculator } from './calculators/calculate-turnover'
@@ -12,7 +11,6 @@ import { CALCULATOR_META, withFieldMeta } from './calculator-meta'
 import type { CalculatorDefinition, UpcomingCalculator } from './types'
 
 const BASE_CALCULATORS: readonly CalculatorDefinition[] = [
-  screeningTimeCalculator,
   overtimeCalculator,
   thrCalculator,
   dailyWageCalculator,

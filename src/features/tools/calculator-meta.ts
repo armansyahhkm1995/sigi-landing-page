@@ -18,18 +18,6 @@ const SERVICE_SECTION = 'Masa kerja'
 const SALARY_EXAMPLE = '5.000.000'
 
 export const CALCULATOR_META: Record<string, CalculatorMeta> = {
-  'kalkulator-hemat-waktu-screening': {
-    fields: {
-      cvCount: { section: 'Volume rekrutmen', unit: 'CV', placeholder: '200' },
-      minutesPerCv: { section: 'Proses saat ini', unit: 'menit', placeholder: '3' },
-      hourlyCost: { section: 'Proses saat ini', placeholder: '50.000' },
-    },
-    legalBasis: [
-      'Menghitung estimasi beban kerja awal HR dari jumlah CV × menit baca manual per CV.',
-      'Asumsi efisiensi 75% memberi ruang bagi HR untuk tetap melakukan tinjauan manusia pada kandidat finalis.',
-    ],
-    tip: 'Ingin membuktikan langsung dengan CV asli? Ajukan Pilot Gratis 10–20 CV SigiHR.',
-  },
   'kalkulator-thr': {
     fields: {
       salary: { section: WAGE_SECTION, placeholder: SALARY_EXAMPLE },

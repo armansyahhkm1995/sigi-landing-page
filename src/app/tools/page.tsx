@@ -91,11 +91,6 @@ export default function ToolsPage() {
                   >
                     <div className="flex items-center justify-between">
                       <span className={`h-2.5 w-2.5 rounded-full ${accent.dot}`} />
-                      {index === 0 && (
-                        <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-bold text-accent-deep">
-                          Baru
-                        </span>
-                      )}
                     </div>
                     <h2 className="mt-4 text-lg font-extrabold text-ink">{calculator.title}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{calculator.summary}</p>

@@ -17,7 +17,6 @@
 - **Core HRIS + Aplikasi Mobile**: Per karyawan per bulan (Basic Rp11.900, Essential Rp19.900, Suite Rp25.000+ per karyawan/bln).
 
 ## Tools Kalkulator HR Gratis (`/tools`)
-- Kalkulator Hemat Waktu Screening CV (`/tools/kalkulator-hemat-waktu-screening`)
 - Kalkulator Upah Lembur (`/tools/kalkulator-upah-lembur`)
 - Kalkulator THR (`/tools/kalkulator-thr`)
 - Kalkulator Upah Harian (`/tools/kalkulator-upah-harian`)
