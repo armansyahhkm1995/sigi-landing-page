@@ -29,13 +29,13 @@ export default async function DemoPage({
         </div>
 
         <div className="lg:order-1 lg:col-span-5">
-          <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+          <span className="inline-block rounded-full bg-tint-sky px-3 py-1 text-xs font-semibold text-brand">
             Demo &amp; Pilot Gratis
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Lihat Langsung Cara Kerja SigiHR pada Kasus Anda
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
             Tidak perlu migrasi sistem HR lama. Buktikan hasil skor 9 metrik menggunakan{' '}
             <strong>{siteConfig.pilotQuotaLabel}</strong> dari lowongan nyata perusahaan Anda.
           </p>
@@ -55,14 +55,14 @@ export default async function DemoPage({
             </li>
           </ul>
 
-          <div className="mt-8 rounded-2xl border border-emerald-200 bg-ok-soft/70 p-5">
-            <p className="text-sm font-bold text-navy">Lebih cepat lewat WhatsApp?</p>
-            <p className="mt-1 text-xs text-ink-muted">Hubungi tim kami langsung untuk memilih jadwal demo.</p>
+          <div className="mt-8 rounded-2xl border border-ok/30 bg-ok-soft/70 p-5">
+            <p className="text-sm font-bold text-ink">Lebih cepat lewat WhatsApp?</p>
+            <p className="mt-1 text-xs text-ink-soft">Hubungi tim kami langsung untuk memilih jadwal demo.</p>
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ok px-4 text-sm font-semibold text-white hover:bg-accent-deep"
             >
               <MessageCircle className="h-4 w-4" />
               Chat {siteConfig.whatsappDisplay}

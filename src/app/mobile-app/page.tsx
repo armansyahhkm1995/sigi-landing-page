@@ -40,24 +40,24 @@ export default function MobileAppPage() {
           <span className="inline-block rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-ok">
             Pintu Masuk 2 • Operasional &amp; Mobile
           </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
             Aplikasi Mobile Karyawan yang Terhubung Langsung ke Core HRIS
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Dirancang ringan untuk karyawan non-IT, manajer lapangan, dan tim HR — mengurangi revisi absensi manual
             dan mempercepat persetujuan harian.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/demo?interest=hris-mobile"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-hover"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-accent-deep"
             >
               Jadwalkan Demo Mobile &amp; HRIS
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/harga"
-              className="inline-flex min-h-12 items-center rounded-xl border border-border-soft bg-white px-6 text-sm font-semibold text-navy hover:bg-canvas"
+              className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-6 text-sm font-semibold text-ink hover:bg-tint-sky/60"
             >
               Lihat Harga per Karyawan
             </Link>
@@ -68,20 +68,20 @@ export default function MobileAppPage() {
           {MOBILE_FEATURES.map((f) => {
             const Icon = f.icon
             return (
-              <div key={f.title} className="rounded-2xl border border-border-soft bg-white p-6">
+              <div key={f.title} className="rounded-2xl border border-line bg-white p-6">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ok-soft text-ok">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 text-lg font-bold text-navy">{f.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{f.desc}</p>
+                <h2 className="mt-4 text-lg font-bold text-ink">{f.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.desc}</p>
               </div>
             )
           })}
         </div>
 
-        <div className="mt-12 rounded-3xl border border-border-soft bg-white p-8">
-          <h2 className="text-xl font-bold text-navy">Ketersediaan &amp; Integrasi</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+        <div className="mt-12 rounded-3xl border border-line bg-white p-8">
+          <h2 className="text-xl font-bold text-ink">Ketersediaan &amp; Integrasi</h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-ink-soft">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
               <span>Terhubung langsung ke database karyawan, jadwal shift, dan penggajian HR di Core HRIS SigiHR.</span>

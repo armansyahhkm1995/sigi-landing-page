@@ -72,18 +72,17 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
       .filter(Boolean)
       .join('\n')
 
-    const url = buildWhatsAppUrl(msg)
-    setSubmittedWaUrl(url)
+    setSubmittedWaUrl(buildWhatsAppUrl(msg))
   }
 
   if (submittedWaUrl) {
     return (
-      <div role="status" className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm md:p-8">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ok-soft text-ok">
+      <div role="status" className="rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.28)] md:p-8">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-tint-cyan text-ok">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-navy">Permintaan Siap Dikirim!</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+        <h2 className="mt-4 text-2xl font-bold text-ink">Permintaan Siap Dikirim!</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Klik tombol di bawah untuk langsung meneruskan detail demo Anda ke WhatsApp tim SigiHR agar segera
           dijadwalkan ({siteConfig.responseSla.toLowerCase()}).
         </p>
@@ -92,7 +91,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             href={submittedWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="btn bg-ok text-paper hover:bg-accent-deep"
           >
             <MessageCircle className="h-4 w-4" />
             Lanjutkan ke WhatsApp
@@ -100,7 +99,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
           <button
             type="button"
             onClick={() => setSubmittedWaUrl(null)}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border-soft px-5 text-sm font-semibold text-navy hover:bg-canvas"
+            className="btn-outline"
           >
             Ubah Data
           </button>
@@ -113,11 +112,11 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-4 rounded-3xl border border-border-soft bg-white p-6 shadow-sm md:p-8"
+      className="space-y-4 rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.24)] md:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-semibold text-navy">
+          <label htmlFor="fullName" className="block text-sm font-semibold text-ink">
             Nama Lengkap <span className="text-brand">*</span>
           </label>
           <input
@@ -127,13 +126,13 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             autoComplete="name"
             placeholder="Contoh: Nadia Pratama"
             required
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3.5 text-sm text-navy"
+            className="field mt-1.5"
           />
           {errors.fullName && <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>}
         </div>
 
         <div>
-          <label htmlFor="company" className="block text-sm font-semibold text-navy">
+          <label htmlFor="company" className="block text-sm font-semibold text-ink">
             Nama Perusahaan <span className="text-brand">*</span>
           </label>
           <input
@@ -143,7 +142,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             autoComplete="organization"
             placeholder="Contoh: PT Maju Bersama"
             required
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3.5 text-sm text-navy"
+            className="field mt-1.5"
           />
           {errors.company && <p className="mt-1 text-xs font-medium text-red-600">{errors.company}</p>}
         </div>
@@ -151,7 +150,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-navy">
+          <label htmlFor="email" className="block text-sm font-semibold text-ink">
             Email Kerja <span className="text-brand">*</span>
           </label>
           <input
@@ -161,13 +160,13 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             autoComplete="email"
             placeholder="nama@perusahaan.co.id"
             required
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3.5 text-sm text-navy"
+            className="field mt-1.5"
           />
           {errors.email && <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>}
         </div>
 
         <div>
-          <label htmlFor="whatsapp" className="block text-sm font-semibold text-navy">
+          <label htmlFor="whatsapp" className="block text-sm font-semibold text-ink">
             Nomor WhatsApp <span className="text-brand">*</span>
           </label>
           <input
@@ -177,7 +176,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             autoComplete="tel"
             placeholder="+62812xxxxxxx"
             required
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3.5 text-sm text-navy"
+            className="field mt-1.5"
           />
           {errors.whatsapp && <p className="mt-1 text-xs font-medium text-red-600">{errors.whatsapp}</p>}
         </div>
@@ -185,7 +184,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="interest" className="block text-sm font-semibold text-navy">
+          <label htmlFor="interest" className="block text-sm font-semibold text-ink">
             Yang Ingin Anda Coba <span className="text-brand">*</span>
           </label>
           <select
@@ -193,7 +192,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
             name="interest"
             value={interest}
             onChange={(e) => setInterest(e.target.value)}
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3 text-sm text-navy"
+            className="field mt-1.5"
           >
             {INTEREST_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -205,15 +204,10 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
         </div>
 
         <div>
-          <label htmlFor="employeeCount" className="block text-sm font-semibold text-navy">
+          <label htmlFor="employeeCount" className="block text-sm font-semibold text-ink">
             Jumlah Karyawan (Opsional)
           </label>
-          <select
-            id="employeeCount"
-            name="employeeCount"
-            defaultValue=""
-            className="mt-1.5 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3 text-sm text-navy"
-          >
+          <select id="employeeCount" name="employeeCount" defaultValue="" className="field mt-1.5">
             <option value="">Pilih rentang</option>
             <option value="1–25">1–25 karyawan</option>
             <option value="26–100">26–100 karyawan</option>
@@ -224,7 +218,7 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-sm font-semibold text-navy">
+        <label htmlFor="notes" className="block text-sm font-semibold text-ink">
           Tantangan HR yang Ingin Anda Selesaikan (Opsional)
         </label>
         <textarea
@@ -232,19 +226,16 @@ export function DemoForm({ initialInterest = 'pilot-ats' }: { initialInterest?: 
           name="notes"
           rows={3}
           placeholder="Contoh: Sedang membuka lowongan Customer Service dengan 200+ pelamar..."
-          className="mt-1.5 w-full rounded-xl border border-border-soft bg-canvas p-3.5 text-sm text-navy"
+          className="field mt-1.5"
         />
       </div>
 
-      <button
-        type="submit"
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-hover"
-      >
+      <button type="submit" className="btn w-full">
         Kirim &amp; Jadwalkan Demo
       </button>
 
-      <p className="text-center text-xs text-ink-muted">
-        {siteConfig.responseSla} • Tanpa kartu kredit • Data terlindungi prinsip UU PDP No. 27 Tahun 2022
+      <p className="text-center text-xs text-ink-soft">
+        {siteConfig.responseSla} · Tanpa kartu kredit · Data terlindungi UU PDP No. 27 Tahun 2022
       </p>
     </form>
   )

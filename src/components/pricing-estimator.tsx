@@ -21,24 +21,24 @@ export function PricingEstimator() {
   const monthlyEstimate = Math.round(billableEmployees * plan.rate * discount)
 
   return (
-    <div className="rounded-3xl border border-border-soft bg-white p-6 shadow-sm md:p-8">
+    <div className="rounded-3xl border border-line bg-paper p-6 md:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-xl font-bold text-navy">Estimasi Biaya Core HRIS + Mobile</h3>
-          <p className="mt-1 text-sm text-ink-muted">Minimum billing 10 karyawan • Opsi tahunan hemat 15%.</p>
+          <h3 className="text-xl font-bold text-ink">Estimasi Biaya Core HRIS + Mobile</h3>
+          <p className="mt-1 text-sm text-ink-soft">Minimum billing 10 karyawan · Opsi tahunan hemat 15%.</p>
         </div>
-        <div className="inline-flex rounded-xl border border-border-soft bg-canvas p-1 text-xs font-semibold">
+        <div className="inline-flex rounded-full border border-line bg-tint-sky p-1 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setBilling('monthly')}
-            className={billing === 'monthly' ? 'rounded-lg bg-white px-3 py-2 text-navy shadow-sm' : 'px-3 py-2 text-ink-muted'}
+            className={billing === 'monthly' ? 'rounded-full bg-paper px-3.5 py-2 text-ink shadow-sm' : 'px-3.5 py-2 text-ink-soft'}
           >
             Bulanan
           </button>
           <button
             type="button"
             onClick={() => setBilling('annual')}
-            className={billing === 'annual' ? 'rounded-lg bg-navy px-3 py-2 text-white shadow-sm' : 'px-3 py-2 text-ink-muted'}
+            className={billing === 'annual' ? 'rounded-full bg-ink px-3.5 py-2 text-paper shadow-sm' : 'px-3.5 py-2 text-ink-soft'}
           >
             Tahunan (-15%)
           </button>
@@ -48,9 +48,9 @@ export function PricingEstimator() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
           <div>
-            <label htmlFor="emp-range" className="flex items-center justify-between text-sm font-semibold text-navy">
+            <label htmlFor="emp-range" className="flex items-center justify-between text-sm font-semibold text-ink">
               <span>Jumlah Karyawan</span>
-              <span className="text-brand">{employees} karyawan</span>
+              <span className="text-accent-deep">{employees} karyawan</span>
             </label>
             <input
               id="emp-range"
@@ -60,19 +60,19 @@ export function PricingEstimator() {
               step={5}
               value={employees}
               onChange={(e) => setEmployees(Number(e.target.value))}
-              className="mt-2 w-full accent-orange-600"
+              className="mt-2 w-full accent-[#2490ef]"
             />
           </div>
 
           <div>
-            <label htmlFor="plan-select" className="block text-sm font-semibold text-navy">
+            <label htmlFor="plan-select" className="block text-sm font-semibold text-ink">
               Pilih Paket HRIS
             </label>
             <select
               id="plan-select"
               value={planId}
               onChange={(e) => setPlanId(e.target.value as typeof planId)}
-              className="mt-2 h-11 w-full rounded-xl border border-border-soft bg-canvas px-3 text-sm font-medium text-navy"
+              className="field mt-2"
             >
               {PLAN_RATES.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -83,16 +83,13 @@ export function PricingEstimator() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center rounded-2xl bg-navy p-6 text-white">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Estimasi per Bulan</p>
+        <div className="flex flex-col justify-center rounded-3xl bg-ink p-6 text-paper">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-paper/60">Estimasi per Bulan</p>
           <div className="mt-1 text-3xl font-extrabold">{formatRupiah(monthlyEstimate)}</div>
-          <p className="mt-1 text-xs text-slate-300">
+          <p className="mt-1 text-xs text-paper/75">
             {billing === 'annual' ? 'Termasuk hemat 15% pembayaran tahunan.' : 'Ditagih bulanan tanpa ikatan panjang.'}
           </p>
-          <Link
-            href={`/demo?interest=hris-mobile`}
-            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover"
-          >
+          <Link href="/demo?interest=hris-mobile" className="btn-on-dark mt-5 w-full">
             Minta Penawaran Resmi
           </Link>
         </div>

@@ -53,15 +53,15 @@ export default async function ToolDetailPage({
       <div className="container-page">
         <Link
           href="/tools"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-navy"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           Semua Kalkulator HR
         </Link>
 
         <div className="mt-5 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{calc.title}</h1>
-          <p className="mt-3 text-base text-ink-muted">{calc.summary}</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{calc.title}</h1>
+          <p className="mt-3 text-base text-ink-soft">{calc.summary}</p>
         </div>
 
         <div className="mt-8">

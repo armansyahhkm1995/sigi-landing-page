@@ -15,13 +15,13 @@ export default function ToolsPage() {
     <div className="py-14 lg:py-20">
       <div className="container-page">
         <div className="max-w-3xl">
-          <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+          <span className="inline-block rounded-full bg-tint-sky px-3 py-1 text-xs font-semibold text-brand">
             Tools Gratis untuk Tim HR
           </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
             10 Kalkulator HR Praktis &amp; Gratis
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-muted">
+          <p className="mt-4 text-base leading-relaxed text-ink-soft">
             Langsung pakai tanpa daftar untuk mempercepat hitungan rekrutmen dan administrasi HR harian sesuai rumus
             umum &amp; regulasi ketenagakerjaan Indonesia.
           </p>
@@ -32,10 +32,10 @@ export default function ToolsPage() {
             <Link
               key={calc.slug}
               href={`/tools/${calc.slug}`}
-              className="group flex flex-col rounded-2xl border border-border-soft bg-white p-6 transition hover:border-brand/50 hover:shadow-md"
+              className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:border-brand/50 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tint-sky text-brand">
                   <Calculator className="h-5 w-5" />
                 </div>
                 {idx === 0 && (
@@ -44,8 +44,8 @@ export default function ToolsPage() {
                   </span>
                 )}
               </div>
-              <h2 className="mt-4 text-lg font-bold text-navy group-hover:text-brand">{calc.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{calc.summary}</p>
+              <h2 className="mt-4 text-lg font-bold text-ink group-hover:text-brand">{calc.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{calc.summary}</p>
               <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-brand">
                 Buka Kalkulator <ArrowRight className="h-4 w-4" />
               </span>
