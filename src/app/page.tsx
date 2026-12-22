@@ -519,21 +519,8 @@ export default function HomePage() {
                   </div>
 
                   {block.requests && (
-                    <div className="pt-2">
-                      <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">
-                        Semua Pengajuan &amp; Layanan Mandiri di Sigi Mobile
-                      </p>
-                      <div className="mt-2.5 flex flex-wrap gap-2">
-                        {block.requests.map((req) => (
-                          <span
-                            key={req}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold text-ink"
-                          >
-                            <CheckCircle2 className="h-3.5 w-3.5 text-ok" />
-                            {req}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="sr-only">
+                      {block.requests.join(', ')}
                     </div>
                   )}
                 </div>
@@ -541,21 +528,74 @@ export default function HomePage() {
                 <div
                   className={
                     block.reverse
-                      ? 'flex justify-center lg:order-1 lg:col-span-6'
+                      ? 'flex flex-col items-center gap-5 lg:order-1 lg:col-span-6'
                       : 'flex justify-center lg:col-span-6'
                   }
                 >
-                  <div
-                    className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[255px]"
-                    style={{ animationDuration: '4.8s', animationDelay: block.delay }}
-                  >
-                    <img
-                      src={block.img}
-                      alt={block.alt}
-                      loading="lazy"
-                      className="aspect-[480/948] w-full rounded-[1.75rem] object-cover object-top"
-                    />
-                  </div>
+                  {block.requests ? (
+                    <div className="grid w-full max-w-lg items-center gap-4 sm:grid-cols-[1.05fr_0.95fr]">
+                      {/* Floating stacked request cards visual matching baseline "Semua pengajuan, satu tempat" */}
+                      <div
+                        className="anim-float rounded-3xl border border-line bg-paper p-4 shadow-[0_24px_55px_-26px_rgba(17,17,20,0.28)]"
+                        style={{ animationDuration: '5.2s', animationDelay: '0.2s' }}
+                      >
+                        <div className="flex items-center justify-between border-b border-line pb-2.5">
+                          <span className="text-xs font-bold text-ink">Semua Pengajuan</span>
+                          <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] font-bold text-ok">
+                            8 Layanan
+                          </span>
+                        </div>
+                        <div className="mt-3 space-y-2">
+                          {[
+                            { name: 'Cuti Online', meta: 'Sisa 12 hari', badge: 'Disetujui', tone: 'bg-tint-cyan text-ok' },
+                            { name: 'Lembur Online', meta: '2 jam · Proyek', badge: 'Menunggu', tone: 'bg-tint-peach text-accent-orange' },
+                            { name: 'Dinas Luar & WFH', meta: 'Lokasi tervalidasi', badge: 'Aktif', tone: 'bg-tint-sky text-accent-deep' },
+                            { name: 'Koreksi Absensi', meta: 'Revisi mandiri', badge: 'Diajukan', tone: 'bg-tint-lavender text-accent-purple' },
+                            { name: 'Dokumen Digital', meta: 'Arsip & surat HR', badge: 'Tersedia', tone: 'bg-tint-sky text-ink' },
+                            { name: 'Slip Gaji & PPh 21', meta: 'BPJS & rincian', badge: 'Siap Unduh', tone: 'bg-tint-cyan text-ok' },
+                          ].map((req) => (
+                            <div
+                              key={req.name}
+                              className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-canvas/35 px-3 py-2 text-[11px]"
+                            >
+                              <div>
+                                <div className="font-bold text-ink">{req.name}</div>
+                                <div className="text-[10px] text-ink-soft">{req.meta}</div>
+                              </div>
+                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${req.tone}`}>
+                                {req.badge}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Companion floating phone screenshot */}
+                      <div
+                        className="anim-float mx-auto w-[190px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[205px]"
+                        style={{ animationDuration: '4.8s', animationDelay: '0.8s' }}
+                      >
+                        <img
+                          src={block.img}
+                          alt={block.alt}
+                          loading="lazy"
+                          className="aspect-[480/948] w-full rounded-[1.55rem] object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[255px]"
+                      style={{ animationDuration: '4.8s', animationDelay: block.delay }}
+                    >
+                      <img
+                        src={block.img}
+                        alt={block.alt}
+                        loading="lazy"
+                        className="aspect-[480/948] w-full rounded-[1.75rem] object-cover object-top"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

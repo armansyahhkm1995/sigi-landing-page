@@ -13,15 +13,15 @@ export function HeroFloatingShowcase() {
 
   return (
     <div className="anim-hero-rise relative mx-auto w-full max-w-[660px] pb-6 pt-2 sm:pb-10">
-      {/* 3 floating benefit badges placed ABOVE everything (z-40, side by side) */}
-      <div className="relative z-40 mb-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+      {/* 3 floating benefit badges aligned cleanly in ONE horizontal row above all visuals */}
+      <div className="relative z-40 mb-5 flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap">
         {benefitBadges.map((badge, idx) => (
           <div
             key={badge.text}
-            className="anim-float inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink shadow-md"
+            className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
             style={{ animationDuration: `${4.6 + idx * 0.5}s`, animationDelay: `${idx * 0.35}s` }}
           >
-            <span className={`h-2 w-2 rounded-full ${badge.dot}`} />
+            <span className={`h-2 w-2 shrink-0 rounded-full ${badge.dot}`} />
             {badge.text}
           </div>
         ))}
