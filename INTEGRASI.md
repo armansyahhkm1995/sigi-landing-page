@@ -30,3 +30,23 @@ Yang perlu ditambahkan di CMS:
 - Beranda, halaman produk, dan Harga: teksnya ada di `features/*/content` dan di komponennya.
   Untuk bisa diedit dari CMS, tiap bagian perlu skema blok baru.
 - Belum ada: Payload, live preview, editor visual, i18n, GSAP, dan CI.
+
+## SEO dan tampilan HP (PR #5) — perlu ikut dipindahkan
+
+| Perbaikan | Ada di | Catatan integrasi |
+|---|---|---|
+| Gambar pratinjau 1200×630 per produk | `src/app/og/[key]/route.tsx`, `OG_IMAGES` di `src/lib/seo.ts` | Salin juga `public/sigi-mark.png` dan screenshot yang dirujuk. Route membaca `public/` dari folder project. |
+| `og:title` mengikuti tiap halaman | `socialMetadata()` | Halaman yang mengisi `openGraph` sendiri menggantikan seluruh milik layout, jadi pakai fungsi ini. Layout jangan mengisi `openGraph.title`. |
+| Schema `FAQPage` dan `BreadcrumbList` | `faqSchema()`, `breadcrumbSchema()`; dipakai di `FeatureDetail`, `SolutionDetail`, halaman tools | Datanya dari `faqs` dokumen, jadi ikut berubah saat diedit di CMS. |
+| Judul ≤65 dan deskripsi ≤165 karakter | `metadata` tiap halaman, `src/lib/site-config.ts` | Kalau judul/deskripsi pindah ke CMS, beri batas panjang yang sama. |
+| `llms.txt` | `public/llms.txt` | Harga ditulis manual; perbarui bila harga berubah. |
+| Teks minimal 12px, area sentuh minimal 44px di HP | kelas `max-sm:text-xs`, `max-md:min-h-11` | Ikut terbawa bila komponennya disalin. |
+
+## Saat dipasang di sigihr.tech
+
+- `NEXT_PUBLIC_SITE_URL` menentukan canonical, sitemap, dan alamat gambar pratinjau (bawaan `https://sigihr.tech`).
+- Formulir demo hanya meneruskan isian bila `CMS_URL` dan `CMS_CONTACT_API_KEY` terisi. Tanpa keduanya,
+  lead baru sampai kalau pengunjung menekan tombol WhatsApp. Uji sekali setelah dipasang.
+- Belum ada analytics. Yang perlu dicatat: klik Minta demo, kirim formulir, klik WhatsApp, pemakaian kalkulator.
+- Setelah tayang: daftarkan domain di Google Search Console, kirim `/sitemap.xml`, dan cek bahwa
+  semua alamat di sitemap tidak 404.
