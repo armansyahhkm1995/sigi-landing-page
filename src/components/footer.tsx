@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { BrandLogo } from '@/components/brand-logo'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 
@@ -88,15 +88,6 @@ export function Footer() {
                   {siteConfig.whatsappDisplay}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 text-paper/90 hover:text-paper"
-                >
-                  <Mail className="h-4 w-4 text-brand" />
-                  {siteConfig.email}
-                </a>
-              </li>
               <li className="text-xs text-paper/55">{siteConfig.city}</li>
             </ul>
           </div>
@@ -104,7 +95,6 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-paper/55 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {siteConfig.legalEntity}.</p>
-          <p>{siteConfig.responseSla} · Selaras UU PDP No. 27 Tahun 2022</p>
         </div>
       </div>
     </footer>

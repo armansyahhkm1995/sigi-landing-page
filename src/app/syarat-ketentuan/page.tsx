@@ -74,11 +74,8 @@ export default function SyaratKetentuanPage() {
         <section className="space-y-2 rounded-3xl border border-line bg-paper p-6">
           <h2 className="text-lg font-bold text-ink">6. Kontak Resmi</h2>
           <p>
-            Pertanyaan mengenai syarat dan ketentuan ini dapat dikirim melalui{' '}
-            <a href={`mailto:${siteConfig.email}`} className="font-semibold text-accent-deep underline">
-              {siteConfig.email}
-            </a>{' '}
-            atau WhatsApp <strong>{siteConfig.whatsappDisplay}</strong>.
+            Pertanyaan mengenai syarat dan ketentuan ini dapat dikirim melalui
+            WhatsApp <strong>{siteConfig.whatsappDisplay}</strong>.
           </p>
         </section>
 
