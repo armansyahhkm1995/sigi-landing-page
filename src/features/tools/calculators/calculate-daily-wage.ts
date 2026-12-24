@@ -28,7 +28,11 @@ export const dailyWageCalculator: CalculatorDefinition = {
 
     return {
       rows: [
-        { label: 'Upah harian', value: formatRupiah(toNumber(values.salary) / divisor), isPrimary: true },
+        {
+          label: 'Upah harian',
+          value: formatRupiah(toNumber(values.salary) / divisor),
+          isPrimary: true,
+        },
         { label: 'Pembagi', value: `${divisor} hari` },
       ],
     }

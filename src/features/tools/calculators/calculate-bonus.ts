@@ -37,7 +37,10 @@ export const bonusCalculator: CalculatorDefinition = {
     return {
       rows: [
         { label: 'Bonus', value: formatRupiah(bonus), isPrimary: true },
-        { label: 'Cara hitung', value: `Gaji × ${formatDecimal(toNumber(values.multiple))} × ${formatDecimal(months)}/12` },
+        {
+          label: 'Cara hitung',
+          value: `Gaji × ${formatDecimal(toNumber(values.multiple))} × ${formatDecimal(months)}/12`,
+        },
       ],
     }
   },

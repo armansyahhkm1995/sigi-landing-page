@@ -50,7 +50,10 @@ export const CALCULATOR_META: Record<string, CalculatorMeta> = {
       salary: { section: WAGE_SECTION, placeholder: SALARY_EXAMPLE },
       workDays: { section: 'Pola kerja' },
     },
-    legalBasis: ['Upah sehari = upah sebulan ÷ 25 untuk 6 hari kerja, atau ÷ 21 untuk 5 hari kerja.', 'Berdasarkan PP 36/2021.'],
+    legalBasis: [
+      'Upah sehari = upah sebulan ÷ 25 untuk 6 hari kerja, atau ÷ 21 untuk 5 hari kerja.',
+      'Berdasarkan PP 36/2021.',
+    ],
   },
   'kalkulator-kompensasi-pkwt': {
     fields: {
@@ -83,7 +86,10 @@ export const CALCULATOR_META: Record<string, CalculatorMeta> = {
       months: { section: SERVICE_SECTION, unit: 'bulan', placeholder: '6' },
       taken: { section: 'Cuti terpakai', unit: 'hari' },
     },
-    legalBasis: ['Hak cuti = masa kerja ÷ 12 × jatah cuti tahunan.', 'Ini perkiraan pro-rata; kebijakan perusahaan dapat berbeda.'],
+    legalBasis: [
+      'Hak cuti = masa kerja ÷ 12 × jatah cuti tahunan.',
+      'Ini perkiraan pro-rata; kebijakan perusahaan dapat berbeda.',
+    ],
   },
   'kalkulator-bonus': {
     fields: {
@@ -91,7 +97,10 @@ export const CALCULATOR_META: Record<string, CalculatorMeta> = {
       multiple: { section: 'Kelipatan gaji', unit: '× gaji', placeholder: '1' },
       months: { section: SERVICE_SECTION, unit: 'bulan' },
     },
-    legalBasis: ['Bonus = gaji × kelipatan × masa kerja ÷ 12.', 'Besaran dan kelipatan mengikuti kebijakan perusahaan, bukan aturan pemerintah.'],
+    legalBasis: [
+      'Bonus = gaji × kelipatan × masa kerja ÷ 12.',
+      'Besaran dan kelipatan mengikuti kebijakan perusahaan, bukan aturan pemerintah.',
+    ],
   },
   'kalkulator-cost-per-hire': {
     fields: {
@@ -99,7 +108,10 @@ export const CALCULATOR_META: Record<string, CalculatorMeta> = {
       external: { section: 'Biaya rekrutmen', placeholder: '5.000.000' },
       hires: { section: 'Hasil rekrutmen', unit: 'orang', placeholder: '5' },
     },
-    legalBasis: ['Cost per hire = (biaya internal + biaya eksternal) ÷ jumlah karyawan yang direkrut.', 'Rumus umum SDM, bukan aturan pemerintah.'],
+    legalBasis: [
+      'Cost per hire = (biaya internal + biaya eksternal) ÷ jumlah karyawan yang direkrut.',
+      'Rumus umum SDM, bukan aturan pemerintah.',
+    ],
   },
   'kalkulator-turnover': {
     fields: {
@@ -107,9 +119,15 @@ export const CALCULATOR_META: Record<string, CalculatorMeta> = {
       end: { section: 'Jumlah karyawan', unit: 'orang', placeholder: '95' },
       leavers: { section: 'Karyawan keluar', unit: 'orang', placeholder: '8' },
     },
-    legalBasis: ['Turnover = karyawan keluar ÷ rata-rata jumlah karyawan × 100%.', 'Rata-rata jumlah karyawan = (awal + akhir) ÷ 2.'],
+    legalBasis: [
+      'Turnover = karyawan keluar ÷ rata-rata jumlah karyawan × 100%.',
+      'Rata-rata jumlah karyawan = (awal + akhir) ÷ 2.',
+    ],
   },
 }
 
-export const withFieldMeta = (slug: string, fields: readonly CalculatorField[]): CalculatorField[] =>
+export const withFieldMeta = (
+  slug: string,
+  fields: readonly CalculatorField[],
+): CalculatorField[] =>
   fields.map((field) => ({ ...field, ...CALCULATOR_META[slug]?.fields[field.name] }))

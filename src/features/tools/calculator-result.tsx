@@ -1,6 +1,11 @@
 import { Scale } from 'lucide-react'
 import React from 'react'
-import type { CalculationOutcome, CalculationSuccess, CalculatorDefinition, ResultRow } from './types'
+import type {
+  CalculationOutcome,
+  CalculationSuccess,
+  CalculatorDefinition,
+  ResultRow,
+} from './types'
 
 const FORMULA_ROW_LABEL = 'Cara hitung'
 
@@ -87,25 +92,38 @@ const ResultBody: React.FC<{ outcome: CalculationSuccess }> = ({ outcome }) => {
       )}
 
       {details.map((row) => (
-        <div key={row.label} className="flex items-start justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-paper/60">{row.label}</span>
+        <div
+          key={row.label}
+          className="flex items-start justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3"
+        >
+          <span className="text-xs font-bold uppercase tracking-wider text-paper/60">
+            {row.label}
+          </span>
           <span className="max-w-[60%] text-right text-sm font-bold tabular-nums">{row.value}</span>
         </div>
       ))}
 
       {formula && (
         <div className="rounded-2xl border-l-4 border-accent-purple bg-white/5 px-4 py-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-paper/60">Rumus perhitungan</p>
-          <p className="mt-2 rounded-lg bg-black/30 px-3 py-2 font-mono text-xs tabular-nums">{formula}</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-paper/60">
+            Rumus perhitungan
+          </p>
+          <p className="mt-2 rounded-lg bg-black/30 px-3 py-2 font-mono text-xs tabular-nums">
+            {formula}
+          </p>
         </div>
       )}
 
-      {outcome.note && <p className="px-1 text-xs italic leading-relaxed text-paper/70">{outcome.note}</p>}
+      {outcome.note && (
+        <p className="px-1 text-xs italic leading-relaxed text-paper/70">{outcome.note}</p>
+      )}
 
       {total && (
         <div className="rounded-2xl bg-gradient-to-br from-accent-blue to-accent-purple px-5 py-5">
           <p className="text-xs font-bold uppercase tracking-wider text-paper/80">{total.label}</p>
-          <p className="mt-1 text-3xl font-extrabold tracking-tight tabular-nums md:text-4xl">{total.value}</p>
+          <p className="mt-1 text-3xl font-extrabold tracking-tight tabular-nums md:text-4xl">
+            {total.value}
+          </p>
         </div>
       )}
     </div>

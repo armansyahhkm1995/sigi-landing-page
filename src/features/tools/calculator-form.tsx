@@ -5,7 +5,12 @@ import React, { useMemo, useState } from 'react'
 import { CalculatorFieldInput } from './calculator-field-input'
 import { CalculatorResult } from './calculator-result'
 import { getCalculatorBySlug } from './registry'
-import type { CalculationOutcome, CalculationValues, CalculatorDefinition, CalculatorField } from './types'
+import type {
+  CalculationOutcome,
+  CalculationValues,
+  CalculatorDefinition,
+  CalculatorField,
+} from './types'
 import { FIELD_KIND } from './types'
 
 const MAX_MONEY = 1_000_000_000_000
@@ -64,13 +69,15 @@ const CalculatorFormBody: React.FC<{ calculator: CalculatorDefinition }> = ({ ca
   const [values, setValues] = useState<CalculationValues>(() => getInitialValues(calculator.fields))
   const [touched, setTouched] = useState<Record<string, boolean>>({})
 
-  const { errors, outcome } = useMemo(() => validateValues(calculator, values), [calculator, values])
+  const { errors, outcome } = useMemo(
+    () => validateValues(calculator, values),
+    [calculator, values],
+  )
   const sections = groupBySection(calculator.fields)
 
   const handleChange = (name: string, value: string) =>
     setValues((current) => ({ ...current, [name]: value }))
-  const handleBlur = (name: string) =>
-    setTouched((current) => ({ ...current, [name]: true }))
+  const handleBlur = (name: string) => setTouched((current) => ({ ...current, [name]: true }))
   const handleReset = () => {
     setValues(getInitialValues(calculator.fields))
     setTouched({})

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { FEATURES, SOLUTIONS } from '@/data/catalog'
+import { getFeatures, getSolutions } from '@/lib/cms/queries'
 import { siteConfig } from '@/lib/site-config'
 import { TOOL_SLUGS } from '@/features/tools/tool-slugs'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [features, solutions] = await Promise.all([getFeatures(), getSolutions()])
   const now = new Date()
   const coreRoutes = [
     { path: '/', priority: 1.0, changeFrequency: 'weekly' as const },
@@ -18,8 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const detailRoutes = [
-    ...FEATURES.map((feature) => `/fitur/${feature.slug}`),
-    ...SOLUTIONS.map((solution) => `/solusi/${solution.slug}`),
+    ...features.map((feature) => `/fitur/${feature.slug}`),
+    ...solutions.map((solution) => `/solusi/${solution.slug}`),
   ]
 
   return [

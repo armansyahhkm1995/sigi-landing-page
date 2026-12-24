@@ -81,7 +81,14 @@ export const overtimeCalculator: CalculatorDefinition = {
         { label: '6 hari kerja', value: '6' },
       ],
     },
-    { name: 'hours', label: 'Lama lembur (jam)', kind: FIELD_KIND.NUMBER, min: 0.5, max: 24, step: 0.5 },
+    {
+      name: 'hours',
+      label: 'Lama lembur (jam)',
+      kind: FIELD_KIND.NUMBER,
+      min: 0.5,
+      max: 24,
+      step: 0.5,
+    },
   ],
   calculate: (values) => {
     const salary = toNumber(values.salary)

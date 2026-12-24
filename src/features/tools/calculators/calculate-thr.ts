@@ -23,8 +23,24 @@ export const thrCalculator: CalculatorDefinition = {
       hint: 'Tunjangan tidak tetap, seperti uang makan atau transport kehadiran, tidak ikut dihitung.',
       min: 1,
     },
-    { name: 'years', label: 'Tahun', kind: FIELD_KIND.NUMBER, min: 0, max: 50, step: 1, defaultValue: '0' },
-    { name: 'months', label: 'Bulan', kind: FIELD_KIND.NUMBER, min: 0, max: 11, step: 1, defaultValue: '0' },
+    {
+      name: 'years',
+      label: 'Tahun',
+      kind: FIELD_KIND.NUMBER,
+      min: 0,
+      max: 50,
+      step: 1,
+      defaultValue: '0',
+    },
+    {
+      name: 'months',
+      label: 'Bulan',
+      kind: FIELD_KIND.NUMBER,
+      min: 0,
+      max: 11,
+      step: 1,
+      defaultValue: '0',
+    },
   ],
   calculate: (values) => {
     const salary = toNumber(values.salary)
@@ -48,11 +64,17 @@ export const thrCalculator: CalculatorDefinition = {
     return {
       status: isFull ? THR_STATUS.FULL : THR_STATUS.PRORATED,
       rows: [
-        { label: 'Total THR diterima', value: formatRupiah(isFull ? salary : (totalMonths / MONTHS_PER_YEAR) * salary), isPrimary: true },
+        {
+          label: 'Total THR diterima',
+          value: formatRupiah(isFull ? salary : (totalMonths / MONTHS_PER_YEAR) * salary),
+          isPrimary: true,
+        },
         { label: 'Dasar upah (pokok + tetap)', value: formatRupiah(salary) },
         { label: 'Masa kerja', value: workPeriod },
       ],
-      formula: isFull ? '1 × Upah sebulan' : `(${formatDecimal(totalMonths)} bulan / 12) × Upah sebulan`,
+      formula: isFull
+        ? '1 × Upah sebulan'
+        : `(${formatDecimal(totalMonths)} bulan / 12) × Upah sebulan`,
       note: isFull
         ? 'Karena masa kerja 12 bulan atau lebih, THR dibayar penuh sebesar 1 bulan upah.'
         : `Karena masa kerja kurang dari 12 bulan (${workPeriod}), THR dihitung secara proporsional.`,

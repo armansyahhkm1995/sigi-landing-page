@@ -33,8 +33,16 @@ export const CALCULATORS: readonly CalculatorDefinition[] = BASE_CALCULATORS.map
 
 /** Kalkulator yang belum tersedia. Tabel tarif pajaknya belum diverifikasi, jadi sengaja tidak ditayangkan. */
 export const UPCOMING_CALCULATORS: readonly UpcomingCalculator[] = [
-  { slug: 'kalkulator-pph21', title: 'Kalkulator PPh 21', summary: 'Perhitungan pajak penghasilan karyawan dengan tarif efektif.' },
-  { slug: 'kalkulator-gaji', title: 'Kalkulator gaji bersih', summary: 'Gaji bersih setelah pajak dan BPJS.' },
+  {
+    slug: 'kalkulator-pph21',
+    title: 'Kalkulator PPh 21',
+    summary: 'Perhitungan pajak penghasilan karyawan dengan tarif efektif.',
+  },
+  {
+    slug: 'kalkulator-gaji',
+    title: 'Kalkulator gaji bersih',
+    summary: 'Gaji bersih setelah pajak dan BPJS.',
+  },
 ]
 
 export const getCalculatorBySlug = (slug: string): CalculatorDefinition | undefined =>
