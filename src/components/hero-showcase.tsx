@@ -44,7 +44,7 @@ export function HeroFloatingShowcase() {
             </span>
           </div>
           <img
-            src="/screenshots/sigi-ats-dashboard.png"
+            src="/screenshots/fitur/pipeline-rekrutmen.jpg"
             alt="Tampilan asli dashboard Sigi ATS untuk screening resume dan background check"
             className="aspect-[16/10] w-full object-cover object-top"
           />
@@ -60,7 +60,7 @@ export function HeroFloatingShowcase() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent-purple" />
           </div>
           <img
-            src="/screenshots/sigi-bgc-overview.png"
+            src="/screenshots/fitur/database-karyawan.jpg"
             alt="Tampilan asli modul Sigi HR dan verifikasi data karyawan"
             className="aspect-[16/10] w-full object-cover object-top"
           />

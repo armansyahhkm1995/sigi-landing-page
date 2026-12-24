@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ProductCatalog } from '@/components/product-catalog'
 import { ArrowRight, CheckCircle2, FileSearch, ShieldCheck, SlidersHorizontal, Sparkles, Users } from 'lucide-react'
-import { AtsCaseVisual, type AtsCaseId } from '@/components/ats-case-visual'
+import { ScreenShot } from '@/components/screen'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -11,9 +12,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rekrutmen' },
 }
 
+/** Layar asli untuk tiap kasus. */
+const CASE_SCREENS = {
+  tsunami: 'pipeline-rekrutmen',
+  redflags: 'screening-cv',
+  preset: 'template-penilaian',
+  tier: 'pipeline-rekrutmen',
+  bgc: 'background-check',
+  queue: 'pipeline-rekrutmen',
+} as const
+
 const ATS_BREAKDOWNS: readonly {
   number: string
-  caseId: AtsCaseId
+  caseId: keyof typeof CASE_SCREENS
   icon: typeof FileSearch
   problemTitle: string
   problem: string
@@ -194,7 +205,7 @@ export default function RekrutmenPage() {
                   <span className="h-2 w-2 rounded-full bg-ok" />
                 </div>
                 <img
-                  src="/screenshots/sigi-ats-dashboard.png"
+                  src="/screenshots/fitur/pipeline-rekrutmen.jpg"
                   alt="Tampilan asli daftar kandidat dan dashboard screening Sigi ATS"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
@@ -210,7 +221,7 @@ export default function RekrutmenPage() {
                   <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-semibold text-ok">UU PDP</span>
                 </div>
                 <img
-                  src="/screenshots/sigi-bgc-overview.png"
+                  src="/screenshots/fitur/screening-cv.jpg"
                   alt="Tampilan asli hasil Background Check dan status persetujuan pada Sigi ATS"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
@@ -311,7 +322,10 @@ export default function RekrutmenPage() {
                   </div>
 
                   <div className={reverse ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'}>
-                    <AtsCaseVisual caseId={item.caseId} />
+                    <ScreenShot
+                      screen={{ src: `/screenshots/fitur/${CASE_SCREENS[item.caseId]}.jpg`, phone: false }}
+                      alt={`Tampilan Sigi ATS: ${item.featureTitle}`}
+                    />
                   </div>
                 </article>
               )
@@ -319,6 +333,8 @@ export default function RekrutmenPage() {
           </div>
         </div>
       </section>
+
+      <ProductCatalog product="ats" />
 
       {/* CTA PENUTUP */}
       <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">

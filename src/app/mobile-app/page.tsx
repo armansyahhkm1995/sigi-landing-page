@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ProductCatalog } from '@/components/product-catalog'
 import {
   ArrowRight,
   Bell,
@@ -37,7 +38,6 @@ const MOBILE_CASES = [
       'Antrean absen offline yang tersinkronisasi otomatis saat perangkat kembali online',
       'Dukungan jadwal shift & pemindaian QR/barcode area kerja',
     ],
-    visualType: 'phone' as const,
     img: '/screenshots/mobile-face-recognition.webp',
     alt: 'Layar asli verifikasi wajah pada Sigi Mobile',
     delay: '0s',
@@ -59,7 +59,6 @@ const MOBILE_CASES = [
       'Koreksi absensi mandiri agar data kehadiran bersih sebelum payroll',
       'Akses riwayat pengajuan & status persetujuan secara transparan',
     ],
-    visualType: 'phone' as const,
     img: '/screenshots/mobile-home.webp',
     alt: 'Layar asli beranda pengajuan mandiri pada Sigi Mobile',
     delay: '0.5s',
@@ -81,7 +80,6 @@ const MOBILE_CASES = [
       'Ringkasan status hadir anggota tim bagi manajer dan HR',
       'Seluruh keputusan otomatis tersinkronisasi ke Sigi HR',
     ],
-    visualType: 'phone' as const,
     img: '/screenshots/mobile-approvals.webp',
     alt: 'Layar asli kotak persetujuan pada Sigi Mobile',
     delay: '0.9s',
@@ -102,13 +100,8 @@ const MOBILE_CASES = [
       'Ringkasan informasi pajak (PPh 21) dan iuran BPJS yang mudah dipahami',
       'Penyimpanan dan akses dokumen kepegawaian digital yang rapi',
     ],
-    visualType: 'card' as const,
-    cardTitle: 'Dokumen & Hak Karyawan',
-    cardItems: [
-      { title: 'Slip Gaji Online', meta: 'Unduh bulanan pribadi', status: 'Siap Unduh' },
-      { title: 'Ringkasan Pajak & BPJS', meta: 'Transparan & terstruktur', status: 'Tersedia' },
-      { title: 'Dokumen Digital', meta: 'Surat kerja & arsip HR', status: 'Tersimpan' },
-    ],
+    img: '/screenshots/fitur/slip-gaji-online.webp',
+    alt: 'Tampilan asli Sigi Mobile: slip gaji online',
     delay: '0.3s',
   },
   {
@@ -127,13 +120,8 @@ const MOBILE_CASES = [
       'Notifikasi push otomatis untuk status pengajuan dan antrean approval',
       'Dukungan informasi dan tindak lanjut penilaian kinerja karyawan',
     ],
-    visualType: 'card' as const,
-    cardTitle: 'Pusat Info & Notifikasi',
-    cardItems: [
-      { title: 'Pengumuman Perusahaan', meta: 'Info resmi dari HR', status: 'Terbaca' },
-      { title: 'Push Notifikasi', meta: 'Pengajuan & approval real-time', status: 'Aktif' },
-      { title: 'Penilaian Kinerja', meta: 'Akses informasi evaluasi', status: 'Terhubung' },
-    ],
+    img: '/screenshots/fitur/notifikasi.webp',
+    alt: 'Tampilan asli Sigi Mobile: notifikasi',
     delay: '0.7s',
   },
   {
@@ -152,13 +140,8 @@ const MOBILE_CASES = [
       'Dukungan kunci biometrik (Face ID / sidik jari) dan PIN keamanan aplikasi',
       'Penyimpanan kredensial lokal terenkripsi untuk melindungi sesi pengguna',
     ],
-    visualType: 'card' as const,
-    cardTitle: 'Profil & Proteksi Akses',
-    cardItems: [
-      { title: 'Profil Employee & HR', meta: 'Biodata & pengaturan terpadu', status: 'Terpusat' },
-      { title: 'Biometrik & PIN', meta: 'Face ID / sidik jari perangkat', status: 'Aktif' },
-      { title: 'Sesi Terenkripsi', meta: 'Proteksi data di perangkat', status: 'Aman' },
-    ],
+    img: '/screenshots/fitur/keamanan-akun.webp',
+    alt: 'Tampilan asli Sigi Mobile: keamanan akun',
     delay: '1.1s',
   },
 ] as const
@@ -320,47 +303,17 @@ export default function MobileAppPage() {
                         : 'flex justify-center lg:col-span-6'
                     }
                   >
-                    {item.visualType === 'phone' ? (
-                      <div
-                        className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[260px]"
-                        style={{ animationDuration: '4.9s', animationDelay: item.delay }}
-                      >
-                        <img
-                          src={item.img}
-                          alt={item.alt}
-                          loading="lazy"
-                          className="aspect-[480/948] w-full rounded-[1.75rem] object-cover object-top"
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        className="anim-float w-full max-w-md rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(22,104,184,0.28)]"
-                        style={{ animationDuration: '5.4s', animationDelay: item.delay }}
-                      >
-                        <div className="flex items-center justify-between border-b border-line pb-3">
-                          <span className="text-sm font-bold text-ink">{item.cardTitle}</span>
-                          <span className="rounded-full bg-tint-cyan px-2.5 py-0.5 text-[10px] font-bold text-ok">
-                            Sigi Mobile
-                          </span>
-                        </div>
-                        <div className="mt-4 space-y-3">
-                          {item.cardItems.map((ci) => (
-                            <div
-                              key={ci.title}
-                              className="flex items-center justify-between gap-2 rounded-2xl border border-line/80 bg-tint-sky/40 px-4 py-3 text-xs"
-                            >
-                              <div>
-                                <p className="font-bold text-ink">{ci.title}</p>
-                                <p className="text-[11px] text-ink-soft">{ci.meta}</p>
-                              </div>
-                              <span className="rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-semibold text-ok">
-                                {ci.status}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    <div
+                      className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[260px]"
+                      style={{ animationDuration: '4.9s', animationDelay: item.delay }}
+                    >
+                      <img
+                        src={item.img}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="aspect-[480/948] w-full rounded-[1.75rem] object-cover object-top"
+                      />
+                    </div>
                   </div>
                 </article>
               )
@@ -368,6 +321,8 @@ export default function MobileAppPage() {
           </div>
         </div>
       </section>
+
+      <ProductCatalog product="mobile" />
 
       {/* CTA PENUTUP */}
       <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">

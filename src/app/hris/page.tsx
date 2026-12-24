@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ProductCatalog } from '@/components/product-catalog'
+import { ScreenShot } from '@/components/screen'
 import {
   ArrowRight,
   CalendarClock,
@@ -19,6 +21,16 @@ export const metadata: Metadata = {
   alternates: { canonical: '/hris' },
 }
 
+/** Layar asli Sigi HR untuk tiap kasus. */
+const HR_SCREENS: Record<string, string> = {
+  '01': '/screenshots/fitur/database-karyawan.jpg',
+  '02': '/screenshots/fitur/shift-dan-jadwal.jpg',
+  '03': '/screenshots/fitur/kebijakan-cuti-dan-hari-libur.jpg',
+  '04': '/screenshots/fitur/alokasi-cuti.jpg',
+  '05': '/screenshots/fitur/penggajian.jpg',
+  '06': '/screenshots/fitur/pengumuman.jpg',
+}
+
 const HRIS_CASES = [
   {
     number: '01',
@@ -36,13 +48,6 @@ const HRIS_CASES = [
       'Profil & data karyawan terstruktur yang mudah diperbarui',
       'Hak akses berbasis peran (HR, manajer, dan karyawan)',
     ],
-    cardTitle: 'Pusat Data Kepegawaian',
-    cardItems: [
-      { title: 'Database Karyawan', meta: 'Satu sumber data resmi', status: 'Terpusat' },
-      { title: 'Profil & Riwayat Kerja', meta: 'Kontak, kontrak & jabatan', status: 'Rapi' },
-      { title: 'Hak Akses Peran', meta: 'Pisahkan menu HR & staf', status: 'Aman' },
-    ],
-    delay: '0s',
   },
   {
     number: '02',
@@ -60,13 +65,6 @@ const HRIS_CASES = [
       'Verifikasi wajah untuk membantu mencegah titip absen',
       'Alur koreksi absensi dan tinjauan anomali hadir harian oleh HR',
     ],
-    cardTitle: 'Kontrol Kehadiran Harian',
-    cardItems: [
-      { title: 'Absensi & Verifikasi Wajah', meta: 'Tersinkron dari mobile', status: 'Valid' },
-      { title: 'Koreksi Absensi', meta: 'Jejak revisi jelas', status: 'Tercatat' },
-      { title: 'Tinjauan Absen', meta: 'Filter anomali harian', status: 'Bersih' },
-    ],
-    delay: '0.4s',
   },
   {
     number: '03',
@@ -84,13 +82,6 @@ const HRIS_CASES = [
       'Kebijakan kuota cuti & kalender hari libur perusahaan yang terpusat',
       'Tampilan pantau tim agar atasan mengetahui ketersediaan anggota',
     ],
-    cardTitle: 'Penjadwalan & Kebijakan',
-    cardItems: [
-      { title: 'Shift & Jadwal Kerja', meta: 'Multi-shift & fleksibel', status: 'Terjadwal' },
-      { title: 'Kebijakan Cuti & Libur', meta: 'Kalender perusahaan', status: 'Otomatis' },
-      { title: 'Pantau Tim', meta: 'Status hadir & cuti tim', status: 'Real-time' },
-    ],
-    delay: '0.8s',
   },
   {
     number: '04',
@@ -108,13 +99,6 @@ const HRIS_CASES = [
       'Konfigurasi approval berjenjang sesuai struktur organisasi',
       'Riwayat persetujuan lengkap untuk kebutuhan pemeriksaan internal',
     ],
-    cardTitle: 'Alur Persetujuan Terpadu',
-    cardItems: [
-      { title: 'Cuti & Lembur Online', meta: 'Terhubung ke kuota & jam', status: 'Terintegrasi' },
-      { title: 'Dinas Luar & WFH', meta: 'Pencatatan kerja jarak jauh', status: 'Tercatat' },
-      { title: 'Approval Berjenjang', meta: 'Atasan langsung → HR', status: 'Transparan' },
-    ],
-    delay: '0.3s',
   },
   {
     number: '05',
@@ -132,13 +116,6 @@ const HRIS_CASES = [
       'Penerbitan slip gaji online yang siap diakses karyawan lewat Sigi Mobile',
       'Ringkasan informasi pajak (PPh 21) & BPJS yang rapi dan transparan',
     ],
-    cardTitle: 'Kompensasi & Slip Gaji',
-    cardItems: [
-      { title: 'Penggajian HR', meta: 'Terkait absensi & lembur', status: 'Terstruktur' },
-      { title: 'Slip Gaji Online', meta: 'Distribusi aman bulanan', status: 'Siap Akses' },
-      { title: 'Ringkasan Pajak & BPJS', meta: 'PPh 21 & iuran BPJS', status: 'Jelas' },
-    ],
-    delay: '0.6s',
   },
   {
     number: '06',
@@ -156,13 +133,6 @@ const HRIS_CASES = [
       'Arsip dokumen digital, pengumuman perusahaan, dan notifikasi otomatis',
       'Keamanan akun serta dukungan pengaturan bahasa dan tampilan',
     ],
-    cardTitle: 'Arsip, Kinerja & Keamanan',
-    cardItems: [
-      { title: 'Penilaian Kinerja', meta: 'Evaluasi KPI terstruktur', status: 'Aktif' },
-      { title: 'Dokumen & Pengumuman', meta: 'Arsip digital & info resmi', status: 'Tersimpan' },
-      { title: 'Keamanan & Tampilan', meta: 'Proteksi akun & preferensi', status: 'Terjaga' },
-    ],
-    delay: '1s',
   },
 ] as const
 
@@ -227,11 +197,11 @@ export default function HrisPage() {
                 style={{ animationDuration: '5.5s' }}
               >
                 <div className="flex items-center justify-between border-b border-line bg-tint-lavender/80 px-3.5 py-2">
-                  <span className="text-[10px] font-bold text-accent-purple">Sigi HR · Dashboard</span>
+                  <span className="text-[10px] font-bold text-accent-purple">Sigi HR · Data Karyawan</span>
                   <span className="h-2 w-2 rounded-full bg-ok" />
                 </div>
                 <img
-                  src="/screenshots/sigi-ats-dashboard.png"
+                  src="/screenshots/fitur/database-karyawan.jpg"
                   alt="Tampilan asli dashboard dan pipeline pada platform Sigi HR"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
@@ -242,11 +212,11 @@ export default function HrisPage() {
                 style={{ animationDuration: '6.2s', animationDelay: '0.7s' }}
               >
                 <div className="flex items-center justify-between border-b border-line bg-tint-sky px-3 py-1.5">
-                  <span className="text-[10px] font-bold text-accent-deep">Profil &amp; Verifikasi</span>
+                  <span className="text-[10px] font-bold text-accent-deep">Slip Gaji</span>
                   <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-semibold text-ok">Terpusat</span>
                 </div>
                 <img
-                  src="/screenshots/sigi-bgc-overview.png"
+                  src="/screenshots/fitur/penggajian.jpg"
                   alt="Tampilan asli pengelolaan data dan verifikasi pada Sigi HR"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
@@ -313,40 +283,11 @@ export default function HrisPage() {
                     </div>
                   </div>
 
-                  <div
-                    className={
-                      reverse
-                        ? 'flex justify-center lg:order-1 lg:col-span-6'
-                        : 'flex justify-center lg:col-span-6'
-                    }
-                  >
-                    <div
-                      className="anim-float w-full max-w-md rounded-3xl border border-line bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(123,123,240,0.3)]"
-                      style={{ animationDuration: '5.3s', animationDelay: item.delay }}
-                    >
-                      <div className="flex items-center justify-between border-b border-line pb-3">
-                        <span className="text-sm font-bold text-ink">{item.cardTitle}</span>
-                        <span className="rounded-full bg-tint-lavender px-2.5 py-0.5 text-[10px] font-bold text-accent-purple">
-                          Sigi HR
-                        </span>
-                      </div>
-                      <div className="mt-4 space-y-3">
-                        {item.cardItems.map((ci) => (
-                          <div
-                            key={ci.title}
-                            className="flex items-center justify-between gap-2 rounded-2xl border border-line/80 bg-tint-sky/40 px-4 py-3 text-xs"
-                          >
-                            <div>
-                              <p className="font-bold text-ink">{ci.title}</p>
-                              <p className="text-[11px] text-ink-soft">{ci.meta}</p>
-                            </div>
-                            <span className="rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-semibold text-ok">
-                              {ci.status}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                  <div className={reverse ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'}>
+                    <ScreenShot
+                      screen={{ src: HR_SCREENS[item.number], phone: false }}
+                      alt={`Tampilan Sigi HR: ${item.featureTitle}`}
+                    />
                   </div>
                 </article>
               )
@@ -354,6 +295,8 @@ export default function HrisPage() {
           </div>
         </div>
       </section>
+
+      <ProductCatalog product="hris" />
 
       {/* CTA PENUTUP */}
       <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">
