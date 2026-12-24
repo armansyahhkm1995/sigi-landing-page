@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
@@ -7,8 +8,8 @@ export function PricingCta() {
     'Halo tim SigiHR, saya ingin berkonsultasi mengenai paket dan diskon volume untuk perusahaan kami.',
   )
   return (
-    <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">
-      <div className="container-page relative text-center" data-reveal>
+    <MotionSection className="home-cta relative overflow-hidden bg-night py-20 text-paper">
+      <div className="container-page relative text-center" data-gsap-reveal>
         <h2 className="t-big mx-auto max-w-2xl">Butuh penawaran khusus atau paket Enterprise?</h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-paper/75">
           Diskusikan jumlah karyawan, volume rekrutmen, dan target diskon volume bersama tim kami.
@@ -29,6 +30,6 @@ export function PricingCta() {
           </a>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

@@ -1,12 +1,13 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SigiAtsStory } from '@/features/sigi/components/ats-story'
 
 export function AtsSection() {
   return (
-    <section id="sigi-ats" className="bg-tint-sky py-16 md:py-24">
+    <MotionSection id="sigi-ats" className="bg-tint-sky py-16 md:py-24">
       <div className="container-page">
-        <div className="max-w-2xl" data-reveal>
+        <div className="max-w-2xl" data-gsap-reveal>
           <p className="eyebrow">Produk 01 · Sigi ATS</p>
           <h2 className="t-head mt-2 text-ink">
             Saring ratusan CV objektif &amp; cek jejak digital sesuai UU PDP
@@ -27,6 +28,6 @@ export function AtsSection() {
           </Link>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

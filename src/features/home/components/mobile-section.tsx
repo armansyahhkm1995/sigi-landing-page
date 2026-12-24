@@ -1,12 +1,13 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { MOBILE_SUBSECTIONS } from '@/features/home/content/home'
 
 export function MobileSection() {
   return (
-    <section id="sigi-mobile" className="bg-tint-cyan py-16 md:py-24">
+    <MotionSection id="sigi-mobile" className="bg-tint-cyan py-16 md:py-24">
       <div className="container-page">
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
+        <div className="mx-auto max-w-2xl text-center" data-gsap-reveal>
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">
             Produk 03 · Sigi Mobile
           </p>
@@ -21,7 +22,11 @@ export function MobileSection() {
 
         <div className="mt-14 space-y-20">
           {MOBILE_SUBSECTIONS.map((block) => (
-            <div key={block.title} className="grid items-center gap-10 lg:grid-cols-12" data-reveal>
+            <div
+              key={block.title}
+              className="grid items-center gap-10 lg:grid-cols-12"
+              data-gsap-reveal
+            >
               <div
                 className={
                   block.reverse ? 'space-y-4 lg:order-2 lg:col-span-6' : 'space-y-4 lg:col-span-6'
@@ -66,7 +71,8 @@ export function MobileSection() {
                   <div className="grid w-full max-w-lg items-center gap-4 sm:grid-cols-[1.05fr_0.95fr]">
                     {/* Floating stacked request cards visual matching baseline "Semua pengajuan, satu tempat" */}
                     <div
-                      className="anim-float rounded-3xl border border-line bg-paper p-4 shadow-[0_24px_55px_-26px_rgba(17,17,20,0.28)]"
+                      data-float
+                      className="rounded-3xl border border-line bg-paper p-4 shadow-[0_24px_55px_-26px_rgba(17,17,20,0.28)]"
                       style={{ animationDuration: '5.2s', animationDelay: '0.2s' }}
                     >
                       <div className="flex items-center justify-between border-b border-line pb-2.5">
@@ -136,7 +142,8 @@ export function MobileSection() {
 
                     {/* Companion floating phone screenshot */}
                     <div
-                      className="anim-float mx-auto w-[190px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[205px]"
+                      data-float
+                      className="mx-auto w-[190px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[205px]"
                       style={{ animationDuration: '4.8s', animationDelay: '0.8s' }}
                     >
                       <img
@@ -149,7 +156,8 @@ export function MobileSection() {
                   </div>
                 ) : (
                   <div
-                    className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[255px]"
+                    data-float
+                    className="w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[255px]"
                     style={{ animationDuration: '4.8s', animationDelay: block.delay }}
                   >
                     <img
@@ -171,6 +179,6 @@ export function MobileSection() {
           </Link>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

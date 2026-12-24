@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getFeatures, getSolutions } from '@/lib/cms/queries'
@@ -38,8 +39,8 @@ export async function ProductCatalog({ product }: { product: ProductId }) {
 
   return (
     <>
-      <section id="fitur" className="scroll-mt-24 bg-tint-sky py-16 md:py-20">
-        <div className="container-page" data-reveal>
+      <MotionSection id="fitur" className="scroll-mt-24 bg-tint-sky py-16 md:py-20">
+        <div className="container-page" data-gsap-reveal>
           <p className="eyebrow">Fitur</p>
           <h2 className="t-head mt-2 text-ink">Semua fitur, satu per satu</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,10 +54,10 @@ export async function ProductCatalog({ product }: { product: ProductId }) {
             ))}
           </ul>
         </div>
-      </section>
+      </MotionSection>
 
-      <section id="penerapan" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container-page" data-reveal>
+      <MotionSection id="penerapan" className="scroll-mt-24 py-16 md:py-20">
+        <div className="container-page" data-gsap-reveal>
           <p className="eyebrow">Contoh penerapan</p>
           <h2 className="t-head mt-2 text-ink">Pilih yang paling mirip dengan tempat Anda</h2>
           {groups.map((group) => (
@@ -75,7 +76,7 @@ export async function ProductCatalog({ product }: { product: ProductId }) {
             </div>
           ))}
         </div>
-      </section>
+      </MotionSection>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CALCULATORS, UPCOMING_CALCULATORS } from '@/features/tools/registry'
@@ -5,8 +6,8 @@ import { ACCENTS } from '@/features/tools/content/tools'
 
 export function ToolsGrid() {
   return (
-    <section id="daftar-kalkulator" className="bg-paper py-16 md:py-20">
-      <div className="container-page" data-reveal>
+    <MotionSection id="daftar-kalkulator" className="bg-paper py-16 md:py-20">
+      <div className="container-page" data-gsap-reveal>
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((calculator, index) => {
             const accent = ACCENTS[index % ACCENTS.length]
@@ -53,6 +54,6 @@ export function ToolsGrid() {
           })}
         </ul>
       </div>
-    </section>
+    </MotionSection>
   )
 }

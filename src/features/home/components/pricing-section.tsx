@@ -1,11 +1,12 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { UNIFIED_PLANS } from '@/features/home/content/home'
 
 export function PricingSection() {
   return (
-    <section className="bg-tint-sky py-16 md:py-20">
-      <div className="container-page" data-reveal>
+    <MotionSection className="bg-tint-sky py-16 md:py-20">
+      <div className="container-page" data-gsap-reveal>
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Harga</p>
           <h2 className="t-head mt-2 text-ink">Paket sesuai kebutuhan</h2>
@@ -92,6 +93,6 @@ export function PricingSection() {
           </Link>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

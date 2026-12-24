@@ -45,7 +45,7 @@ export function SiteHeader() {
   }, [mobileOpen])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/95 md:backdrop-blur">
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
         <Link
           href="/"
@@ -95,6 +95,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi mobile"

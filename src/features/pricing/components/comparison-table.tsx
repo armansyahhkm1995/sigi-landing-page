@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { Check, Minus } from 'lucide-react'
 import { Fragment } from 'react'
 
@@ -27,8 +28,8 @@ function CellValue({ val }: { val: boolean | string }) {
 
 export function ComparisonTable() {
   return (
-    <section className="bg-paper py-16 md:py-24">
-      <div className="container-page" data-reveal>
+    <MotionSection className="bg-paper py-16 md:py-24">
+      <div className="container-page" data-gsap-reveal>
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Komparasi Paket</p>
           <h2 className="t-head mt-2 text-ink">Bandingkan apa yang Anda dapatkan</h2>
@@ -75,6 +76,6 @@ export function ComparisonTable() {
           </table>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

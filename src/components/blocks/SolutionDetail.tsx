@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 
 import { DetailHero, Faqs, Pains, ProductCta } from '@/features/site/components/detail-sections'
@@ -33,14 +34,18 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
       />
       <Pains items={solution.pains} />
 
-      <section className="py-14 md:py-20">
+      <MotionSection className="py-14 md:py-20">
         <div className="container-page">
-          <h2 className="t-head text-ink" data-reveal>
+          <h2 className="t-head text-ink" data-gsap-reveal>
             Cara Sigi membantu
           </h2>
           <ol className="mt-10 space-y-14">
             {points.map((point, index) => (
-              <li key={point.title} data-reveal className="grid items-center gap-8 lg:grid-cols-2">
+              <li
+                key={point.title}
+                data-gsap-reveal
+                className="grid items-center gap-8 lg:grid-cols-2"
+              >
                 <div className={index % 2 ? 'lg:order-2' : ''}>
                   <h3 className="text-lg font-extrabold text-ink">{point.title}</h3>
                   <p className="t-body mt-3 text-ink-soft">{point.description}</p>
@@ -54,13 +59,15 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
                   )}
                 </div>
                 {point.screen && (
-                  <ScreenShot screen={point.screen} alt={`Tampilan ${point.feature?.name}`} />
+                  <div data-enter="rise">
+                    <ScreenShot screen={point.screen} alt={`Tampilan ${point.feature?.name}`} />
+                  </div>
                 )}
               </li>
             ))}
           </ol>
         </div>
-      </section>
+      </MotionSection>
 
       <Faqs items={solution.faqs} />
       <ProductCta product={solution.product} />

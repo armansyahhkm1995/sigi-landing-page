@@ -1,35 +1,43 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { UNIFIED_PLANS } from '@/features/pricing/content/pricing'
 
 export function PlansHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-16 pt-12 md:pb-20 md:pt-16">
+    <MotionSection className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-16 pt-12 md:pb-20 md:pt-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-8 h-[460px] w-[460px] rounded-full bg-accent-blue/10 blur-3xl"
       />
       <div className="container-page relative">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Harga</p>
+          <p data-hero-fade className="eyebrow">
+            Harga
+          </p>
           <h1 className="t-display mt-3 text-ink">
-            <span className="block">Paket sesuai kebutuhan,</span>
-            <span className="block text-brand">skalabel untuk tim Anda.</span>
+            <span data-hero-word className="block">
+              Paket sesuai kebutuhan,
+            </span>
+            <span data-hero-word className="block text-brand">
+              skalabel untuk tim Anda.
+            </span>
           </h1>
-          <p className="t-body mt-4 text-ink-soft">
+          <p data-hero-fade className="t-body mt-4 text-ink-soft">
             Mulai dari <strong>Sigi ATS</strong> saja, <strong>Sigi HR + Sigi Mobile</strong>, atau
             gabungkan seluruhnya dalam <strong>Sigi Suite</strong> dengan diskon volume otomatis di
             atas 100 karyawan.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3" data-reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3" data-gsap-reveal>
           {UNIFIED_PLANS.map((plan) => (
             <div
               key={plan.name}
+              data-float={plan.highlight || undefined}
               className={
                 plan.highlight
-                  ? 'anim-float flex flex-col rounded-3xl border-2 border-brand bg-ink p-7 text-paper shadow-[0_24px_60px_-28px_rgba(22,104,184,0.45)]'
+                  ? 'flex flex-col rounded-3xl border-2 border-brand bg-ink p-7 text-paper shadow-[0_24px_60px_-28px_rgba(22,104,184,0.45)]'
                   : 'flex flex-col rounded-3xl border border-line bg-paper p-7 text-ink'
               }
               style={plan.highlight ? { animationDuration: '5.5s' } : undefined}
@@ -91,6 +99,6 @@ export function PlansHero() {
           ))}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

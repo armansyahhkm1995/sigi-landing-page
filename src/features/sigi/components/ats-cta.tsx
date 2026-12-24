@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { buildWhatsAppUrl, siteConfig } from '@/lib/site-config'
@@ -7,12 +8,12 @@ export function AtsCta() {
     'Halo tim SigiHR, saya ingin menjadwalkan demo detail untuk Sigi ATS (Resume Screening & Background Check).',
   )
   return (
-    <section className="home-cta relative overflow-hidden bg-night py-20 text-paper">
+    <MotionSection className="home-cta relative overflow-hidden bg-night py-20 text-paper">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
       />
-      <div className="container-page relative text-center" data-reveal>
+      <div className="container-page relative text-center" data-gsap-reveal>
         <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand">Sigi ATS</p>
         <h2 className="t-big mx-auto mt-3 max-w-2xl">
           Siap melihat hasil Sigi ATS pada lowongan nyata Anda?
@@ -35,6 +36,6 @@ export function AtsCta() {
           </a>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

@@ -1,11 +1,12 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { CheckCircle2 } from 'lucide-react'
 import { MOBILE_CASES } from '@/features/sigi/content/mobile'
 
 export function MobileCases() {
   return (
-    <section id="kasus-mobile" className="bg-paper py-16 md:py-24">
+    <MotionSection id="kasus-mobile" className="bg-paper py-16 md:py-24">
       <div className="container-page">
-        <div className="mx-auto max-w-3xl text-center" data-reveal>
+        <div className="mx-auto max-w-3xl text-center" data-gsap-reveal>
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">
             Alur Utama Employee &amp; HR
           </p>
@@ -25,7 +26,7 @@ export function MobileCases() {
             return (
               <article
                 key={item.number}
-                data-reveal
+                data-gsap-reveal
                 className="grid items-center gap-10 lg:grid-cols-12"
               >
                 <div
@@ -82,7 +83,8 @@ export function MobileCases() {
                   }
                 >
                   <div
-                    className="anim-float w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[260px]"
+                    data-float
+                    className="w-[225px] overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-ink p-1 shadow-[0_28px_60px_-24px_rgba(17,17,20,0.45)] sm:w-[260px]"
                     style={{ animationDuration: '4.9s', animationDelay: item.delay }}
                   >
                     <img
@@ -98,6 +100,6 @@ export function MobileCases() {
           })}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

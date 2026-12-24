@@ -1,10 +1,11 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { ArrowRight, FileSearch, Smartphone, Users } from 'lucide-react'
 
 export function ProductsOverview() {
   return (
-    <section id="tiga-produk" className="border-t border-line/70 bg-paper py-16 md:py-20">
+    <MotionSection id="tiga-produk" className="border-t border-line/70 bg-paper py-16 md:py-20">
       <div className="container-page">
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
+        <div className="mx-auto max-w-2xl text-center" data-gsap-reveal>
           <p className="eyebrow">Ekosistem SigiHR</p>
           <h2 className="t-head mt-2 text-ink">3 produk saling terhubung</h2>
           <p className="t-body mt-3 text-ink-soft">
@@ -12,7 +13,7 @@ export function ProductsOverview() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3" data-reveal>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3" data-gsap-reveal>
           <a
             href="#sigi-ats"
             className="group flex flex-col rounded-3xl border border-line bg-tint-sky p-7 transition hover:border-brand/50"
@@ -70,6 +71,6 @@ export function ProductsOverview() {
           </a>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

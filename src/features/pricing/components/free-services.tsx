@@ -1,9 +1,10 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { FREE_INCLUDED_SERVICES } from '@/features/pricing/content/pricing'
 
 export function FreeServices() {
   return (
-    <section className="bg-tint-cyan/60 py-16 md:py-20">
-      <div className="container-page" data-reveal>
+    <MotionSection className="bg-tint-cyan/60 py-16 md:py-20">
+      <div className="container-page" data-gsap-reveal>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-ok">
             Termasuk di Semua Paket
@@ -32,6 +33,6 @@ export function FreeServices() {
           })}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

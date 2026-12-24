@@ -1,7 +1,7 @@
 {
   "name": "sigi-landing-page",
   "version": "1.0.0",
-  "description": "Landing page standalone SigiHR \u2014 AI Resume Screening, Background Check UU PDP, Core HRIS, dan Aplikasi Mobile.",
+  "description": "Landing page standalone SigiHR — AI Resume Screening, Background Check UU PDP, Core HRIS, dan Aplikasi Mobile.",
   "private": true,
   "scripts": {
     "build": "next build",
@@ -12,7 +12,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
     "lucide-react": "0.563.0",
     "next": "16.4.6",
     "react": "19.2.6",

@@ -1,9 +1,10 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { MARKET_STATS } from '@/features/site/content/content'
 
 export function MarketProblems() {
   return (
-    <section className="bg-paper py-14 md:py-16">
-      <div className="container-page" data-reveal>
+    <MotionSection className="bg-paper py-14 md:py-16">
+      <div className="container-page" data-gsap-reveal>
         <div className="max-w-2xl">
           <p className="eyebrow">Validasi Pasar</p>
           <h2 className="t-head mt-2 text-ink">
@@ -26,6 +27,6 @@ export function MarketProblems() {
           ))}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

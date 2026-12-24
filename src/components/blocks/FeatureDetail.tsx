@@ -1,3 +1,4 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { CheckCircle2 } from 'lucide-react'
 
 import { DetailHero, Faqs, Pains, ProductCta } from '@/features/site/components/detail-sections'
@@ -31,8 +32,8 @@ export function FeatureDetail({ feature }: { feature: Feature }) {
       />
       <Pains items={feature.pains} />
 
-      <section className="py-14 md:py-20">
-        <div className="container-page" data-reveal>
+      <MotionSection className="py-14 md:py-20">
+        <div className="container-page" data-gsap-reveal>
           <p className="eyebrow">Solusinya</p>
           <h2 className="t-head mt-2 text-ink">{feature.name} menjawabnya</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -67,7 +68,7 @@ export function FeatureDetail({ feature }: { feature: Feature }) {
             </div>
           ))}
         </div>
-      </section>
+      </MotionSection>
 
       <Faqs items={feature.faqs} />
       <ProductCta product={feature.product} />
