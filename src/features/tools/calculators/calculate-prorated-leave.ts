@@ -20,7 +20,14 @@ export const proratedLeaveCalculator: CalculatorDefinition = {
       step: 1,
       defaultValue: String(DEFAULT_ANNUAL_QUOTA),
     },
-    { name: 'months', label: 'Masa kerja di tahun ini (bulan)', kind: FIELD_KIND.NUMBER, min: 0, max: 12, step: 1 },
+    {
+      name: 'months',
+      label: 'Masa kerja di tahun ini (bulan)',
+      kind: FIELD_KIND.NUMBER,
+      min: 0,
+      max: 12,
+      step: 1,
+    },
     {
       name: 'taken',
       label: 'Cuti yang sudah diambil (hari)',
@@ -38,7 +45,11 @@ export const proratedLeaveCalculator: CalculatorDefinition = {
 
     return {
       rows: [
-        { label: 'Hak cuti proporsional', value: `${formatDecimal(entitlement)} hari`, isPrimary: true },
+        {
+          label: 'Hak cuti proporsional',
+          value: `${formatDecimal(entitlement)} hari`,
+          isPrimary: true,
+        },
         { label: 'Sisa cuti', value: `${formatDecimal(Math.max(0, remaining))} hari` },
       ],
       note: remaining < 0 ? 'Cuti yang diambil melebihi hak proporsional.' : undefined,

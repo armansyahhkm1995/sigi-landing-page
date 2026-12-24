@@ -38,7 +38,11 @@ export const CalculatorFieldInput: React.FC<CalculatorFieldInputProps> = ({
 
       if (options.length <= MAX_SEGMENTED_OPTIONS) {
         return (
-          <div role="radiogroup" aria-labelledby={`${inputId}-label`} className="mt-1.5 grid gap-2 sm:grid-cols-2">
+          <div
+            role="radiogroup"
+            aria-labelledby={`${inputId}-label`}
+            className="mt-1.5 grid gap-2 sm:grid-cols-2"
+          >
             {options.map((option) => {
               const isSelected = option.value === value
               return (
@@ -118,7 +122,11 @@ export const CalculatorFieldInput: React.FC<CalculatorFieldInputProps> = ({
       </span>
       {control}
       {error ? (
-        <p id={`${inputId}-error`} role="alert" className="mt-1.5 text-xs font-semibold text-accent-orange">
+        <p
+          id={`${inputId}-error`}
+          role="alert"
+          className="mt-1.5 text-xs font-semibold text-accent-orange"
+        >
           {error}
         </p>
       ) : (

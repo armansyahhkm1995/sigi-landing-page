@@ -49,7 +49,14 @@ export const severanceCalculator: CalculatorDefinition = {
       hint: 'Upah pokok ditambah tunjangan tetap.',
       min: 1,
     },
-    { name: 'years', label: 'Masa kerja (tahun)', kind: FIELD_KIND.NUMBER, min: 0, max: 60, step: 1 },
+    {
+      name: 'years',
+      label: 'Masa kerja (tahun)',
+      kind: FIELD_KIND.NUMBER,
+      min: 0,
+      max: 60,
+      step: 1,
+    },
     {
       name: 'multiplier',
       label: 'Pengali uang pesangon',
@@ -83,9 +90,19 @@ export const severanceCalculator: CalculatorDefinition = {
 
     return {
       rows: [
-        { label: 'Total perkiraan', value: formatRupiah(severance + serviceAward + otherRights), isPrimary: true },
-        { label: 'Uang pesangon', value: `${formatRupiah(severance)} (${formatDecimal(findMonths(SEVERANCE_BANDS, years))} bulan × ${formatDecimal(multiplier)})` },
-        { label: 'Uang penghargaan masa kerja', value: `${formatRupiah(serviceAward)} (${formatDecimal(findMonths(SERVICE_AWARD_BANDS, years))} bulan)` },
+        {
+          label: 'Total perkiraan',
+          value: formatRupiah(severance + serviceAward + otherRights),
+          isPrimary: true,
+        },
+        {
+          label: 'Uang pesangon',
+          value: `${formatRupiah(severance)} (${formatDecimal(findMonths(SEVERANCE_BANDS, years))} bulan × ${formatDecimal(multiplier)})`,
+        },
+        {
+          label: 'Uang penghargaan masa kerja',
+          value: `${formatRupiah(serviceAward)} (${formatDecimal(findMonths(SERVICE_AWARD_BANDS, years))} bulan)`,
+        },
         { label: 'Uang penggantian hak', value: formatRupiah(otherRights) },
       ],
       note: 'Ini perkiraan untuk membantu perencanaan. Komponen dan pengali pada kasus nyata bergantung pada alasan PHK dan perjanjian kerja.',

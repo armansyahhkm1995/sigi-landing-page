@@ -18,7 +18,14 @@ export const pkwtCompensationCalculator: CalculatorDefinition = {
       hint: 'Upah pokok ditambah tunjangan tetap.',
       min: 1,
     },
-    { name: 'months', label: 'Masa kerja kontrak (bulan)', kind: FIELD_KIND.NUMBER, min: 0, max: 600, step: 1 },
+    {
+      name: 'months',
+      label: 'Masa kerja kontrak (bulan)',
+      kind: FIELD_KIND.NUMBER,
+      min: 0,
+      max: 600,
+      step: 1,
+    },
   ],
   calculate: (values) => {
     const months = toNumber(values.months)
@@ -32,7 +39,11 @@ export const pkwtCompensationCalculator: CalculatorDefinition = {
 
     return {
       rows: [
-        { label: 'Uang kompensasi', value: formatRupiah((months / MONTHS_PER_YEAR) * toNumber(values.salary)), isPrimary: true },
+        {
+          label: 'Uang kompensasi',
+          value: formatRupiah((months / MONTHS_PER_YEAR) * toNumber(values.salary)),
+          isPrimary: true,
+        },
         { label: 'Cara hitung', value: `${formatDecimal(months)}/12 × 1 bulan upah` },
       ],
     }

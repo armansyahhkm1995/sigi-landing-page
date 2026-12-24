@@ -1,0 +1,2169 @@
+[
+  {
+    "id": 1,
+    "slug": "absensi-online",
+    "name": "Absensi Online",
+    "product": "mobile",
+    "category": "attendance",
+    "availability": "available",
+    "shortDescription": "Absen dengan verifikasi wajah dan lokasi kerja",
+    "heroTitle": "Absensi online yang tidak bisa dititipkan",
+    "heroDescription": "Karyawan absen dari HP dengan verifikasi wajah dan area kerja. Jam tepercaya, tetap jalan tanpa sinyal, dan semua terekam rapi untuk HR.",
+    "pains": [
+      {
+        "title": "Titip absen",
+        "description": "Kehadiran bisa dicatatkan orang lain."
+      },
+      {
+        "title": "Lokasi tidak jelas",
+        "description": "Sulit memastikan absen dilakukan di tempat kerja."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Anti titip absen",
+        "description": "Wajah diverifikasi, jadi absen hanya sah oleh orangnya sendiri."
+      },
+      {
+        "title": "Sesuai lokasi kerja",
+        "description": "Absen hanya diterima dari area kerja yang ditentukan perusahaan."
+      },
+      {
+        "title": "Tahan sinyal buruk",
+        "description": "Absen tersimpan di HP dan terkirim otomatis saat tersambung."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Verifikasi wajah dan lokasi dalam satu ketukan",
+        "description": "Tidak perlu mesin absen atau kartu. Karyawan cukup membuka aplikasi, wajah dipindai, lokasi dicek, absen tercatat.",
+        "points": [
+          {
+            "text": "Verifikasi wajah saat absen masuk dan pulang"
+          },
+          {
+            "text": "Validasi area kerja (geofence)"
+          },
+          {
+            "text": "Jam yang tidak bisa dimanipulasi dari pengaturan HP"
+          }
+        ]
+      },
+      {
+        "title": "Tetap bisa absen saat sinyal hilang",
+        "description": "Tim lapangan sering bekerja di tempat dengan sinyal lemah. Absen disimpan aman di HP lalu dikirim begitu perangkat tersambung.",
+        "points": [
+          {
+            "text": "Antrean absen offline otomatis"
+          },
+          {
+            "text": "Waktu absen tetap sesuai saat kejadian"
+          },
+          {
+            "text": "Status terkirim terlihat jelas"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah karyawan bisa absen tanpa internet?",
+        "answer": "Bisa. Absen disimpan di HP dan dikirim otomatis begitu perangkat tersambung lagi, dengan waktu yang tetap sesuai saat absen dilakukan."
+      },
+      {
+        "question": "Bagaimana jika wajah tidak terbaca?",
+        "answer": "Karyawan bisa mencoba ulang, dan jika tetap gagal dapat mengajukan koreksi absen yang disetujui atasan."
+      },
+      {
+        "question": "Apakah lokasi karyawan dilacak terus-menerus?",
+        "answer": "Tidak. Lokasi hanya dicek pada saat absen untuk memastikan karyawan berada di area kerja."
+      }
+    ],
+    "mock": {
+      "title": "Riwayat absensi",
+      "screen": {
+        "url": "/screenshots/fitur/absensi-online.webp",
+        "alt": "Layar aplikasi Sigi: face-recognition",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 2,
+    "slug": "koreksi-absensi",
+    "name": "Koreksi Absensi",
+    "product": "mobile",
+    "category": "attendance",
+    "availability": "available",
+    "shortDescription": "Ajukan perbaikan absen yang terlewat atau keliru",
+    "heroTitle": "Lupa absen? Koreksi tanpa drama",
+    "heroDescription": "Karyawan mengajukan koreksi absen dengan alasan dan bukti, atasan menyetujui dari HP, dan catatan kehadiran ikut diperbarui.",
+    "pains": [
+      {
+        "title": "Lupa absen",
+        "description": "Koreksi lewat chat mudah terlewat."
+      },
+      {
+        "title": "Tanpa jejak",
+        "description": "Tidak jelas siapa mengubah jam dan alasannya."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Ada jejak yang jelas",
+        "description": "Setiap koreksi tercatat lengkap dengan alasan dan siapa yang menyetujui."
+      },
+      {
+        "title": "Cepat diproses",
+        "description": "Atasan menyetujui dari HP tanpa menunggu rekap akhir bulan."
+      },
+      {
+        "title": "Data kehadiran tetap rapi",
+        "description": "Setelah disetujui, riwayat dan rekap ikut diperbarui."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dari pengajuan sampai riwayat, semua terlihat",
+        "description": "Karyawan melihat status koreksinya, atasan melihat antrean persetujuan, HR melihat jejaknya.",
+        "points": [
+          {
+            "text": "Pengajuan koreksi dengan alasan"
+          },
+          {
+            "text": "Status menunggu, disetujui, atau ditolak"
+          },
+          {
+            "text": "Riwayat koreksi per karyawan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Siapa yang menyetujui koreksi absen?",
+        "answer": "Atasan langsung karyawan sesuai alur approval yang ditetapkan perusahaan."
+      },
+      {
+        "question": "Apakah koreksi bisa diajukan untuk tanggal lampau?",
+        "answer": "Bisa, sesuai kebijakan perusahaan mengenai batas waktu pengajuan."
+      }
+    ],
+    "mock": {
+      "title": "Pengajuan koreksi",
+      "screen": {
+        "url": "/screenshots/fitur/koreksi-absensi.webp",
+        "alt": "Layar aplikasi Sigi: correction-history",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 3,
+    "slug": "cuti-online",
+    "name": "Cuti Online",
+    "product": "mobile",
+    "category": "requests",
+    "availability": "available",
+    "shortDescription": "Ajukan cuti dan pantau sisa kuota dari HP",
+    "heroTitle": "Pengajuan cuti selesai dalam hitungan menit",
+    "heroDescription": "Pilih jenis cuti, lihat saldo, dan tentukan tanggal langsung dari kalender. Saldo setelah pengajuan langsung terlihat.",
+    "pains": [
+      {
+        "title": "Formulir kertas",
+        "description": "Pengajuan menunggu tanda tangan."
+      },
+      {
+        "title": "Sisa cuti tidak jelas",
+        "description": "Karyawan harus bertanya ke HR."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Sisa kuota selalu jelas",
+        "description": "Karyawan tahu berapa hari cuti tersisa sebelum mengajukan."
+      },
+      {
+        "title": "Persetujuan cepat",
+        "description": "Atasan menerima pengajuan dan menyetujuinya langsung dari HP."
+      },
+      {
+        "title": "Tanpa rekap manual",
+        "description": "Cuti yang disetujui otomatis tercatat di data karyawan."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Ajukan cuti dari kalender",
+        "description": "Karyawan memilih jenis cuti dan rentang tanggal, lalu mengirim ke atasan.",
+        "points": [
+          {
+            "text": "Cuti tahunan, sakit, melahirkan, dan khusus"
+          },
+          {
+            "text": "Saldo dan sisa setelah pengajuan langsung tampil"
+          },
+          {
+            "text": "Pilih tanggal mulai dan selesai di kalender"
+          },
+          {
+            "text": "Durasi terhitung otomatis"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah ada berbagai jenis cuti?",
+        "answer": "Ya. Jenis cuti mengikuti kebijakan perusahaan, lengkap dengan sisa kuota masing-masing."
+      },
+      {
+        "question": "Bagaimana karyawan tahu pengajuannya disetujui?",
+        "answer": "Statusnya langsung berubah di aplikasi begitu atasan memutuskan."
+      },
+      {
+        "question": "Apakah cuti memengaruhi absensi dan gaji?",
+        "answer": "Cuti yang disetujui tercatat sebagai kehadiran yang sah sehingga rekap tidak perlu dikoreksi manual."
+      }
+    ],
+    "mock": {
+      "title": "Pengajuan cuti",
+      "screen": {
+        "url": "/screenshots/fitur/cuti-online.webp",
+        "alt": "Layar aplikasi Sigi: leave",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 4,
+    "slug": "lembur-online",
+    "name": "Lembur Online",
+    "product": "mobile",
+    "category": "requests",
+    "availability": "available",
+    "shortDescription": "Ajukan dan setujui lembur tanpa formulir kertas",
+    "heroTitle": "Lembur tercatat rapi, disetujui tanpa ribet",
+    "heroDescription": "Ajukan lembur dengan tanggal dan jam yang jelas. Aplikasi mengenali jenis hari (hari kerja atau libur) dan membatasi lembur sesuai aturan perusahaan.",
+    "pains": [
+      {
+        "title": "Lembur lisan",
+        "description": "Perintah lembur sulit dibuktikan saat rekap."
+      },
+      {
+        "title": "Biaya membengkak",
+        "description": "Jam lembur baru diketahui di akhir bulan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Tidak ada lembur yang terlewat",
+        "description": "Setiap lembur punya pengajuan dan jejak persetujuan."
+      },
+      {
+        "title": "Transparan untuk karyawan",
+        "description": "Karyawan melihat jam lembur yang disetujui dan statusnya."
+      },
+      {
+        "title": "Siap untuk payroll",
+        "description": "Data lembur yang disetujui langsung bisa dipakai menghitung upah."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Pengajuan lembur yang tertata",
+        "description": "Karyawan memilih tanggal dan jam, sisanya dihitung dan diarahkan ke persetujuan.",
+        "points": [
+          {
+            "text": "Pilih tanggal dari kalender"
+          },
+          {
+            "text": "Jenis hari terdeteksi otomatis"
+          },
+          {
+            "text": "Hari kerja: mulai setelah jam pulang, maksimal 4 jam"
+          },
+          {
+            "text": "Durasi terhitung dari jam mulai dan selesai"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah lembur harus disetujui dulu?",
+        "answer": "Alur persetujuan mengikuti kebijakan perusahaan. Pengajuan dan jejak persetujuannya selalu tercatat."
+      },
+      {
+        "question": "Apakah ada kalkulator upah lembur?",
+        "answer": "Ada. Coba kalkulator upah lembur gratis di halaman Tools untuk memperkirakan hitungannya."
+      }
+    ],
+    "mock": {
+      "title": "Pengajuan lembur",
+      "screen": {
+        "url": "/screenshots/fitur/lembur-online.webp",
+        "alt": "Layar aplikasi Sigi: overtime",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 5,
+    "slug": "dinas-luar-dan-wfh",
+    "name": "Dinas Luar & WFH",
+    "product": "mobile",
+    "category": "requests",
+    "availability": "available",
+    "shortDescription": "Kelola perjalanan dinas dan kerja dari rumah",
+    "heroTitle": "Dinas luar dan WFH tetap terpantau",
+    "heroDescription": "Ajukan dinas luar dengan pilihan transportasi, rincian biaya beserta bukti, dan uang saku harian. Ajukan WFH untuk satu hari atau berulang di hari tertentu.",
+    "pains": [
+      {
+        "title": "Dianggap mangkir",
+        "description": "Kerja di luar kantor tidak tercatat."
+      },
+      {
+        "title": "Izin tercecer",
+        "description": "Persetujuan hanya ada di percakapan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Fleksibel namun terkendali",
+        "description": "Kerja di luar kantor tetap lewat persetujuan dan tercatat."
+      },
+      {
+        "title": "Jejak yang jelas",
+        "description": "Tanggal, tujuan, dan penyetuju tersimpan untuk setiap pengajuan."
+      },
+      {
+        "title": "Cocok untuk tim lapangan",
+        "description": "Dirancang untuk karyawan yang sering bekerja di luar kantor."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dinas luar lengkap dengan biaya",
+        "description": "Karyawan memilih transportasi, mengisi tujuan, dan menambahkan biaya perjalanan dengan bukti.",
+        "points": [
+          {
+            "text": "Pilihan pesawat, kereta, mobil perusahaan, atau lainnya"
+          },
+          {
+            "text": "Rincian biaya dengan unggahan bukti (nota, tiket, invoice)"
+          },
+          {
+            "text": "Uang saku harian terhitung otomatis dari jumlah hari"
+          },
+          {
+            "text": "Alur persetujuan tampil jelas di formulir"
+          }
+        ]
+      },
+      {
+        "title": "WFH satu hari atau berulang",
+        "description": "Kosongkan hari untuk WFH di setiap tanggal terpilih, atau pilih hari tertentu untuk WFH mingguan.",
+        "points": [
+          {
+            "text": "Pilih rentang tanggal di kalender"
+          },
+          {
+            "text": "Ulangi di hari tertentu (opsional)"
+          },
+          {
+            "text": "Alasan tercatat untuk atasan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah WFH dan dinas luar diperlakukan berbeda?",
+        "answer": "Keduanya punya jenis pengajuan sendiri sehingga laporan HR tetap jelas."
+      },
+      {
+        "question": "Apakah biaya dinas bisa diklaim di aplikasi?",
+        "answer": "Klaim biaya (reimbursement) masih dalam rencana."
+      }
+    ],
+    "mock": {
+      "title": "Pengajuan dinas",
+      "screen": {
+        "url": "/screenshots/fitur/dinas-luar-dan-wfh.webp",
+        "alt": "Layar aplikasi Sigi: trip",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 6,
+    "slug": "approval-berjenjang",
+    "name": "Approval Berjenjang",
+    "product": "mobile",
+    "category": "requests",
+    "availability": "available",
+    "shortDescription": "Atasan dan HR menyetujui langsung dari HP",
+    "heroTitle": "Approval dalam satu ketukan",
+    "heroDescription": "Cuti, lembur, dinas luar, WFH, koreksi absen, sampai dokumen. Semua antrean persetujuan ada di satu tempat, di HP atasan.",
+    "pains": [
+      {
+        "title": "Menunggu atasan",
+        "description": "Pengajuan berhenti karena atasan tidak di meja."
+      },
+      {
+        "title": "Alur tidak jelas",
+        "description": "Karyawan tidak tahu siapa yang belum menyetujui."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Satu antrean untuk semua",
+        "description": "Atasan tidak perlu membuka banyak formulir dan chat."
+      },
+      {
+        "title": "Tidak ada yang tercecer",
+        "description": "Setiap pengajuan punya status dan jejak keputusan."
+      },
+      {
+        "title": "Karyawan tidak menebak-nebak",
+        "description": "Status berubah di aplikasi begitu keputusan diambil."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Antrean persetujuan yang rapi",
+        "description": "Atasan melihat siapa mengajukan apa, lalu menyetujui atau menolak dengan catatan.",
+        "points": [
+          {
+            "text": "Daftar pengajuan menunggu"
+          },
+          {
+            "text": "Setuju atau tolak dengan catatan"
+          },
+          {
+            "text": "Berlaku untuk cuti, lembur, dinas, WFH, koreksi, dan dokumen"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Siapa saja yang bisa menyetujui?",
+        "answer": "Atasan dan HR sesuai peran. Menu approval hanya muncul untuk peran yang berwenang."
+      },
+      {
+        "question": "Apa saja yang bisa disetujui?",
+        "answer": "Cuti, lembur, dinas luar, WFH, koreksi absen, dokumen, dan perubahan profil."
+      }
+    ],
+    "mock": {
+      "title": "Approval",
+      "screen": {
+        "url": "/screenshots/fitur/approval-berjenjang.webp",
+        "alt": "Layar aplikasi Sigi: approvals",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 7,
+    "slug": "slip-gaji-online",
+    "name": "Slip Gaji Online",
+    "product": "mobile",
+    "category": "payroll",
+    "availability": "available",
+    "shortDescription": "Slip gaji digital yang bisa dibuka kapan saja",
+    "heroTitle": "Slip gaji digital, aman dan paperless",
+    "heroDescription": "Karyawan membuka rincian gaji, tunjangan, dan potongan sendiri dari HP. HR tidak perlu lagi mencetak dan membagikan slip.",
+    "pains": [
+      {
+        "title": "Slip dibagikan manual",
+        "description": "HR mengirim satu per satu."
+      },
+      {
+        "title": "Rawan salah kirim",
+        "description": "Informasi gaji bisa sampai ke orang lain."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Rincian lengkap",
+        "description": "Pendapatan dan potongan terlihat jelas per periode."
+      },
+      {
+        "title": "Tersedia kapan saja",
+        "description": "Riwayat slip periode sebelumnya bisa dibuka lagi."
+      },
+      {
+        "title": "Lebih sedikit pertanyaan ke HR",
+        "description": "Karyawan mengecek sendiri tanpa menunggu."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Slip gaji di genggaman karyawan",
+        "description": "Buka slip per periode, lihat komponen pendapatan dan potongan.",
+        "points": [
+          {
+            "text": "Slip per periode"
+          },
+          {
+            "text": "Rincian pendapatan dan potongan"
+          },
+          {
+            "text": "Riwayat periode sebelumnya"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah slip gaji aman?",
+        "answer": "Slip hanya bisa dibuka oleh karyawan yang bersangkutan setelah masuk, dan aplikasi dapat dikunci dengan biometrik."
+      },
+      {
+        "question": "Apakah periode lama masih bisa dibuka?",
+        "answer": "Ya, riwayat periode sebelumnya tetap tersedia."
+      }
+    ],
+    "mock": {
+      "title": "Slip gaji",
+      "screen": {
+        "url": "/screenshots/fitur/slip-gaji-online.webp",
+        "alt": "Layar aplikasi Sigi: payslip",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 8,
+    "slug": "ringkasan-pajak-bpjs",
+    "name": "Ringkasan Pajak & BPJS",
+    "product": "mobile",
+    "category": "payroll",
+    "availability": "available",
+    "shortDescription": "Pahami potongan PPh 21 dan BPJS di slip gaji",
+    "heroTitle": "Potongan pajak dan BPJS yang mudah dipahami",
+    "heroDescription": "Selain rincian gaji, karyawan melihat ringkasan PPh 21 dan BPJS agar potongan di slip tidak lagi membingungkan.",
+    "pains": [
+      {
+        "title": "Potongan membingungkan",
+        "description": "Karyawan tidak paham asal angka potongan."
+      },
+      {
+        "title": "Pertanyaan berulang",
+        "description": "HR menjawab hal yang sama tiap gajian."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Potongan jadi transparan",
+        "description": "Karyawan tahu dari mana potongan berasal."
+      },
+      {
+        "title": "Mengurangi pertanyaan berulang",
+        "description": "Jawaban ada di aplikasi, bukan di antrean HR."
+      },
+      {
+        "title": "Berdampingan dengan slip",
+        "description": "Ringkasan tampil bersama slip gaji per periode."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Ringkasan yang ramah karyawan",
+        "description": "Angka pajak dan BPJS dirangkum dengan bahasa sederhana.",
+        "points": [
+          {
+            "text": "Ringkasan PPh 21"
+          },
+          {
+            "text": "Ringkasan BPJS"
+          },
+          {
+            "text": "Terhubung dengan slip gaji"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah aplikasi menghitung pajak untuk saya?",
+        "answer": "Aplikasi menampilkan ringkasan potongan dari payroll perusahaan. Untuk perkiraan sendiri, coba kalkulator di halaman Tools."
+      }
+    ],
+    "mock": {
+      "title": "Ringkasan potongan",
+      "screen": {
+        "url": "/screenshots/fitur/ringkasan-pajak-bpjs.webp",
+        "alt": "Layar aplikasi Sigi: tax-bpjs",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 9,
+    "slug": "dokumen-digital",
+    "name": "Dokumen Digital",
+    "product": "mobile",
+    "category": "documents",
+    "availability": "available",
+    "shortDescription": "Simpan dokumen karyawan dengan verifikasi HR",
+    "heroTitle": "Dokumen karyawan rapi dan terverifikasi",
+    "heroDescription": "Karyawan mengunggah dokumennya dari HP, HR memverifikasi, dan semuanya tersimpan di satu tempat.",
+    "pains": [
+      {
+        "title": "Berkas tercecer",
+        "description": "Dokumen ada di email, chat, dan lemari."
+      },
+      {
+        "title": "Lupa masa berlaku",
+        "description": "Dokumen kedaluwarsa baru ketahuan belakangan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Tidak ada berkas hilang",
+        "description": "Dokumen tersimpan digital dan mudah dicari."
+      },
+      {
+        "title": "Ada verifikasi HR",
+        "description": "Setiap dokumen punya status verifikasi yang jelas."
+      },
+      {
+        "title": "Karyawan ikut terlibat",
+        "description": "Karyawan melengkapi datanya sendiri dari HP."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Unggah, verifikasi, simpan",
+        "description": "Alur sederhana dari karyawan ke HR tanpa fotokopi dan map berkas.",
+        "points": [
+          {
+            "text": "Unggah dokumen dari HP"
+          },
+          {
+            "text": "Verifikasi oleh HR"
+          },
+          {
+            "text": "Status terlihat oleh karyawan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Siapa yang bisa melihat dokumen saya?",
+        "answer": "Karyawan yang bersangkutan dan HR yang berwenang."
+      },
+      {
+        "question": "Apakah perubahan profil juga perlu persetujuan?",
+        "answer": "Ya, perubahan profil melewati approval agar data tetap valid."
+      }
+    ],
+    "mock": {
+      "title": "Dokumen saya",
+      "screen": {
+        "url": "/screenshots/fitur/dokumen-digital.webp",
+        "alt": "Layar aplikasi Sigi: profile",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 10,
+    "slug": "pengumuman-perusahaan",
+    "name": "Pengumuman Perusahaan",
+    "product": "mobile",
+    "category": "documents",
+    "availability": "available",
+    "shortDescription": "Sampaikan kabar penting ke seluruh karyawan",
+    "heroTitle": "Kabar perusahaan sampai ke semua orang",
+    "heroDescription": "Kirim pengumuman ke seluruh karyawan lewat aplikasi, tanpa mengandalkan grup chat yang mudah tenggelam.",
+    "pains": [
+      {
+        "title": "Kabar tidak sampai",
+        "description": "Pesan tenggelam di grup chat."
+      },
+      {
+        "title": "Versi berbeda",
+        "description": "Informasi berubah saat diteruskan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Satu saluran resmi",
+        "description": "Pengumuman penting tidak tercecer di banyak grup."
+      },
+      {
+        "title": "Mudah ditemukan",
+        "description": "Karyawan bisa membuka kembali pengumuman sebelumnya."
+      },
+      {
+        "title": "Langsung di aplikasi kerja",
+        "description": "Dibaca di tempat yang sama dengan absen dan pengajuan."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Pengumuman yang tidak tenggelam",
+        "description": "Tulis, kirim, dan karyawan membacanya di aplikasi.",
+        "points": [
+          {
+            "text": "Pengumuman ke seluruh karyawan"
+          },
+          {
+            "text": "Riwayat pengumuman"
+          },
+          {
+            "text": "Tampil di beranda aplikasi"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Siapa yang bisa membuat pengumuman?",
+        "answer": "HR atau peran yang diberi wewenang oleh perusahaan."
+      }
+    ],
+    "mock": {
+      "title": "Pengumuman",
+      "screen": {
+        "url": "/screenshots/fitur/pengumuman-perusahaan.webp",
+        "alt": "Layar aplikasi Sigi: announcements",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 11,
+    "slug": "keamanan-akun",
+    "name": "Keamanan Akun",
+    "product": "mobile",
+    "category": "security",
+    "availability": "available",
+    "shortDescription": "Kunci biometrik, verifikasi 2 langkah, dan kelola perangkat",
+    "heroTitle": "Data karyawan aman di setiap perangkat",
+    "heroDescription": "Aplikasi bisa dikunci dengan sidik jari atau wajah, login di perangkat baru diverifikasi lewat kode OTP, dan perangkat aktif bisa dikelola dari dalam aplikasi.",
+    "pains": [
+      {
+        "title": "HP dipakai orang lain",
+        "description": "Data pribadi terbuka jika ponsel dipinjam."
+      },
+      {
+        "title": "Akses lama tertinggal",
+        "description": "Perangkat lama masih bisa masuk."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Kunci biometrik",
+        "description": "Masuk dan buka aplikasi dengan sidik jari atau wajah, dengan opsi kunci otomatis."
+      },
+      {
+        "title": "Verifikasi 2 langkah",
+        "description": "Login di perangkat baru meminta kode OTP yang dikirim ke email."
+      },
+      {
+        "title": "Kendali atas perangkat",
+        "description": "Lihat perangkat yang sedang masuk dan keluarkan yang tidak dikenal."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Akun terlindungi di tiap perangkat",
+        "description": "Pengaturan keamanan ada di satu layar dan mudah dinyalakan sendiri oleh karyawan.",
+        "points": [
+          {
+            "text": "Masuk dengan sidik jari atau wajah"
+          },
+          {
+            "text": "Kunci otomatis saat aplikasi dibuka kembali"
+          },
+          {
+            "text": "Verifikasi 2 langkah lewat kode OTP email"
+          },
+          {
+            "text": "Ganti kata sandi kapan saja"
+          },
+          {
+            "text": "Daftar perangkat aktif dan keluar dari perangkat lain"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah ada autentikasi dua langkah (2FA)?",
+        "answer": "Belum. Saat ini tersedia kunci biometrik, ganti kata sandi, dan pengelolaan sesi perangkat."
+      }
+    ],
+    "mock": {
+      "title": "Keamanan akun",
+      "screen": {
+        "url": "/screenshots/fitur/keamanan-akun.webp",
+        "alt": "Layar aplikasi Sigi: security",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 12,
+    "slug": "penilaian-kinerja",
+    "name": "Penilaian Kinerja",
+    "product": "mobile",
+    "category": "performance",
+    "availability": "partial",
+    "shortDescription": "Appraisal dan target karyawan",
+    "heroTitle": "Penilaian kinerja yang terdokumentasi",
+    "heroDescription": "Karyawan melihat skor penilaian dan progres tiap target. Atasan menilai tim dari tab Tim. Penilaian 360 derajat belum lengkap.",
+    "pains": [
+      {
+        "title": "Penilaian dari ingatan",
+        "description": "Hasil tidak punya catatan pendukung."
+      },
+      {
+        "title": "Target tidak terlihat",
+        "description": "Karyawan tidak tahu progresnya."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Target jelas",
+        "description": "Karyawan tahu apa yang diharapkan darinya."
+      },
+      {
+        "title": "Dokumentasi rapi",
+        "description": "Hasil penilaian tersimpan, bukan hanya ingatan."
+      },
+      {
+        "title": "Bertahap berkembang",
+        "description": "Fitur lanjutan ditambahkan bertahap."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Skor dan target dalam satu layar",
+        "description": "Skor tahunan dihitung otomatis dari progres target, lengkap dengan daftar KRA dan goals.",
+        "points": [
+          {
+            "text": "Skor penilaian dengan label capaian"
+          },
+          {
+            "text": "Progres tiap target dalam persen"
+          },
+          {
+            "text": "Tab Tim untuk atasan"
+          },
+          {
+            "text": "Penilai ganda (multi-rater), bertahap berkembang"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah ada penilaian 360 derajat?",
+        "answer": "Belum. Saat ini tersedia appraisal dan target. Penilaian 360 derajat dalam rencana."
+      }
+    ],
+    "mock": {
+      "title": "Kinerja",
+      "screen": {
+        "url": "/screenshots/fitur/penilaian-kinerja.webp",
+        "alt": "Layar aplikasi Sigi: appraisal",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 13,
+    "slug": "verifikasi-wajah",
+    "name": "Verifikasi Wajah",
+    "product": "mobile",
+    "category": "attendance",
+    "availability": "available",
+    "shortDescription": "Daftarkan wajah karyawan dan tinjau hasilnya oleh HR",
+    "heroTitle": "Wajah terdaftar sekali, absen aman setiap hari",
+    "heroDescription": "Karyawan mendaftarkan wajah langsung dari aplikasi. HR meninjau pendaftaran sebelum dipakai untuk absen, jadi absen hanya sah oleh orangnya sendiri.",
+    "pains": [
+      {
+        "title": "Akun dipakai bergantian",
+        "description": "Kata sandi mudah dibagikan."
+      },
+      {
+        "title": "Pendaftaran tanpa cek",
+        "description": "Wajah yang salah bisa terdaftar."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Pendaftaran dari HP",
+        "description": "Karyawan memindai wajah sendiri tanpa perlu datang ke kantor."
+      },
+      {
+        "title": "Ditinjau HR",
+        "description": "Pendaftaran wajah diperiksa HR sebelum dipakai."
+      },
+      {
+        "title": "Dipakai saat absen",
+        "description": "Wajah dicocokkan setiap absen masuk dan pulang."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Pendaftaran dan peninjauan",
+        "description": "Alurnya singkat dan terlacak, dari karyawan sampai persetujuan HR.",
+        "points": [
+          {
+            "text": "Pemindaian wajah dengan panduan di layar"
+          },
+          {
+            "text": "Antrean peninjauan untuk HR"
+          },
+          {
+            "text": "Wajah baru bisa diajukan ulang bila perlu"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah foto wajah dipakai untuk hal lain?",
+        "answer": "Wajah dipakai untuk memverifikasi absen karyawan itu sendiri."
+      },
+      {
+        "question": "Bagaimana bila wajah berubah?",
+        "answer": "Karyawan bisa mengajukan pendaftaran ulang yang ditinjau HR."
+      }
+    ],
+    "mock": {
+      "title": "Pendaftaran wajah",
+      "screen": {
+        "url": "/screenshots/fitur/verifikasi-wajah.webp",
+        "alt": "Layar aplikasi Sigi: face-register",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 14,
+    "slug": "pantau-tim",
+    "name": "Pantau Tim",
+    "product": "mobile",
+    "category": "team",
+    "availability": "available",
+    "shortDescription": "Atasan melihat kehadiran dan riwayat anggota tim",
+    "heroTitle": "Atasan tahu kondisi timnya tanpa menunggu laporan",
+    "heroDescription": "Atasan melihat kehadiran anggota tim hari ini, dikelompokkan menjadi hadir, terlambat, cuti, dan belum absen, lengkap dengan pencarian dan filter departemen.",
+    "pains": [
+      {
+        "title": "Menunggu laporan",
+        "description": "Atasan baru tahu kondisi tim di akhir hari."
+      },
+      {
+        "title": "Jadwal bentrok",
+        "description": "Cuti disetujui tanpa melihat rekan lain."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Kehadiran hari ini",
+        "description": "Lihat siapa yang sudah absen dan siapa yang belum."
+      },
+      {
+        "title": "Riwayat per orang",
+        "description": "Telusuri kehadiran anggota tim dari hari ke hari."
+      },
+      {
+        "title": "Dari HP",
+        "description": "Tidak perlu membuka laporan di komputer."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Kehadiran tim dalam satu layar",
+        "description": "Ringkasan jumlah per status tampil di atas, daftar anggota di bawahnya.",
+        "points": [
+          {
+            "text": "Hadir, terlambat, cuti, dan belum absen"
+          },
+          {
+            "text": "Cari anggota dan filter per departemen"
+          },
+          {
+            "text": "Jam masuk dan pulang tiap anggota"
+          },
+          {
+            "text": "Riwayat kehadiran per anggota"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Siapa yang bisa melihat tim?",
+        "answer": "Atasan melihat anggota timnya sesuai struktur yang diatur HR."
+      }
+    ],
+    "mock": {
+      "title": "Tim saya",
+      "screen": {
+        "url": "/screenshots/fitur/pantau-tim.webp",
+        "alt": "Layar aplikasi Sigi: employees",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 15,
+    "slug": "profil-dan-data-karyawan",
+    "name": "Profil & Data Karyawan",
+    "product": "mobile",
+    "category": "team",
+    "availability": "available",
+    "shortDescription": "Karyawan memperbarui data diri, HR meninjau perubahannya",
+    "heroTitle": "Data karyawan selalu mutakhir dan terverifikasi",
+    "heroDescription": "Karyawan melihat kelengkapan data dirinya dalam persen, mengubah foto profil, dan mengajukan perubahan data. HR meninjau sebelum perubahan berlaku.",
+    "pains": [
+      {
+        "title": "Data usang",
+        "description": "Nomor dan alamat lama masih tersimpan."
+      },
+      {
+        "title": "HR mengetik ulang",
+        "description": "Perubahan dikirim lewat pesan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Karyawan ikut menjaga data",
+        "description": "Alamat, kontak, dan foto diperbarui sendiri oleh karyawan."
+      },
+      {
+        "title": "HR tetap memegang kendali",
+        "description": "Setiap perubahan ditinjau sebelum berlaku."
+      },
+      {
+        "title": "Ada jejak perubahan",
+        "description": "Terlihat apa yang berubah dari sebelumnya."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Data lengkap, perubahan terkontrol",
+        "description": "Kelengkapan data tampil sebagai persentase, perubahan diajukan lewat tombol Ajukan Perubahan.",
+        "points": [
+          {
+            "text": "Kelengkapan data dalam persen"
+          },
+          {
+            "text": "Data pribadi, kontak, dan alamat"
+          },
+          {
+            "text": "Ganti foto profil"
+          },
+          {
+            "text": "Perubahan ditinjau HR sebelum berlaku"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah perubahan langsung berlaku?",
+        "answer": "Tidak. Perubahan berlaku setelah HR menyetujuinya."
+      }
+    ],
+    "mock": {
+      "title": "Perubahan data",
+      "screen": {
+        "url": "/screenshots/fitur/profil-dan-data-karyawan.webp",
+        "alt": "Layar aplikasi Sigi: personal-data",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 16,
+    "slug": "notifikasi",
+    "name": "Notifikasi",
+    "product": "mobile",
+    "category": "documents",
+    "availability": "partial",
+    "shortDescription": "Kabar pengajuan dan persetujuan langsung di aplikasi",
+    "heroTitle": "Tidak ada pengajuan yang terlewat",
+    "heroDescription": "Pengajuan, persetujuan, dan pengumuman muncul di kotak masuk aplikasi, lengkap dengan penanda belum dibaca. Notifikasi push bisa dinyalakan dari pengaturan.",
+    "pains": [
+      {
+        "title": "Pengajuan terlewat",
+        "description": "Tidak ada yang tahu ada permintaan menunggu."
+      },
+      {
+        "title": "Harus cek berkala",
+        "description": "Status hanya diketahui jika dibuka."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Semua di satu tempat",
+        "description": "Pengajuan, persetujuan, dan pengumuman terkumpul di aplikasi."
+      },
+      {
+        "title": "Tahu statusnya",
+        "description": "Karyawan dan atasan melihat perkembangan tanpa bertanya."
+      },
+      {
+        "title": "Push menyusul",
+        "description": "Notifikasi push ke layar kunci sedang disiapkan."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Kotak masuk dan pengumuman",
+        "description": "Dua tab dengan pencarian, supaya tidak ada kabar yang terlewat.",
+        "points": [
+          {
+            "text": "Tab Inbox dan Pengumuman"
+          },
+          {
+            "text": "Penanda belum dibaca dan tombol tandai dibaca"
+          },
+          {
+            "text": "Pencarian di dalam daftar"
+          },
+          {
+            "text": "Saklar notifikasi push di pengaturan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah ada notifikasi di layar kunci?",
+        "answer": "Belum. Saat ini notifikasi tampil di dalam aplikasi; notifikasi push sedang disiapkan."
+      }
+    ],
+    "mock": {
+      "title": "Notifikasi",
+      "screen": {
+        "url": "/screenshots/fitur/notifikasi.webp",
+        "alt": "Layar aplikasi Sigi: inbox",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 17,
+    "slug": "database-karyawan",
+    "name": "Database Karyawan",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Data karyawan terpusat dengan ID otomatis dan kolom kustom",
+    "heroTitle": "Satu sumber data karyawan yang rapi",
+    "heroDescription": "HR mengelola seluruh data karyawan di satu tempat. ID karyawan dibuat otomatis dan kolom data dapat disesuaikan dengan kebutuhan perusahaan.",
+    "pains": [
+      {
+        "title": "Banyak spreadsheet",
+        "description": "Data karyawan berbeda antar file."
+      },
+      {
+        "title": "Sulit dicari",
+        "description": "Informasi dasar butuh waktu untuk ditemukan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Terpusat",
+        "description": "Tidak ada lagi data karyawan tersebar di banyak berkas."
+      },
+      {
+        "title": "ID otomatis",
+        "description": "Nomor induk karyawan dibuat otomatis dan konsisten."
+      },
+      {
+        "title": "Kolom kustom",
+        "description": "Tambahkan data yang khas untuk perusahaanmu."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dikelola HR, dipakai semua fitur",
+        "description": "Data yang sama dipakai absensi, pengajuan, dan slip gaji.",
+        "points": [
+          {
+            "text": "Profil dan riwayat kerja karyawan"
+          },
+          {
+            "text": "Kolom data tambahan sesuai kebutuhan"
+          },
+          {
+            "text": "Dokumen karyawan terhubung"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah kolom data bisa disesuaikan?",
+        "answer": "Bisa. HR dapat menambah kolom data sesuai kebutuhan perusahaan."
+      }
+    ],
+    "mock": {
+      "title": "Data karyawan",
+      "screen": {
+        "url": "/screenshots/fitur/database-karyawan.jpg",
+        "alt": "Sigi HR: Database Karyawan",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 18,
+    "slug": "shift-dan-jadwal",
+    "name": "Shift & Jadwal Kerja",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Atur shift per lokasi dan tetapkan ke banyak karyawan sekaligus",
+    "heroTitle": "Jadwal kerja tertata, absen mengikuti shift",
+    "heroDescription": "HR menyusun shift per lokasi kerja dan menetapkannya ke banyak karyawan sekaligus. Absensi mengikuti jam dan lokasi shift yang berlaku.",
+    "pains": [
+      {
+        "title": "Jadwal di kertas",
+        "description": "Perubahan shift tidak sampai ke semua orang."
+      },
+      {
+        "title": "Rekap tidak cocok",
+        "description": "Jam kerja dibandingkan manual."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Shift per lokasi",
+        "description": "Tiap lokasi kerja punya jam dan area sendiri."
+      },
+      {
+        "title": "Penugasan massal",
+        "description": "Tetapkan shift ke banyak karyawan dalam sekali proses."
+      },
+      {
+        "title": "Terhubung ke absensi",
+        "description": "Terlambat atau tepat waktu dihitung dari shift."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dari jadwal ke absensi",
+        "description": "Satu pengaturan, dipakai di seluruh aplikasi.",
+        "points": [
+          {
+            "text": "Beberapa jenis shift"
+          },
+          {
+            "text": "Area kerja per lokasi"
+          },
+          {
+            "text": "Penugasan shift massal"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah karyawan bisa meminta ganti shift?",
+        "answer": "Belum. Permintaan ganti shift ada dalam rencana."
+      }
+    ],
+    "mock": {
+      "title": "Jadwal shift",
+      "screen": {
+        "url": "/screenshots/fitur/shift-dan-jadwal.jpg",
+        "alt": "Sigi HR: Shift & Jadwal Kerja",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 19,
+    "slug": "kebijakan-cuti-dan-hari-libur",
+    "name": "Kebijakan Cuti & Hari Libur",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Atur jenis cuti, kuota, hari libur, dan cuti bersama",
+    "heroTitle": "Aturan cuti perusahaan, berjalan otomatis",
+    "heroDescription": "HR menetapkan jenis cuti, kuota, daftar hari libur, dan cuti bersama. Sisa kuota dan hari kerja dihitung otomatis di aplikasi.",
+    "pains": [
+      {
+        "title": "Hitung manual",
+        "description": "Hak cuti dihitung per orang."
+      },
+      {
+        "title": "Aturan tidak seragam",
+        "description": "Tiap atasan punya tafsiran sendiri."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Kuota sesuai kebijakan",
+        "description": "Jenis dan jatah cuti mengikuti aturan perusahaan."
+      },
+      {
+        "title": "Hari libur tercatat",
+        "description": "Libur nasional dan cuti bersama masuk perhitungan."
+      },
+      {
+        "title": "Hitungan otomatis",
+        "description": "Tidak ada rekap manual di akhir bulan."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Aturan sekali, dipakai semua",
+        "description": "Kebijakan yang sama dipakai pengajuan cuti dan absensi.",
+        "points": [
+          {
+            "text": "Jenis cuti dan kuota"
+          },
+          {
+            "text": "Daftar hari libur dan cuti bersama"
+          },
+          {
+            "text": "Sisa cuti terlihat oleh karyawan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah cuti bersama bisa diatur?",
+        "answer": "Bisa. HR menetapkan hari libur dan cuti bersama perusahaan."
+      }
+    ],
+    "mock": {
+      "title": "Kebijakan cuti",
+      "screen": {
+        "url": "/screenshots/fitur/kebijakan-cuti-dan-hari-libur.jpg",
+        "alt": "Sigi HR: Kebijakan Cuti & Hari Libur",
+        "width": 1280,
+        "height": 740
+      }
+    }
+  },
+  {
+    "id": 20,
+    "slug": "penggajian",
+    "name": "Penggajian",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Hitung tunjangan, potongan, BPJS, dan pajak",
+    "heroTitle": "Gaji dihitung rapi, slip sampai ke karyawan",
+    "heroDescription": "HR menghitung gaji dengan tunjangan, potongan, BPJS, dan pajak. Hasilnya langsung menjadi slip gaji yang bisa dibuka karyawan dari aplikasi.",
+    "pains": [
+      {
+        "title": "Rekap akhir bulan",
+        "description": "Data hadir, lembur, dan potongan dikumpulkan manual."
+      },
+      {
+        "title": "Rawan salah",
+        "description": "Salin tempel antar file menimbulkan selisih."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Komponen lengkap",
+        "description": "Tunjangan, potongan, BPJS, dan pajak dalam satu hitungan."
+      },
+      {
+        "title": "Terhubung ke slip",
+        "description": "Hasil hitungan menjadi slip gaji digital."
+      },
+      {
+        "title": "Transparan",
+        "description": "Karyawan melihat rincian potongannya sendiri."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dari hitungan sampai slip",
+        "description": "Satu alur dari HR sampai ke HP karyawan.",
+        "points": [
+          {
+            "text": "Tunjangan dan potongan"
+          },
+          {
+            "text": "Perhitungan BPJS dan PPh 21"
+          },
+          {
+            "text": "Slip gaji digital untuk karyawan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah THR dan gaji terjadwal sudah ada?",
+        "answer": "Belum. THR dan penggajian terjadwal ada dalam rencana."
+      }
+    ],
+    "mock": {
+      "title": "Penggajian",
+      "screen": {
+        "url": "/screenshots/fitur/penggajian.jpg",
+        "alt": "Sigi HR: Penggajian",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 21,
+    "slug": "hak-akses-peran",
+    "name": "Hak Akses Berdasarkan Peran",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Akses data sesuai peran dan posisi",
+    "heroTitle": "Setiap orang hanya melihat yang perlu dilihatnya",
+    "heroDescription": "Akses ke data dan fitur diatur berdasarkan peran dan posisi. Karyawan, atasan, dan HR melihat dan melakukan hal yang sesuai tugas masing-masing.",
+    "pains": [
+      {
+        "title": "Semua bisa melihat",
+        "description": "File gaji terbuka untuk yang tidak perlu."
+      },
+      {
+        "title": "Akses tidak teratur",
+        "description": "Izin diberikan satu per satu tanpa pola."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Sesuai peran",
+        "description": "Karyawan, atasan, dan HR punya batas akses sendiri."
+      },
+      {
+        "title": "Data terlindungi",
+        "description": "Data sensitif hanya terlihat oleh yang berwenang."
+      },
+      {
+        "title": "Mudah diatur",
+        "description": "HR mengatur peran tanpa bantuan teknis."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Akses yang tepat",
+        "description": "Kendali akses mengikuti struktur perusahaan.",
+        "points": [
+          {
+            "text": "Peran karyawan, atasan, dan HR"
+          },
+          {
+            "text": "Akses tim mengikuti atasan langsung"
+          },
+          {
+            "text": "Data gaji hanya untuk yang berwenang"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah ada verifikasi dua langkah?",
+        "answer": "Belum. Autentikasi dua langkah ada dalam rencana."
+      }
+    ],
+    "mock": {
+      "title": "Peran",
+      "screen": null
+    }
+  },
+  {
+    "id": 22,
+    "slug": "tinjauan-absen",
+    "name": "Tinjauan Absen",
+    "product": "hris",
+    "category": "attendance",
+    "availability": "available",
+    "shortDescription": "HR meninjau absen yang ditandai server",
+    "heroTitle": "Absen mencurigakan tidak lolos begitu saja",
+    "heroDescription": "Absen yang ditandai server, misalnya dari luar area, lewat mode offline, atau memakai lokasi palsu, masuk ke antrean tinjauan HR untuk disetujui atau ditolak.",
+    "pains": [
+      {
+        "title": "Absen janggal lolos",
+        "description": "Tidak ada yang memeriksa catatan tidak wajar."
+      },
+      {
+        "title": "Sulit ditelusuri",
+        "description": "Alasan penandaan tidak tercatat."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Ditandai otomatis",
+        "description": "Server menandai absen dengan waktu atau lokasi yang janggal."
+      },
+      {
+        "title": "HR yang memutuskan",
+        "description": "Setiap absen yang ditandai ditinjau lalu disetujui atau ditolak."
+      },
+      {
+        "title": "Mudah disaring",
+        "description": "Filter Perlu Ditinjau, Disetujui, Ditolak, atau Semua."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Antrean tinjauan untuk HR",
+        "description": "Absen yang ditandai tidak langsung masuk hitungan kehadiran sebelum ditinjau.",
+        "points": [
+          {
+            "text": "Absen offline, di luar area, atau lokasi palsu ditandai"
+          },
+          {
+            "text": "Filter berdasarkan status tinjauan"
+          },
+          {
+            "text": "Keputusan HR tercatat"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Absen apa saja yang ditandai?",
+        "answer": "Absen yang dikirim saat offline, dari luar area kerja, atau memakai lokasi palsu."
+      },
+      {
+        "question": "Siapa yang meninjau?",
+        "answer": "HR meninjau dan memutuskan untuk menyetujui atau menolaknya."
+      }
+    ],
+    "mock": {
+      "title": "Tinjauan absen",
+      "screen": {
+        "url": "/screenshots/fitur/tinjauan-absen.webp",
+        "alt": "Layar aplikasi Sigi: checkin-review",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 23,
+    "slug": "bahasa-dan-tampilan",
+    "name": "Bahasa & Tampilan",
+    "product": "mobile",
+    "category": "team",
+    "availability": "available",
+    "shortDescription": "Bahasa Indonesia atau Inggris, plus mode gelap",
+    "heroTitle": "Aplikasi yang nyaman dipakai tiap orang",
+    "heroDescription": "Karyawan memilih bahasa Indonesia atau Inggris dan menyalakan mode gelap dari pengaturan profil.",
+    "pains": [
+      {
+        "title": "Sulit dipahami",
+        "description": "Sebagian karyawan tidak nyaman dengan satu bahasa."
+      },
+      {
+        "title": "Silau atau gelap",
+        "description": "Layar sulit dibaca di kondisi tertentu."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Dua bahasa",
+        "description": "Ganti antara Indonesia dan Inggris kapan saja."
+      },
+      {
+        "title": "Mode gelap",
+        "description": "Tampilan gelap untuk mata yang lelah."
+      },
+      {
+        "title": "Satu tempat pengaturan",
+        "description": "Semua ada di halaman Profil."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Pengaturan yang mudah dijangkau",
+        "description": "Tersedia di bagian Keamanan dan Pengaturan pada halaman Profil.",
+        "points": [
+          {
+            "text": "Pilihan bahasa ID atau EN"
+          },
+          {
+            "text": "Saklar mode gelap"
+          },
+          {
+            "text": "Saklar notifikasi push"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Bahasa apa saja yang tersedia?",
+        "answer": "Bahasa Indonesia dan Inggris."
+      }
+    ],
+    "mock": {
+      "title": "Pengaturan",
+      "screen": {
+        "url": "/screenshots/fitur/bahasa-dan-tampilan.webp",
+        "alt": "Layar aplikasi Sigi: profile",
+        "width": 560,
+        "height": 1106
+      }
+    }
+  },
+  {
+    "id": 24,
+    "slug": "pipeline-rekrutmen",
+    "name": "Pipeline Rekrutmen",
+    "product": "ats",
+    "category": "recruitment",
+    "availability": "available",
+    "shortDescription": "Lihat posisi tiap kandidat per tahap dalam satu layar",
+    "heroTitle": "Semua kandidat, satu papan tahap",
+    "heroDescription": "Pelamar baru, screening, cek latar belakang, wawancara, sampai penawaran terlihat di satu layar.",
+    "pains": [
+      {
+        "title": "Kandidat tercecer",
+        "description": "Status pelamar tersebar di email, chat, dan spreadsheet."
+      },
+      {
+        "title": "Sulit memberi kabar",
+        "description": "Atasan bertanya sampai mana prosesnya, HR harus mengumpulkan dulu."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Status jelas",
+        "description": "Jumlah kandidat tiap tahap langsung terlihat."
+      },
+      {
+        "title": "Tidak ada yang terlewat",
+        "description": "Kandidat yang menunggu tindakan mudah ditemukan."
+      },
+      {
+        "title": "Satu sumber",
+        "description": "Data lamaran dan hasil pemeriksaan tersimpan bersama."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dari pelamar baru sampai diterima",
+        "description": "Tiap kandidat bergerak dari satu tahap ke tahap berikutnya dengan catatan yang sama.",
+        "points": [
+          {
+            "text": "Tahap pelamar baru dan screening"
+          },
+          {
+            "text": "Tahap cek latar belakang dan wawancara"
+          },
+          {
+            "text": "Tahap penawaran dan diterima"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah bisa dipakai tanpa Sigi HR?",
+        "answer": "Sigi ATS bisa dipakai untuk rekrutmen tanpa mengganti sistem HR yang sudah ada. Diskusikan kebutuhanmu saat demo."
+      }
+    ],
+    "mock": {
+      "title": "Pipeline Rekrutmen",
+      "screen": {
+        "url": "/screenshots/fitur/pipeline-rekrutmen.jpg",
+        "alt": "Sigi ATS: Pipeline Rekrutmen",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 25,
+    "slug": "screening-cv",
+    "name": "Screening CV",
+    "product": "ats",
+    "category": "recruitment",
+    "availability": "available",
+    "shortDescription": "Skor CV deterministik dengan rincian per metrik",
+    "heroTitle": "Saring CV tanpa membaca satu per satu",
+    "heroDescription": "Sigi ATS menilai CV dengan aturan yang tetap dan menunjukkan rincian nilainya, sehingga HR tahu alasan sebuah skor.",
+    "pains": [
+      {
+        "title": "CV menumpuk",
+        "description": "Satu lowongan bisa dibanjiri lamaran dengan format yang beragam."
+      },
+      {
+        "title": "Penilaian tidak konsisten",
+        "description": "Dua orang bisa menilai CV yang sama dengan hasil berbeda."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Konsisten",
+        "description": "CV yang sama dinilai dengan aturan yang sama."
+      },
+      {
+        "title": "Bisa dijelaskan",
+        "description": "Nilai dirinci per metrik, bukan hanya satu angka."
+      },
+      {
+        "title": "Fokus ke yang relevan",
+        "description": "HR memulai dari kandidat dengan kecocokan tertinggi."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Skor yang bisa ditelusuri",
+        "description": "Hasil screening tersimpan bersama data lamaran. Keputusan tetap di tangan HR.",
+        "points": [
+          {
+            "text": "Penilaian per metrik"
+          },
+          {
+            "text": "Catatan bagian CV yang tidak ditemukan"
+          },
+          {
+            "text": "Hasil tersimpan per kandidat"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah sistem menolak kandidat otomatis?",
+        "answer": "Skor membantu mengurutkan. Lolos atau tidaknya kandidat diputuskan HR."
+      }
+    ],
+    "mock": {
+      "title": "Screening CV",
+      "screen": {
+        "url": "/screenshots/fitur/screening-cv.jpg",
+        "alt": "Sigi ATS: Screening CV",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 26,
+    "slug": "template-penilaian",
+    "name": "Template Penilaian",
+    "product": "ats",
+    "category": "recruitment",
+    "availability": "available",
+    "shortDescription": "Atur bobot penilaian CV sesuai posisi",
+    "heroTitle": "Tiap posisi punya kriteria sendiri",
+    "heroDescription": "Atur bobot tiap metrik lewat template, lalu pakai untuk lowongan yang sejenis.",
+    "pains": [
+      {
+        "title": "Satu ukuran untuk semua",
+        "description": "Kriteria staf gudang dan akuntan dinilai dengan cara yang sama."
+      },
+      {
+        "title": "Mengulang dari awal",
+        "description": "Kriteria disusun lagi setiap ada lowongan baru."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Sesuai posisi",
+        "description": "Bobot mengikuti hal yang penting untuk peran itu."
+      },
+      {
+        "title": "Bisa dipakai ulang",
+        "description": "Template yang sama untuk lowongan sejenis."
+      },
+      {
+        "title": "Terbuka",
+        "description": "Tim bisa melihat dasar penilaiannya."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Bobot yang kamu tentukan",
+        "description": "Template menyimpan kriteria supaya penilaian antar lowongan tetap rapi.",
+        "points": [
+          {
+            "text": "Bobot per metrik"
+          },
+          {
+            "text": "Template per jenis posisi"
+          },
+          {
+            "text": "Dipakai saat screening"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah bobot bisa diubah?",
+        "answer": "Bisa. Ubah template sesuai kebutuhan posisi sebelum screening dijalankan."
+      }
+    ],
+    "mock": {
+      "title": "Template Penilaian",
+      "screen": {
+        "url": "/screenshots/fitur/template-penilaian.jpg",
+        "alt": "Sigi ATS: Template Penilaian",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 27,
+    "slug": "background-check",
+    "name": "Background Check",
+    "product": "ats",
+    "category": "recruitment",
+    "availability": "available",
+    "shortDescription": "Cek latar belakang dari sumber publik atas persetujuan kandidat",
+    "heroTitle": "Kenali kandidat sebelum memberi penawaran",
+    "heroDescription": "Periksa profil, riwayat perkara publik, dan akun media sosial yang dinyatakan kandidat, dengan persetujuannya.",
+    "pains": [
+      {
+        "title": "Pemeriksaan manual",
+        "description": "Mencari satu per satu di banyak situs memakan waktu."
+      },
+      {
+        "title": "Temuan tidak tercatat",
+        "description": "Hasil pencarian hilang di catatan pribadi."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Berbasis persetujuan",
+        "description": "Pemeriksaan didahului persetujuan kandidat."
+      },
+      {
+        "title": "Tercatat",
+        "description": "Temuan dan tingkat risiko tersimpan bersama data lamaran."
+      },
+      {
+        "title": "Bahan keputusan",
+        "description": "HR menimbang dengan informasi yang sama untuk tiap kandidat."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Temuan yang bisa ditinjau",
+        "description": "Hasil pemeriksaan adalah bahan pertimbangan. HR tetap memverifikasi sebelum memutuskan.",
+        "points": [
+          {
+            "text": "Sumber publik"
+          },
+          {
+            "text": "Catatan temuan"
+          },
+          {
+            "text": "Tingkat risiko"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah kandidat harus setuju?",
+        "answer": "Ya. Persetujuan diminta lebih dulu, mengacu pada UU Pelindungan Data Pribadi."
+      }
+    ],
+    "mock": {
+      "title": "Background Check",
+      "screen": {
+        "url": "/screenshots/fitur/background-check.jpg",
+        "alt": "Sigi ATS: Background Check",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 28,
+    "slug": "persetujuan-kandidat",
+    "name": "Persetujuan Kandidat",
+    "product": "ats",
+    "category": "recruitment",
+    "availability": "available",
+    "shortDescription": "Teks persetujuan dwibahasa dengan nomor versi",
+    "heroTitle": "Persetujuan data yang bisa ditunjukkan",
+    "heroDescription": "Teks persetujuan pemeriksaan latar belakang tersedia dalam dua bahasa, merujuk UU PDP, dan diberi nomor versi.",
+    "pains": [
+      {
+        "title": "Persetujuan lisan",
+        "description": "Sulit dibuktikan kalau dipertanyakan."
+      },
+      {
+        "title": "Teks berubah-ubah",
+        "description": "Tidak jelas kandidat menyetujui kalimat yang mana."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Tercatat",
+        "description": "Persetujuan menjadi bagian dari data pemeriksaan."
+      },
+      {
+        "title": "Berversi",
+        "description": "Jelas teks mana yang berlaku."
+      },
+      {
+        "title": "Dua bahasa",
+        "description": "Kandidat membaca dalam bahasa yang dipahami."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Persetujuan sebelum pemeriksaan",
+        "description": "Perusahaan tetap bertanggung jawab memastikan teksnya sesuai kebijakan dan nasihat hukumnya.",
+        "points": [
+          {
+            "text": "Bahasa Indonesia dan Inggris"
+          },
+          {
+            "text": "Rujukan UU PDP"
+          },
+          {
+            "text": "Nomor versi"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah teksnya bisa disesuaikan?",
+        "answer": "Teks diatur di pengaturan pemeriksaan latar belakang."
+      }
+    ],
+    "mock": {
+      "title": "Persetujuan Kandidat",
+      "screen": null
+    }
+  },
+  {
+    "id": 29,
+    "slug": "klaim-dan-kasbon",
+    "name": "Klaim dan Kasbon",
+    "product": "hris",
+    "category": "requests",
+    "availability": "available",
+    "shortDescription": "Reimbursement dan uang muka karyawan dalam satu alur",
+    "heroTitle": "Klaim dan kasbon tidak lagi lewat chat",
+    "heroDescription": "Pengajuan penggantian biaya dan uang muka karyawan tercatat, ditinjau, dan bisa ditelusuri.",
+    "pains": [
+      {
+        "title": "Bukti tercecer",
+        "description": "Struk dikirim lewat chat dan hilang saat rekap."
+      },
+      {
+        "title": "Status tidak jelas",
+        "description": "Karyawan terus bertanya apakah klaimnya sudah diproses."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Tercatat",
+        "description": "Tiap pengajuan punya nominal, keterangan, dan status."
+      },
+      {
+        "title": "Ditinjau",
+        "description": "Persetujuan lewat alur yang sama."
+      },
+      {
+        "title": "Mudah direkap",
+        "description": "Data siap dilihat bagian keuangan."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Dari pengajuan sampai disetujui",
+        "description": "Klaim biaya dan uang muka karyawan dikelola di Sigi HR.",
+        "points": [
+          {
+            "text": "Pengajuan klaim biaya"
+          },
+          {
+            "text": "Pengajuan uang muka karyawan"
+          },
+          {
+            "text": "Status persetujuan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah pembayarannya otomatis?",
+        "answer": "Belum dijanjikan otomatis. Pembayaran mengikuti proses keuangan perusahaanmu."
+      }
+    ],
+    "mock": {
+      "title": "Klaim dan Kasbon",
+      "screen": {
+        "url": "/screenshots/fitur/klaim-dan-kasbon.jpg",
+        "alt": "Sigi HR: Klaim dan Kasbon",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 30,
+    "slug": "onboarding-karyawan",
+    "name": "Onboarding Karyawan",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "available",
+    "shortDescription": "Daftar tugas karyawan baru yang bisa dipantau",
+    "heroTitle": "Karyawan baru tahu harus melakukan apa",
+    "heroDescription": "Susun tugas hari pertama dan minggu pertama, lalu pantau mana yang sudah selesai.",
+    "pains": [
+      {
+        "title": "Mulai tanpa arahan",
+        "description": "Akun, dokumen, dan perlengkapan disiapkan mendadak."
+      },
+      {
+        "title": "Sulit dipantau",
+        "description": "Tidak jelas siapa mengerjakan apa."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Terstruktur",
+        "description": "Tugas onboarding tersusun sejak awal."
+      },
+      {
+        "title": "Terpantau",
+        "description": "Progres terlihat oleh HR."
+      },
+      {
+        "title": "Berulang rapi",
+        "description": "Karyawan berikutnya mengikuti alur yang sama."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Checklist yang jelas",
+        "description": "Tiap karyawan baru punya daftar tugas sendiri.",
+        "points": [
+          {
+            "text": "Daftar tugas onboarding"
+          },
+          {
+            "text": "Penanggung jawab tugas"
+          },
+          {
+            "text": "Status penyelesaian"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah karyawan melihat tugasnya?",
+        "answer": "Tugas onboarding juga bisa dilihat karyawan lewat Sigi Mobile."
+      }
+    ],
+    "mock": {
+      "title": "Onboarding Karyawan",
+      "screen": {
+        "url": "/screenshots/fitur/onboarding-karyawan.jpg",
+        "alt": "Sigi HR: Onboarding Karyawan",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": 31,
+    "slug": "offboarding-karyawan",
+    "name": "Offboarding",
+    "product": "hris",
+    "category": "hradmin",
+    "availability": "partial",
+    "shortDescription": "Catat proses keluar dan wawancara akhir karyawan",
+    "heroTitle": "Karyawan keluar, urusan tetap tercatat",
+    "heroDescription": "Proses pemisahan dan wawancara keluar tercatat di data karyawan yang sama sejak ia bergabung.",
+    "pains": [
+      {
+        "title": "Serah terima terlewat",
+        "description": "Barang, akses, dan tugas tidak tercatat."
+      },
+      {
+        "title": "Alasan keluar hilang",
+        "description": "Masukan dari karyawan tidak pernah dikumpulkan."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Tercatat",
+        "description": "Proses keluar punya dokumen sendiri."
+      },
+      {
+        "title": "Ada masukan",
+        "description": "Wawancara keluar tersimpan."
+      },
+      {
+        "title": "Riwayat utuh",
+        "description": "Data dari masuk sampai keluar di satu tempat."
+      }
+    ],
+    "blocks": [
+      {
+        "title": "Proses keluar yang tertib",
+        "description": "Perhitungan hak akhir seperti pesangon belum termasuk. Gunakan sebagai pencatatan proses.",
+        "points": [
+          {
+            "text": "Pencatatan pemisahan"
+          },
+          {
+            "text": "Wawancara keluar"
+          },
+          {
+            "text": "Riwayat karyawan"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah pesangon dihitung otomatis?",
+        "answer": "Belum. Kalkulator pesangon di halaman Tools hanya alat bantu perkiraan."
+      }
+    ],
+    "mock": {
+      "title": "Offboarding",
+      "screen": null
+    }
+  }
+]

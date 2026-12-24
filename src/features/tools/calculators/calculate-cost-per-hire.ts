@@ -21,14 +21,25 @@ export const costPerHireCalculator: CalculatorDefinition = {
       hint: 'Iklan lowongan, platform, agensi, dan tes.',
       min: 0,
     },
-    { name: 'hires', label: 'Jumlah karyawan yang direkrut', kind: FIELD_KIND.NUMBER, min: 1, max: 100000, step: 1 },
+    {
+      name: 'hires',
+      label: 'Jumlah karyawan yang direkrut',
+      kind: FIELD_KIND.NUMBER,
+      min: 1,
+      max: 100000,
+      step: 1,
+    },
   ],
   calculate: (values) => {
     const total = toNumber(values.internal) + toNumber(values.external)
 
     return {
       rows: [
-        { label: 'Cost per hire', value: formatRupiah(total / toNumber(values.hires)), isPrimary: true },
+        {
+          label: 'Cost per hire',
+          value: formatRupiah(total / toNumber(values.hires)),
+          isPrimary: true,
+        },
         { label: 'Total biaya rekrutmen', value: formatRupiah(total) },
       ],
     }
