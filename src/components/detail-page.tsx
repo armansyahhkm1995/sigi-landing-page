@@ -63,7 +63,7 @@ export function Pains({ items }: { items: { title: string; description: string }
     <section className="bg-tint-peach py-14 md:py-20">
       <div className="container-page" data-reveal>
         <h2 className="t-head text-ink">Masalah yang sering terjadi</h2>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className={`mt-8 grid gap-4 ${items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
           {items.map((item) => (
             <li key={item.title} className="rounded-2xl border border-accent-orange/30 bg-paper p-5">
               <h3 className="text-base font-bold text-ink">{item.title}</h3>
