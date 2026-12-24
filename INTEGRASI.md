@@ -29,7 +29,13 @@ Yang perlu ditambahkan di CMS:
 
 - Beranda, halaman produk, dan Harga: teksnya ada di `features/*/content` dan di komponennya.
   Untuk bisa diedit dari CMS, tiap bagian perlu skema blok baru.
-- Belum ada: Payload, live preview, editor visual, i18n, GSAP, dan CI.
+- Belum ada: Payload, live preview, editor visual, i18n, dan CI.
+
+## Animasi
+
+Sama dengan `hris_landing`: GSAP, Lenis, hook di `features/home/hooks`, `MotionSection`, dan atribut
+`data-gsap-reveal`, `data-enter`, `data-hero-word`, `data-hero-fade`, `data-parallax`, `data-float`.
+Satu perbedaan: `use-smooth-scroll.ts` memakai `anchors: true` agar tautan ke bagian halaman tetap halus.
 
 ## SEO dan tampilan HP (PR #5) — perlu ikut dipindahkan
 
