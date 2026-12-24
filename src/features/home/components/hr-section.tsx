@@ -1,12 +1,13 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { SIGI_HR_ROW_1, SIGI_HR_ROW_2, SIGI_HR_ROW_3 } from '@/features/home/content/home'
 
 export function HrSection() {
   return (
-    <section id="sigi-hr" className="bg-tint-lavender py-16 md:py-24">
+    <MotionSection id="sigi-hr" className="bg-tint-lavender py-16 md:py-24">
       <div className="container-page">
-        <div className="max-w-2xl" data-reveal>
+        <div className="max-w-2xl" data-gsap-reveal>
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-accent-purple">
             Produk 02 · Sigi HR
           </p>
@@ -18,7 +19,7 @@ export function HrSection() {
         </div>
 
         {/* Horizontal 3-card flow: Problem (Orange) -> Solusi (Blue) -> Case Study (Green) */}
-        <div className="mt-10 grid gap-5 md:grid-cols-3" data-reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-3" data-gsap-reveal>
           <div className="rounded-3xl border border-accent-orange/30 bg-tint-peach p-6">
             <p className="text-xs font-bold uppercase tracking-wider text-accent-orange">
               01 · Problem
@@ -50,7 +51,7 @@ export function HrSection() {
         </div>
 
         {/* 3-Row Alternating Horizontal Auto-Scroll Marquee of ALL 23 Sigi HR Features */}
-        <div className="mt-10 space-y-4" data-reveal>
+        <div className="mt-10 space-y-4" data-gsap-reveal>
           <p className="text-center text-xs font-medium text-ink-soft">
             23 fitur operasional Sigi HR · Arahkan kursor untuk menjeda
           </p>
@@ -116,6 +117,6 @@ export function HrSection() {
           </Link>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

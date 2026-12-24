@@ -70,13 +70,13 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
           <p className="t-body mt-3 text-ink-soft">{calc.summary}</p>
         </div>
 
-        <div className="mt-10" data-reveal>
+        <div className="mt-10" data-gsap-reveal>
           <CalculatorForm slug={calc.slug} />
         </div>
 
         <div
           className="mt-14 rounded-3xl bg-tint-sky p-7 sm:flex sm:items-center sm:justify-between"
-          data-reveal
+          data-gsap-reveal
         >
           <div>
             <h2 className="text-lg font-extrabold text-ink">

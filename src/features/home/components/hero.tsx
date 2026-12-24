@@ -1,10 +1,11 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Layers, Lock, ShieldCheck } from 'lucide-react'
 import { HeroFloatingShowcase } from '@/features/home/components/hero-showcase'
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-12 pt-12 md:pb-16 md:pt-16">
+    <MotionSection className="relative overflow-hidden bg-gradient-to-b from-tint-sky via-paper to-paper pb-12 pt-12 md:pb-16 md:pt-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-8 h-[480px] w-[480px] rounded-full bg-accent-blue/10 blur-3xl"
@@ -12,20 +13,26 @@ export function Hero() {
 
       <div className="container-page relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.2fr]">
         <div>
-          <p className="eyebrow">Sigi ATS · Sigi HR · Sigi Mobile</p>
+          <p data-hero-fade className="eyebrow">
+            Sigi ATS · Sigi HR · Sigi Mobile
+          </p>
 
           <h1 className="t-display mt-4 text-ink">
-            <span className="block">Satu Platform HR,</span>
-            <span className="block text-brand">dari Seleksi hingga Harian.</span>
+            <span data-hero-word className="block">
+              Satu Platform HR,
+            </span>
+            <span data-hero-word className="block text-brand">
+              dari Seleksi hingga Harian.
+            </span>
           </h1>
 
-          <p className="t-body mt-5 max-w-xl text-ink-soft">
+          <p data-hero-fade className="t-body mt-5 max-w-xl text-ink-soft">
             Kelola rekrutmen kandidat dengan <strong>Sigi ATS</strong>, administrasi karyawan di{' '}
             <strong>Sigi HR</strong>, dan absensi serta approval harian lewat{' '}
             <strong>Sigi Mobile</strong> — mulai dari modul yang paling Anda butuhkan.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-4">
             <Link href="/demo?interest=suite-enterprise" className="btn">
               Minta demo
               <ArrowRight className="h-4 w-4" />
@@ -77,6 +84,6 @@ export function Hero() {
           )
         })}
       </div>
-    </section>
+    </MotionSection>
   )
 }

@@ -1,12 +1,13 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { CheckCircle2 } from 'lucide-react'
 import { ScreenShot } from '@/features/site/components/screen-shot'
 import { CASE_SCREENS, ATS_BREAKDOWNS } from '@/features/sigi/content/ats'
 
 export function AtsCases() {
   return (
-    <section id="breakdown-ats" className="bg-paper py-16 md:py-24">
+    <MotionSection id="breakdown-ats" className="bg-paper py-16 md:py-24">
       <div className="container-page">
-        <div className="mx-auto max-w-3xl text-center" data-reveal>
+        <div className="mx-auto max-w-3xl text-center" data-gsap-reveal>
           <p className="eyebrow">Bedah Kemampuan Sigi ATS</p>
           <h2 className="t-head mt-2 text-ink">
             Setiap masalah HR diterjemahkan menjadi benefit &amp; fitur nyata
@@ -24,7 +25,7 @@ export function AtsCases() {
             return (
               <article
                 key={item.number}
-                data-reveal
+                data-gsap-reveal
                 className="grid items-center gap-10 lg:grid-cols-12"
               >
                 <div
@@ -77,19 +78,21 @@ export function AtsCases() {
                 </div>
 
                 <div className={reverse ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'}>
-                  <ScreenShot
-                    screen={{
-                      src: `/screenshots/fitur/${CASE_SCREENS[item.caseId]}.jpg`,
-                      phone: false,
-                    }}
-                    alt={`Tampilan Sigi ATS: ${item.featureTitle}`}
-                  />
+                  <div data-enter="rise">
+                    <ScreenShot
+                      screen={{
+                        src: `/screenshots/fitur/${CASE_SCREENS[item.caseId]}.jpg`,
+                        phone: false,
+                      }}
+                      alt={`Tampilan Sigi ATS: ${item.featureTitle}`}
+                    />
+                  </div>
                 </div>
               </article>
             )
           })}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

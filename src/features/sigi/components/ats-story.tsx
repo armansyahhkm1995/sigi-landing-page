@@ -274,7 +274,7 @@ export function SigiAtsStory() {
         </div>
 
         <div className="sticky top-28 lg:col-span-7">
-          <div className="anim-float" style={{ animationDuration: '6.2s' }}>
+          <div data-float>
             <div key={active} className="anim-hero-rise">
               <StepVisual step={active} />
             </div>

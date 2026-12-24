@@ -1,12 +1,13 @@
+import { MotionSection } from '@/features/sigi/components/motion-section'
 import { ScreenShot } from '@/features/site/components/screen-shot'
 import { CheckCircle2 } from 'lucide-react'
 import { HR_SCREENS, HRIS_CASES } from '@/features/sigi/content/hr'
 
 export function HrCases() {
   return (
-    <section id="kasus-hris" className="bg-paper py-16 md:py-24">
+    <MotionSection id="kasus-hris" className="bg-paper py-16 md:py-24">
       <div className="container-page">
-        <div className="mx-auto max-w-3xl text-center" data-reveal>
+        <div className="mx-auto max-w-3xl text-center" data-gsap-reveal>
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-accent-purple">
             23 Fitur Inti Sigi HR
           </p>
@@ -26,7 +27,7 @@ export function HrCases() {
             return (
               <article
                 key={item.number}
-                data-reveal
+                data-gsap-reveal
                 className="grid items-center gap-10 lg:grid-cols-12"
               >
                 <div
@@ -76,16 +77,18 @@ export function HrCases() {
                 </div>
 
                 <div className={reverse ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'}>
-                  <ScreenShot
-                    screen={{ src: HR_SCREENS[item.number], phone: false }}
-                    alt={`Tampilan Sigi HR: ${item.featureTitle}`}
-                  />
+                  <div data-enter="rise">
+                    <ScreenShot
+                      screen={{ src: HR_SCREENS[item.number], phone: false }}
+                      alt={`Tampilan Sigi HR: ${item.featureTitle}`}
+                    />
+                  </div>
                 </div>
               </article>
             )
           })}
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

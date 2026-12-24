@@ -118,7 +118,7 @@ export function SiteHeader() {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-6">
+          <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 py-6">
             <div className="space-y-1">
               {MAIN_LINKS.map((item) => (
                 <Link

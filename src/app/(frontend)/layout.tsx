@@ -5,8 +5,6 @@ import { socialMetadata } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
-const MARK_SCRIPT_READY = "document.documentElement.classList.add('js')"
-
 const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
@@ -60,9 +58,6 @@ const organizationSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={geist.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPT_READY }} />
-      </head>
       <body className="min-h-screen bg-paper text-ink antialiased" suppressHydrationWarning>
         <a
           href="#konten-utama"
