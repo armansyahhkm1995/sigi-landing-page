@@ -79,11 +79,8 @@ export default function PrivasiPage() {
           <h2 className="text-lg font-bold text-ink">5. Hak Subjek Data &amp; Kontak Privasi</h2>
           <p>
             Kandidat maupun karyawan berhak mengajukan permintaan akses, perbaikan, atau penghapusan data pribadi
-            melalui perusahaan pengguna sebagai pengendali data, atau menghubungi tim kami di{' '}
-            <a href={`mailto:${siteConfig.email}`} className="font-semibold text-accent-deep underline">
-              {siteConfig.email}
-            </a>{' '}
-            dan WhatsApp <strong>{siteConfig.whatsappDisplay}</strong>.
+            melalui perusahaan pengguna sebagai pengendali data, atau menghubungi tim kami lewat
+            WhatsApp <strong>{siteConfig.whatsappDisplay}</strong>.
           </p>
         </section>
 

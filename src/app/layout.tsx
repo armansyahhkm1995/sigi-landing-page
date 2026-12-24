@@ -67,7 +67,6 @@ const organizationSchema = {
   '@type': 'Organization',
   name: siteConfig.name,
   url: siteConfig.url,
-  email: siteConfig.email,
   telephone: `+${siteConfig.whatsappDigits}`,
   areaServed: 'ID',
   description: siteConfig.description,

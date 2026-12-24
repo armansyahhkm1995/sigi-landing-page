@@ -8,9 +8,8 @@ export const siteConfig = {
   locale: 'id_ID',
   whatsappDisplay: '+62 857-1437-1106',
   whatsappDigits: '6285714371106',
-  email: 'halo@sigihr.tech',
   // Ganti entitas legal & alamat ini saat pendirian badan hukum / peluncuran resmi selesai
-  legalEntity: 'SigiHR Indonesia (Entitas Hukum — Dalam Proses Pembaruan)',
+  legalEntity: 'SigiHR Indonesia',
   city: 'Jakarta & Bandung, Indonesia',
   pilotQuotaLabel: '10–20 CV',
   responseSla: 'Balas maksimal 1 hari kerja',
