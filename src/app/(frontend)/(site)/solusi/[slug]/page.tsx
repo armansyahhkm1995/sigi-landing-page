@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { SolutionDetail } from '@/components/blocks/SolutionDetail'
+import { socialMetadata } from '@/lib/seo'
 import { getSolution, getSolutions } from '@/lib/cms/queries'
 
 type Args = { params: Promise<{ slug: string }> }
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     title: doc.heroTitle,
     description: doc.heroDescription,
     alternates: { canonical: `/solusi/${doc.slug}` },
+    ...socialMetadata(doc.product),
   }
 }
 

@@ -43,7 +43,7 @@ export function AtsHero() {
             ].map((b, idx) => (
               <div
                 key={b.text}
-                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
+                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] max-sm:text-xs font-semibold text-ink shadow-md lg:text-xs"
                 style={{
                   animationDuration: `${4.6 + idx * 0.5}s`,
                   animationDelay: `${idx * 0.3}s`,
@@ -62,7 +62,7 @@ export function AtsHero() {
               style={{ animationDuration: '5.6s' }}
             >
               <div className="flex items-center justify-between border-b border-line bg-tint-sky/70 px-3.5 py-2">
-                <span className="text-[10px] font-bold text-accent-deep">
+                <span className="text-[10px] max-sm:text-xs font-bold text-accent-deep">
                   Daftar Kandidat &amp; Screening
                 </span>
                 <span className="h-2 w-2 rounded-full bg-ok" />
@@ -80,8 +80,10 @@ export function AtsHero() {
               style={{ animationDuration: '6.3s', animationDelay: '0.8s' }}
             >
               <div className="flex items-center justify-between border-b border-line bg-tint-cyan/80 px-3 py-1.5">
-                <span className="text-[10px] font-bold text-ok">Hasil Background Check</span>
-                <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-semibold text-ok">
+                <span className="text-[10px] max-sm:text-xs font-bold text-ok">
+                  Hasil Background Check
+                </span>
+                <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] max-sm:text-xs font-semibold text-ok">
                   UU PDP
                 </span>
               </div>
@@ -98,14 +100,14 @@ export function AtsHero() {
               style={{ animationDuration: '5s', animationDelay: '0.4s' }}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-accent-deep">
+                <span className="text-[10px] max-sm:text-xs font-bold uppercase tracking-wider text-accent-deep">
                   Hasil Screening
                 </span>
-                <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] font-bold text-ok">
+                <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] max-sm:text-xs font-bold text-ok">
                   Layak
                 </span>
               </div>
-              <div className="mt-2 space-y-1.5 text-[11px]">
+              <div className="mt-2 space-y-1.5 text-[11px] max-sm:text-xs">
                 <div className="flex justify-between rounded-lg bg-tint-sky/70 px-2.5 py-1">
                   <span className="text-ink-soft">Keahlian</span>
                   <span className="font-bold text-ink">Sesuai</span>

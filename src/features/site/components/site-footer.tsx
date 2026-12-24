@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="container-page py-16">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
-            <Link href="/">
+            <Link href="/" className="max-md:inline-flex max-md:min-h-11 max-md:items-center">
               <BrandLogo name={siteConfig.name} tone="light" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-paper/60">
@@ -24,24 +24,36 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-paper">Produk</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 text-sm md:space-y-2.5">
               <li>
-                <Link href="/rekrutmen" className="hover:text-paper">
+                <Link
+                  href="/rekrutmen"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Sigi ATS
                 </Link>
               </li>
               <li>
-                <Link href="/hris" className="hover:text-paper">
+                <Link
+                  href="/hris"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Sigi HR
                 </Link>
               </li>
               <li>
-                <Link href="/mobile-app" className="hover:text-paper">
+                <Link
+                  href="/mobile-app"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Sigi Mobile
                 </Link>
               </li>
               <li>
-                <Link href="/harga" className="hover:text-paper">
+                <Link
+                  href="/harga"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Harga
                 </Link>
               </li>
@@ -50,24 +62,36 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-paper">Perusahaan</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 text-sm md:space-y-2.5">
               <li>
-                <Link href="/tools" className="hover:text-paper">
+                <Link
+                  href="/tools"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Tools Gratis
                 </Link>
               </li>
               <li>
-                <Link href="/demo?interest=suite-enterprise" className="hover:text-paper">
+                <Link
+                  href="/demo?interest=suite-enterprise"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Minta demo
                 </Link>
               </li>
               <li>
-                <Link href="/privasi" className="hover:text-paper">
+                <Link
+                  href="/privasi"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Privasi (UU PDP)
                 </Link>
               </li>
               <li>
-                <Link href="/syarat-ketentuan" className="hover:text-paper">
+                <Link
+                  href="/syarat-ketentuan"
+                  className="hover:text-paper max-md:flex max-md:min-h-11 max-md:items-center"
+                >
                   Syarat dan ketentuan
                 </Link>
               </li>
@@ -82,7 +106,7 @@ export function SiteFooter() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-paper/90 hover:text-paper"
+                  className="inline-flex items-center gap-2 text-paper/90 hover:text-paper max-md:min-h-11"
                 >
                   <MessageCircle className="h-4 w-4 text-accent-teal" />
                   {siteConfig.whatsappDisplay}

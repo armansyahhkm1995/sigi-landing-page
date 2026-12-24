@@ -1,3 +1,4 @@
+import { socialMetadata } from '@/lib/seo'
 import { type Metadata } from 'next'
 import { ProductCatalog } from '@/components/blocks/ProductCatalog'
 import { AtsHero } from '@/features/sigi/components/ats-hero'
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   description:
     'Kenali bagaimana Sigi ATS membantu tim HR menyaring ratusan CV secara objektif, mendeteksi tanda bahaya kandidat, dan menjalankan Background Check sesuai UU PDP.',
   alternates: { canonical: '/rekrutmen' },
+  ...socialMetadata('ats'),
 }
 
 export default function RekrutmenPage() {

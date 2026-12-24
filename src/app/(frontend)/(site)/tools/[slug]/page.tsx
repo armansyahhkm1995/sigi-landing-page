@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { JsonLd } from '@/features/site/components/json-ld'
 import { CalculatorForm } from '@/features/tools/calculator-form'
 import { CALCULATORS, getCalculatorBySlug } from '@/features/tools/registry'
+import { breadcrumbSchema } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 
 export function generateStaticParams() {
@@ -46,10 +47,16 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
   return (
     <div className="bg-gradient-to-b from-tint-lavender/55 via-paper to-paper py-12 lg:py-16">
       <JsonLd data={webAppSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Tools', path: '/tools' },
+          { name: calc.title, path: `/tools/${calc.slug}` },
+        ])}
+      />
       <div className="container-page">
         <Link
           href="/tools"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink max-md:min-h-11"
         >
           <ArrowLeft className="h-4 w-4" />
           Semua kalkulator HR

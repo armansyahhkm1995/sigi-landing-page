@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react'
 import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Kebijakan Privasi (UU PDP) — Sigi ATS, Sigi HR & Sigi Mobile',
+  title: 'Kebijakan Privasi (UU PDP)',
   description:
     'Komitmen SigiHR dalam melindungi data pribadi kandidat dan karyawan di seluruh ekosistem Sigi ATS, Sigi HR, dan Sigi Mobile sesuai UU PDP No. 27 Tahun 2022.',
   alternates: { canonical: '/privasi' },

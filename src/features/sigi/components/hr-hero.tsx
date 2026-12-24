@@ -44,7 +44,7 @@ export function HrHero() {
             ].map((b, idx) => (
               <div
                 key={b.text}
-                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
+                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] max-sm:text-xs font-semibold text-ink shadow-md lg:text-xs"
                 style={{
                   animationDuration: `${4.6 + idx * 0.5}s`,
                   animationDelay: `${idx * 0.3}s`,
@@ -62,7 +62,7 @@ export function HrHero() {
               style={{ animationDuration: '5.5s' }}
             >
               <div className="flex items-center justify-between border-b border-line bg-tint-lavender/80 px-3.5 py-2">
-                <span className="text-[10px] font-bold text-accent-purple">
+                <span className="text-[10px] max-sm:text-xs font-bold text-accent-purple">
                   Sigi HR · Data Karyawan
                 </span>
                 <span className="h-2 w-2 rounded-full bg-ok" />
@@ -79,8 +79,10 @@ export function HrHero() {
               style={{ animationDuration: '6.2s', animationDelay: '0.7s' }}
             >
               <div className="flex items-center justify-between border-b border-line bg-tint-sky px-3 py-1.5">
-                <span className="text-[10px] font-bold text-accent-deep">Slip Gaji</span>
-                <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-semibold text-ok">
+                <span className="text-[10px] max-sm:text-xs font-bold text-accent-deep">
+                  Slip Gaji
+                </span>
+                <span className="rounded-full bg-paper px-2 py-0.5 text-[9px] max-sm:text-xs font-semibold text-ok">
                   Terpusat
                 </span>
               </div>

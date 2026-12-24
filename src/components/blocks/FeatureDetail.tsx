@@ -1,12 +1,22 @@
 import { CheckCircle2 } from 'lucide-react'
 
 import { DetailHero, Faqs, Pains, ProductCta } from '@/features/site/components/detail-sections'
+import { JsonLd } from '@/features/site/components/json-ld'
+import { PRODUCTS } from '@/features/site/content/products'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
 import { toScreen } from '@/lib/cms/media'
 import type { Feature } from '@/types/cms'
 
 export function FeatureDetail({ feature }: { feature: Feature }) {
   return (
     <>
+      <JsonLd data={faqSchema(feature.faqs)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: PRODUCTS[feature.product].label, path: PRODUCTS[feature.product].href },
+          { name: feature.name, path: `/fitur/${feature.slug}` },
+        ])}
+      />
       <DetailHero
         product={feature.product}
         eyebrow="Fitur"

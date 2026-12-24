@@ -64,7 +64,7 @@ export const CalculatorResult: React.FC<{
           <ol className="mt-3 space-y-2.5 text-sm text-paper/80">
             {basis.map((item, index) => (
               <li key={item} className="flex gap-3">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/10 text-[11px] font-bold">
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/10 text-[11px] max-sm:text-xs font-bold">
                   {index + 1}
                 </span>
                 <span>{item}</span>

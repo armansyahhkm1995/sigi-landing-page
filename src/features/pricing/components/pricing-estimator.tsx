@@ -48,8 +48,8 @@ export function PricingEstimator() {
             onClick={() => setBilling('monthly')}
             className={
               billing === 'monthly'
-                ? 'rounded-full bg-paper px-3.5 py-2 text-ink shadow-sm'
-                : 'px-3.5 py-2 text-ink-soft'
+                ? 'rounded-full bg-paper px-3.5 py-2 text-ink shadow-sm max-md:min-h-11'
+                : 'px-3.5 py-2 text-ink-soft max-md:min-h-11'
             }
           >
             Bulanan
@@ -59,8 +59,8 @@ export function PricingEstimator() {
             onClick={() => setBilling('annual')}
             className={
               billing === 'annual'
-                ? 'rounded-full bg-ink px-3.5 py-2 text-paper shadow-sm'
-                : 'px-3.5 py-2 text-ink-soft'
+                ? 'rounded-full bg-ink px-3.5 py-2 text-paper shadow-sm max-md:min-h-11'
+                : 'px-3.5 py-2 text-ink-soft max-md:min-h-11'
             }
           >
             Tahunan (-15%)
@@ -91,8 +91,8 @@ export function PricingEstimator() {
             aria-pressed={tier.active}
             className={
               tier.active
-                ? 'rounded-full border border-brand bg-tint-sky px-3 py-1.5 font-bold text-accent-deep transition'
-                : 'rounded-full border border-line bg-paper px-3 py-1.5 font-medium text-ink-soft transition hover:border-brand/50 hover:text-ink'
+                ? 'rounded-full border border-brand bg-tint-sky px-3 py-1.5 font-bold text-accent-deep transition max-md:min-h-11'
+                : 'rounded-full border border-line bg-paper px-3 py-1.5 font-medium text-ink-soft transition hover:border-brand/50 hover:text-ink max-md:min-h-11'
             }
           >
             {tier.label}
@@ -120,9 +120,9 @@ export function PricingEstimator() {
               step={10}
               value={employees}
               onChange={(e) => setEmployees(Number(e.target.value))}
-              className="mt-3 w-full accent-[#2490ef]"
+              className="mt-3 w-full accent-[#2490ef] max-md:h-11"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-ink-soft">
+            <div className="mt-1 flex justify-between text-[11px] max-sm:text-xs text-ink-soft">
               <span>10</span>
               <span>100</span>
               <span>250</span>
@@ -154,7 +154,7 @@ export function PricingEstimator() {
           <div className="flex items-center justify-between gap-2 text-xs text-paper/65">
             <span className="uppercase tracking-[0.1em]">Estimasi per Bulan</span>
             {volume.rate > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-bold text-paper">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-[10px] max-sm:text-xs font-bold text-paper">
                 <Sparkles className="h-3 w-3" />
                 Hemat {Math.round(volume.rate * 100)}%
               </span>

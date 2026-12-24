@@ -67,7 +67,7 @@ function VisualProblem() {
               <FileText className="h-4 w-4 shrink-0 text-ink-soft" />
               {f.name}
             </span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-medium text-ink-soft">
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] max-sm:text-xs font-medium text-ink-soft">
               {f.tag}
             </span>
           </div>
@@ -120,12 +120,12 @@ function VisualBridge() {
           </span>
           <div>
             <p className="text-xs font-bold text-ink">Upload Batch CV (PDF / DOCX)</p>
-            <p className="text-[11px] text-ink-soft">
+            <p className="text-[11px] max-sm:text-xs text-ink-soft">
               150 file diproses · Duplikat tidak memotong kuota
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-bold text-ok">
+        <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] max-sm:text-xs font-bold text-ok">
           Selesai
         </span>
       </div>
@@ -138,13 +138,15 @@ function VisualBridge() {
           >
             <div>
               <p className="font-bold text-ink">{c.name}</p>
-              <p className="text-[11px] text-ink-soft">{c.role}</p>
+              <p className="text-[11px] max-sm:text-xs text-ink-soft">{c.role}</p>
             </div>
             <div className="flex items-center gap-2">
-              <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${c.tone}`}>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] max-sm:text-xs font-semibold ${c.tone}`}
+              >
                 {c.bgc}
               </span>
-              <span className="w-12 rounded-full bg-ink py-0.5 text-center text-[11px] font-bold text-paper">
+              <span className="w-12 rounded-full bg-ink py-0.5 text-center text-[11px] max-sm:text-xs font-bold text-paper">
                 {c.score}/100
               </span>
             </div>
@@ -179,7 +181,7 @@ function VisualCase() {
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         {metrics.map((m) => (
           <div key={m.label} className="rounded-xl bg-tint-sky/60 p-3">
-            <div className="text-[11px] text-ink-soft">{m.label}</div>
+            <div className="text-[11px] max-sm:text-xs text-ink-soft">{m.label}</div>
             <div className="mt-0.5 text-base font-extrabold text-ink">{m.val}</div>
           </div>
         ))}
@@ -196,7 +198,7 @@ function VisualCase() {
         </p>
       </div>
 
-      <div className="mt-3 flex items-center gap-2 text-[11px] font-medium text-ink-soft">
+      <div className="mt-3 flex items-center gap-2 text-[11px] max-sm:text-xs font-medium text-ink-soft">
         <CheckCircle2 className="h-3.5 w-3.5 text-ok" />
         Ilustrasi laporan Sigi ATS (tanpa data pribadi nyata)
       </div>
