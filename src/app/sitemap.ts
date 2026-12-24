@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { FEATURES, SOLUTIONS } from '@/data/catalog'
 import { siteConfig } from '@/lib/site-config'
 import { TOOL_SLUGS } from '@/features/tools/tool-slugs'
 
@@ -16,7 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/syarat-ketentuan', priority: 0.4, changeFrequency: 'yearly' as const },
   ]
 
+  const detailRoutes = [
+    ...FEATURES.map((feature) => `/fitur/${feature.slug}`),
+    ...SOLUTIONS.map((solution) => `/solusi/${solution.slug}`),
+  ]
+
   return [
+    ...detailRoutes.map((path) => ({
+      url: `${siteConfig.url}${path}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     ...coreRoutes.map((route) => ({
       url: `${siteConfig.url}${route.path}`,
       lastModified: now,
