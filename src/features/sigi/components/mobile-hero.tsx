@@ -44,7 +44,7 @@ export function MobileHero() {
             ].map((b, idx) => (
               <div
                 key={b.text}
-                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
+                className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] max-sm:text-xs font-semibold text-ink shadow-md lg:text-xs"
                 style={{
                   animationDuration: `${4.6 + idx * 0.5}s`,
                   animationDelay: `${idx * 0.3}s`,

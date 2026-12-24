@@ -47,7 +47,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/95 backdrop-blur">
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
-        <Link href="/" aria-label={`${siteConfig.name}, ke beranda`}>
+        <Link
+          href="/"
+          aria-label={`${siteConfig.name}, ke beranda`}
+          className="max-md:inline-flex max-md:min-h-11 max-md:items-center"
+        >
           <BrandLogo name={siteConfig.name} tone="dark" />
         </Link>
 
@@ -97,7 +101,11 @@ export function SiteHeader() {
           className="fixed inset-0 z-[60] flex flex-col bg-paper md:hidden"
         >
           <div className="flex h-[4.5rem] items-center justify-between border-b border-line px-4">
-            <Link href="/" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className="max-md:inline-flex max-md:min-h-11 max-md:items-center"
+            >
               <BrandLogo name={siteConfig.name} tone="dark" />
             </Link>
             <button

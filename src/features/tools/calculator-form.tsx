@@ -101,7 +101,7 @@ const CalculatorFormBody: React.FC<{ calculator: CalculatorDefinition }> = ({ ca
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center gap-1.5 text-xs font-semibold text-ink-soft transition-colors hover:text-ink"
+              className="flex items-center gap-1.5 text-xs font-semibold text-ink-soft transition-colors hover:text-ink max-md:min-h-11"
             >
               <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
               Atur ulang

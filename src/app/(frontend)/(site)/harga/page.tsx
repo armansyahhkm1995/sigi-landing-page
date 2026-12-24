@@ -6,9 +6,9 @@ import { FreeServices } from '@/features/pricing/components/free-services'
 import { PricingCta } from '@/features/pricing/components/pricing-cta'
 
 export const metadata: Metadata = {
-  title: 'Harga & Komparasi Paket — Sigi ATS, Sigi HR + Mobile & Sigi Suite',
+  title: 'Harga Sigi ATS, Sigi HR & Sigi Suite',
   description:
-    'Bandingkan paket Sigi ATS, Sigi HR + Sigi Mobile, dan Sigi Suite (All Bundle). Dilengkapi simulasi biaya otomatis dengan diskon volume untuk perusahaan di atas 100 karyawan.',
+    'Bandingkan paket Sigi ATS, Sigi HR + Sigi Mobile, dan Sigi Suite, lengkap dengan simulasi biaya dan diskon volume untuk di atas 100 karyawan.',
   alternates: { canonical: '/harga' },
 }
 

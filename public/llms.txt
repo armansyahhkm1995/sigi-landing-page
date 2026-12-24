@@ -13,8 +13,9 @@
 - Tersedia **Pilot Gratis 10–20 CV (1 lowongan)** dengan Mutual NDA & DPA (opsi hapus permanen bila tidak berlangganan).
 
 ## Model Harga (`/harga`)
-- **Rekrutmen AI (ATS + BGC)**: Kuota CV bulanan gabungan (*pooled quota*) dengan unlimited lowongan aktif (Starter 100 CV/bln, Growth 500 CV/bln, Enterprise 2.000+ CV/bln). CV duplikat atau file rusak tidak memotong kuota; Background Check opsional terpisah.
-- **Core HRIS + Aplikasi Mobile**: Per karyawan per bulan (Basic Rp11.900, Essential Rp19.900, Suite Rp25.000+ per karyawan/bln).
+- **Sigi ATS**: Rp499.000 per bulan untuk 100 CV per bulan (kuota gabungan), lowongan aktif tanpa batas. CV duplikat atau rusak tidak memotong kuota. Background Check tersedia sebagai tambahan.
+- **Sigi HR + Sigi Mobile**: Rp19.900 per karyawan per bulan.
+- **Sigi Suite (Sigi ATS + Sigi HR + Sigi Mobile)**: Rp25.000 per karyawan per bulan.
 
 ## Tools Kalkulator HR Gratis (`/tools`)
 - Kalkulator Upah Lembur (`/tools/kalkulator-upah-lembur`)
@@ -27,9 +28,11 @@
 - Kalkulator Cost per Hire (`/tools/kalkulator-cost-per-hire`)
 - Kalkulator Turnover (`/tools/kalkulator-turnover`)
 
+## Fitur & Contoh Penerapan
+- Daftar lengkap halaman fitur (`/fitur/...`) dan contoh penerapan (`/solusi/...`) ada di `/sitemap.xml`.
+
 ## Halaman & Kontak
 - Beranda: /
 - Jadwalkan Demo & Pilot Gratis: /demo
 - Kebijakan Privasi (UU PDP): /privasi
 - WhatsApp: +62 857-1437-1106
-- Email: halo@sigihr.tech

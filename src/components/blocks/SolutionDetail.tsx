@@ -1,6 +1,9 @@
 import Link from 'next/link'
 
 import { DetailHero, Faqs, Pains, ProductCta } from '@/features/site/components/detail-sections'
+import { JsonLd } from '@/features/site/components/json-ld'
+import { PRODUCTS } from '@/features/site/content/products'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
 import { ScreenShot } from '@/features/site/components/screen-shot'
 import { toScreen } from '@/lib/cms/media'
 import type { Solution } from '@/types/cms'
@@ -14,6 +17,13 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
 
   return (
     <>
+      <JsonLd data={faqSchema(solution.faqs)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: PRODUCTS[solution.product].label, path: PRODUCTS[solution.product].href },
+          { name: solution.heroTitle, path: `/solusi/${solution.slug}` },
+        ])}
+      />
       <DetailHero
         product={solution.product}
         eyebrow="Contoh penerapan"

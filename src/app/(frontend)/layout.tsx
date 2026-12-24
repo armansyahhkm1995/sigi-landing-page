@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
 import { JsonLd } from '@/features/site/components/json-ld'
+import { socialMetadata } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
@@ -31,19 +32,7 @@ export const metadata: Metadata = {
     'Software HR Startup',
   ],
   alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    locale: siteConfig.locale,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-    url: siteConfig.url,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-  },
+  ...socialMetadata('default'),
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },

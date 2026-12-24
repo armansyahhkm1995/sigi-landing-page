@@ -19,7 +19,7 @@ function CellValue({ val }: { val: boolean | string }) {
     )
   }
   return (
-    <span className="rounded-full bg-tint-sky px-2.5 py-0.5 text-[11px] font-semibold text-accent-deep">
+    <span className="rounded-full bg-tint-sky px-2.5 py-0.5 text-[11px] max-sm:text-xs font-semibold text-accent-deep">
       {val}
     </span>
   )

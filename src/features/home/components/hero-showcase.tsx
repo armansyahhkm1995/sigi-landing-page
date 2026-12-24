@@ -18,7 +18,7 @@ export function HeroFloatingShowcase() {
         {benefitBadges.map((badge, idx) => (
           <div
             key={badge.text}
-            className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-semibold text-ink shadow-md lg:text-xs"
+            className="anim-float inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] max-sm:text-xs font-semibold text-ink shadow-md lg:text-xs"
             style={{ animationDuration: `${4.6 + idx * 0.5}s`, animationDelay: `${idx * 0.35}s` }}
           >
             <span className={`h-2 w-2 shrink-0 rounded-full ${badge.dot}`} />
@@ -39,7 +39,7 @@ export function HeroFloatingShowcase() {
               <span className="h-2 w-2 rounded-full bg-line" />
               <span className="h-2 w-2 rounded-full bg-line" />
             </div>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-bold text-accent-deep">
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-[10px] max-sm:text-xs font-bold text-accent-deep">
               Sigi ATS
             </span>
           </div>
@@ -56,7 +56,7 @@ export function HeroFloatingShowcase() {
           style={{ animationDuration: '6.4s', animationDelay: '0.8s' }}
         >
           <div className="flex items-center justify-between border-b border-line bg-tint-lavender/80 px-3 py-1.5">
-            <span className="text-[10px] font-bold text-accent-purple">Sigi HR</span>
+            <span className="text-[10px] max-sm:text-xs font-bold text-accent-purple">Sigi HR</span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent-purple" />
           </div>
           <img
@@ -77,7 +77,7 @@ export function HeroFloatingShowcase() {
               alt="Tampilan asli aplikasi Sigi Mobile"
               className="aspect-[480/948] w-full object-cover object-top"
             />
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/85 px-2.5 py-0.5 text-[9px] font-semibold text-paper backdrop-blur">
+            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/85 px-2.5 py-0.5 text-[9px] max-sm:text-xs font-semibold text-paper backdrop-blur">
               Sigi Mobile
             </span>
           </div>

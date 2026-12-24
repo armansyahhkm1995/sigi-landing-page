@@ -71,7 +71,7 @@ export function MobileSection() {
                     >
                       <div className="flex items-center justify-between border-b border-line pb-2.5">
                         <span className="text-xs font-bold text-ink">Semua Pengajuan</span>
-                        <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] font-bold text-ok">
+                        <span className="rounded-full bg-tint-cyan px-2 py-0.5 text-[10px] max-sm:text-xs font-bold text-ok">
                           8 Layanan
                         </span>
                       </div>
@@ -116,14 +116,16 @@ export function MobileSection() {
                         ].map((req) => (
                           <div
                             key={req.name}
-                            className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-canvas/35 px-3 py-2 text-[11px]"
+                            className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-canvas/35 px-3 py-2 text-[11px] max-sm:text-xs"
                           >
                             <div>
                               <div className="font-bold text-ink">{req.name}</div>
-                              <div className="text-[10px] text-ink-soft">{req.meta}</div>
+                              <div className="text-[10px] max-sm:text-xs text-ink-soft">
+                                {req.meta}
+                              </div>
                             </div>
                             <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${req.tone}`}
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] max-sm:text-xs font-semibold ${req.tone}`}
                             >
                               {req.badge}
                             </span>

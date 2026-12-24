@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { FeatureDetail } from '@/components/blocks/FeatureDetail'
+import { socialMetadata } from '@/lib/seo'
 import { getFeature, getFeatures } from '@/lib/cms/queries'
 
 type Args = { params: Promise<{ slug: string }> }
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     title: doc.name,
     description: doc.heroDescription,
     alternates: { canonical: `/fitur/${doc.slug}` },
+    ...socialMetadata(doc.product),
   }
 }
 

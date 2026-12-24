@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: 'SigiHR',
-  tagline: 'Rekrutmen AI, Background Check UU PDP & HRIS Terintegrasi Indonesia',
+  tagline: 'Rekrutmen AI & HRIS Terintegrasi Indonesia',
   description:
-    'Saring CV lebih cepat dengan skor deterministik tanpa halusinasi, cek jejak digital kandidat berbasis persetujuan UU PDP, dan kelola HRIS serta aplikasi mobile tanpa migrasi paksa.',
+    'Saring CV lebih cepat, cek jejak digital kandidat dengan persetujuan UU PDP, dan kelola absensi, cuti, serta slip gaji tanpa harus ganti sistem sekaligus.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sigihr.tech',
   appUrl: 'https://sigihr.tech',
   locale: 'id_ID',
